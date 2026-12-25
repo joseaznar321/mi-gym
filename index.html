@@ -164,6 +164,7 @@ nav{grid-template-columns:repeat(5,1fr)}nav button span{width:50px}
 .mb{min-height:56px;border-radius:15px;background:var(--c2);border:1px dashed #3f3f46;padding:6px 4px;font-size:12.5px;color:var(--mu)}.mb b{display:block;font-size:19px;font-weight:800;line-height:1.15;color:var(--ac)}.mb.v{border:1px solid var(--ln)}.mb.v b{color:var(--tx)}
 .tx2 p{margin:0 0 12px}.tx2 p:not(.n){color:var(--mu)}.tx2 b{color:var(--tx)}.tx2 .li{color:var(--tx)}.seg button{padding:0 4px;line-height:1.15}
 .nt{display:flex;align-items:center;gap:8px;min-height:44px;max-width:100%;margin:2px 0 -4px;text-align:left;font-size:15px;font-weight:600;color:var(--ac)}.nt svg{width:17px;height:17px;flex:none}.nt span{overflow-wrap:anywhere;min-width:0}.nt.v{color:var(--mu);font-weight:500;font-size:14px}
+.pin{font-size:26px;letter-spacing:.4em;text-align:center}.rivales{margin-bottom:14px}.rivales .chip{flex:none;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -251,8 +252,8 @@ const clon=o=>JSON.parse(JSON.stringify(o));
 
 /* ───────── estado y persistencia ───────── */
 const CFG={goal:4,plan:'base'};
-let S={plans:[],custom:[],body:{w:{},m:{},p:{}},cfg:{...CFG},active:null,me:null,fr:null,tomb:{},notas:{},sessions:[]};
-const KS=['plans','custom','body','cfg','active','me','fr','tomb','notas'];
+let S={plans:[],custom:[],body:{w:{},m:{},p:{}},cfg:{...CFG},active:null,me:null,grp:{},ocultos:[],tomb:{},notas:{},sessions:[]};
+const KS=['plans','custom','body','cfg','active','me','grp','ocultos','tomb','notas'];
 let db=null,persist=false,bad=false;
 const abrir=()=>new Promise((ok,no)=>{const r=indexedDB.open('migym',1);r.onupgradeneeded=()=>{r.result.createObjectStore('kv');r.result.createObjectStore('ses',{keyPath:'id'})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);setTimeout(()=>no(Error('timeout')),6000)});
 function tx(st,fn){if(!db)return;try{const t=db.transaction(st,'readwrite');fn(t.objectStore(st));t.onerror=t.onabort=falloGuardar}catch(e){falloGuardar()}}
@@ -343,7 +344,7 @@ const barra=p=>`<div class="pg"><i style="width:${Math.min(100,Math.max(0,p*100)
 
 /* ───────── interfaz ───────── */
 let ui={tab:'train',scr:null,sheet:null,pad:null,sub:'ex',mes:hoy().slice(0,7),pex:null,met:0,rng:90,lq:'',lg:'',sj:null,demo:false,cara:0,cu:'an'};
-const TABS=[['train','Entrenar','dumb'],['rut','Rutinas','list'],['prog','Progreso','chart'],['body','Cuerpo','body'],['duo','Dúo','duo']];
+const TABS=[['train','Entrenar','dumb'],['rut','Rutinas','list'],['prog','Progreso','chart'],['body','Cuerpo','body'],['duo','VS','duo']];
 let navH="";
 const ibtn=(a,i,l,c='',x='')=>`<button class="ib ${c}" data-a="${a}" ${x} aria-label="${l}">${ic(i)}</button>`;
 function render(nav){
@@ -704,7 +705,7 @@ plan(){
   ${b?`<h1>${p.n}</h1><p class="mu" style="margin:10px 0 20px">Siempre intacta. Personaliza una copia para cambiarla.</p>`:`<label class="f">Nombre<input class="in" data-f="pn" value="${esc(p.n)}" placeholder="Mi rutina" style="font-size:22px;font-weight:750"></label>`}
   ${u?'':'<button class="btn p" data-a="usar">Usar esta rutina</button>'}<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 24px"><button class="btn" style="margin:0" data-a="pdf">Exportar PDF</button><button class="btn" style="margin:0" data-a="pdup">${b?'Personalizar':'Duplicar'}</button></div>
   ${p.days.map(d=>`<${b?'div':'button'} class="card" style="display:block;width:100%;text-align:left" ${b?'':`data-a="dedit" data-id="${esc(d.id)}"`}><div class="fx sb"><div class="g"><p class="sm ac" style="font-weight:650">${d.day!=null?cap(DN[d.day]):'Sin día fijo'}</p><h3 class="ell" style="font-size:21px">${esc(d.n||'Día')}</h3></div>${b?'':`<b class="sm mu">Editar</b>`}</div>${d.ex.map(x=>`<div class="fx sb sm" style="padding-top:10px"><span class="g">${esc(EX(x.e).n)}</span><span class="n mu">${setsTxt(x)} × ${esc(String(x.r||'').split(' ')[0]||'–')}</span></div>`).join('')||'<p class="sm mu" style="margin-top:8px">Sin ejercicios todavía</p>'}</${b?'div':'button'}>`).join('')}
-  ${b?'':`<button class="btn" data-a="dnew">${ic('plus')}Añadir día</button>${FB?`<button class="btn" data-a="pshare" aria-pressed="${compartida(p)}">${compartida(p)?`Compartida con ${esc(amigo())}`:`Compartir con ${esc(amigo())}`}</button>`:''}<button class="btn d" data-a="prm">Eliminar rutina</button>`}`;
+  ${b?'':`<button class="btn" data-a="dnew">${ic('plus')}Añadir día</button>${FB?`<button class="btn" data-a="pshare" aria-pressed="${compartida(p)}">${compartida(p)?'Compartida con el grupo':'Compartir con el grupo'}</button>`:''}<button class="btn d" data-a="prm">Eliminar rutina</button>`}`;
 },
 rut(){
   const r=rutina();if(!r){ui.scr=null;return TAB[ui.tab]()}
@@ -720,8 +721,8 @@ exv(){
   return`<div class="top">${ibtn('back','back','Volver')}</div><p class="mu sm">${e.g}</p><h1 style="margin-bottom:20px">${esc(e.n)}</h1><div style="margin:-10px 0 18px">${notaL(e.id)}</div>${l.length?analisis(e.id,0):'<div class="card emp">Todavía no lo has registrado.</div>'}${l.slice(0,30).map(({s,x})=>`<div class="card"><p class="sm mu">${flarga(s.start)}</p><p class="n" style="margin-top:6px;font-weight:600">${x.sets.filter(vale).map(q=>serieMini(q,e.t)).join('   ')}</p></div>`).join('')}${S.custom.includes(e)&&!e.x?'<button class="btn d" data-a="exdel">Quitar de la biblioteca</button>':''}`;
 },
 hola(){
-  const m=ui.scr.d??={u:S.me?.u||1,name:S.me?.name||''};
-  return`<div style="min-height:70vh;display:flex;flex-direction:column;justify-content:center"><h1 style="font-size:44px">¿Quién eres?</h1><p class="mu" style="margin:12px 0 28px">Si la usas con un amigo, que cada uno elija un número distinto.</p><div class="usr">${[1,2].map(n=>`<button data-a="soy" data-u="${n}" class="${m.u===n?'on':''}" aria-pressed="${m.u===n}">${chip('body','gg')}Usuario ${n}</button>`).join('')}</div><label class="f">Tu nombre<input class="in" id="yo" data-f="yo" value="${esc(m.name)}" placeholder="Usuario ${m.u}" autocomplete="given-name" maxlength="20" style="font-size:20px"></label><button class="btn p" style="min-height:62px" data-a="entrar">Entrar</button></div>`;
+  const me=S.me,edit=!!me?.ph,m=ui.scr.d??={name:/^Usuario [12]$/.test(me?.name)?'':me?.name||'',pin:''};
+  return`${edit?`<div class="top">${ibtn('hfin','back','Volver')}</div>`:''}<div style="min-height:70vh;display:flex;flex-direction:column;justify-content:center"><h1 style="font-size:44px">${edit?'Tu perfil':'¿Quién eres?'}</h1><p class="mu" style="margin:12px 0 28px">${edit?'Cambia tu nombre o tu PIN.':me?'Ahora cada perfil lleva un PIN. Tus entrenos siguen aquí.':ui.join?'Crea tu perfil en el grupo. El PIN evita que otro entre en él por error.':'Tu nombre y un PIN de 4 números.'}</p><label class="f">Tu nombre<input class="in" id="yo" data-f="yo" value="${esc(m.name)}" placeholder="José, Pau, Elisa…" autocomplete="given-name" maxlength="20" style="font-size:20px"></label><label class="f">${edit?'PIN nuevo (vacío para no cambiarlo)':'PIN de 4 números'}<input class="in pin" id="pin" data-f="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="4" value="${esc(m.pin)}" placeholder="••••"></label><button class="btn p" style="min-height:62px" data-a="entrar">${edit?'Guardar':'Entrar'}</button>${!me&&FB&&!ui.join?'<button class="btn" data-a="codigo">Tengo un código de grupo</button>':''}</div>`;
 }};
 
 /* ───────── paneles inferiores ───────── */
@@ -736,7 +737,7 @@ const SH={
   otro(){const t=toca(),ps=[enUso(),...planes().filter(p=>p!==enUso())],on=(p,d)=>t.d&&t.d.id===d.id&&(t.p||enUso())===p;return`<h2>¿Qué entrenas hoy?</h2>${ps.filter(p=>p.days.some(d=>d.ex.length)).map(p=>`${ps.length>1?`<p class="sm mu" style="margin:16px 0 8px">${esc(p.n)}</p>`:''}${p.days.filter(d=>d.ex.length).map(d=>op('elige',`<span class="g" style="flex:1;text-align:left">${esc(d.n)}</span><span class="sm" style="opacity:.7">${d.ex.length} ejercicios</span>`,`data-p="${esc(p.id)}" data-id="${esc(d.id)}"`,on(p,d)?'p':'')).join('')}`).join('')}<p style="height:10px"></p>${op('elige','Entreno libre','data-id=""',t.libre?'p':'')}`},
   day:s=>`<h2>${flarga(noon(s.k))}</h2>${(calc().day[s.k]||[]).map(sesCard).join('')}<p class="sm mu" style="margin:6px 0 10px">Añadir un entreno de este día</p>${enUso().days.filter(r=>r.ex.length).map(r=>op('past',esc(r.n),`data-id="${esc(r.id)}"`)).join('')}${op('past','Entreno libre')}`,
   whist:()=>`<h2>Registros de peso</h2>${Object.keys(S.body.w).sort().reverse().slice(0,120).map(d=>`<div class="li"><span class="g">${flarga(noon(d))}</span><b class="n">${fmt(S.body.w[d])} kg</b>${ibtn('wed','edit','Corregir','t',`data-k="${d}"`)}${ibtn('wdel','x','Borrar','t',`data-k="${d}"`)}</div>`).join('')||'<p class="emp">Sin registros.</p>'}`,
-  cfg(){const c=S.cfg;return`<h2>Ajustes</h2><div class="li"><div class="g"><b>${esc(S.me?.name||'')}</b><p class="sm mu">Usuario ${S.me?.u||1}</p></div><button class="chip" data-a="quien">Cambiar</button></div><div class="li"><span class="g">Días por semana</span><div class="stp"><button data-a="goal" data-d="-1" aria-label="Menos">−</button><b class="n">${c.goal}</b><button data-a="goal" data-d="1" aria-label="Más">+</button></div></div><div class="li"><div class="g"><b>Copia de seguridad</b><p class="sm mu">${!db?'Almacenamiento bloqueado en este navegador.':persist?'Datos protegidos en este móvil.':'Tus datos están en este móvil.'}</p></div></div>${op('exp','Guardar archivo')}${op('cpy','Copiar datos')}${op('imp','Restaurar')}`},
+  cfg(){const c=S.cfg;return`<h2>Ajustes</h2><div class="li"><div class="g"><b>${esc(S.me?.name||'')}</b><p class="sm mu">Perfil con PIN</p></div><button class="chip" data-a="quien">Cambiar</button></div><div class="li"><span class="g">Días por semana</span><div class="stp"><button data-a="goal" data-d="-1" aria-label="Menos">−</button><b class="n">${c.goal}</b><button data-a="goal" data-d="1" aria-label="Más">+</button></div></div><div class="li"><div class="g"><b>Copia de seguridad</b><p class="sm mu">${!db?'Almacenamiento bloqueado en este navegador.':persist?'Datos protegidos en este móvil.':'Tus datos están en este móvil.'}</p></div></div>${op('exp','Guardar archivo')}${op('cpy','Copiar datos')}${op('imp','Restaurar')}`},
   imp:()=>`<h2>Restaurar copia</h2><p class="mu sm" style="margin-bottom:14px">Sustituye todo lo que hay ahora en la app.</p><label class="btn" style="margin-bottom:12px">Elegir archivo<input type="file" id="fi" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px"></label><label class="f">O pega aquí los datos copiados<textarea class="in" id="ft" rows="4"></textarea></label>${op('impok','Restaurar','','p')}`,
   mus:s=>{
     const n=datM[s.id][s.m]||0,N=MN[s.m];
@@ -753,7 +754,10 @@ const SH={
   medi:s=>{const q=MED.find(m=>m[0]===s.k),B=S.body.m,r=Object.keys(B).filter(d=>B[d][s.k]).sort(),v=medida(s.k);CH.n=50;return`<div class="fx sb"><h2 style="font-size:26px">${q[1]}</h2>${v?`<b class="n" style="font-size:34px;font-weight:850">${fmt(v)}<span class="mu" style="font-size:16px"> cm</span></b>`:''}</div><p class="mu">${q[2]}</p>${r.length>1?grafica(r.map(d=>({t:+noon(d),y:B[d][s.k]})),{u:'cm',label:q[1]}):''}<p style="height:18px"></p>${op('med',v?'Apuntar medida de hoy':'Apuntar medida',`data-k="${s.k}" data-n="${q[1]}"`,'p')}${r.length?op('medx','Borrar la última, del '+fcorta(noon(r.at(-1))),`data-k="${s.k}" data-d="${r.at(-1)}"`,'d'):''}`},
   perfil(){const P=S.body.p,ch=(k,l,d)=>`<div class="wrap" style="margin-bottom:18px">${l.map(([v,t,x])=>`<button class="chip ${String(P[k]??d)===String(v)?'on':''}" style="${x?'flex:1 1 100%;min-height:52px;text-align:left':'flex:1'}" data-a="pfs" data-k="${k}" data-v="${v}">${t}${x?` <span style="opacity:.7;font-weight:500">${x}</span>`:''}</button>`).join('')}</div>`,f=(k,t,v,u)=>`<label class="f" style="margin:0">${t}<input class="in n" style="font-size:20px;text-align:center" inputmode="decimal" data-f="pf" data-k="${k}" value="${v?esc(String(v).replace('.',',')):''}" placeholder="${u}"></label>`;return`<h2>Tus datos</h2><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px">${f('peso','Peso, kg',pesoAct(),'70')}${f('altura','Altura, cm',P.altura,'175')}${f('edad','Edad',P.edad,'20')}</div><p class="sm mu" style="margin-bottom:8px">Sexo, para las fórmulas</p>${ch('sexo',[['hombre','Hombre'],['mujer','Mujer']],'hombre')}<p class="sm mu" style="margin-bottom:8px">Tu día, sin contar el gimnasio</p>${ch('dia',DIAF,1.4)}${op('pfok','Ver mi análisis','','p')}`},
   nota:s=>`<h2>${esc(EX(s.e).n)}</h2><label class="f">Nota fija<input class="in" id="nf" data-f="nota" maxlength="120" enterkeyhint="done" autocomplete="off" value="${esc(S.notas[s.e]||'')}" placeholder="Asiento en el 4, agarre ancho"></label>${op('close','Listo','','p')}${S.notas[s.e]?op('notax','Borrar nota','','d'):''}`,
-  code:()=>`<h2>Unirme con un código</h2><label class="f">Código de tu amigo<input class="in" id="cc" autocapitalize="characters" autocomplete="off" autocorrect="off" placeholder="XXXX-XXXX-XXXX-XXXX" style="font-size:18px"></label>${op('unir','Unirme','','p')}`
+  quienes:s=>`<h2>¿Quién eres?</h2><p class="mu sm" style="margin-bottom:14px">Si ya estabas en el grupo, toca tu nombre.</p>${Object.entries(s.m).sort((a,b)=>a[1].n.localeCompare(b[1].n)).map(([id,m])=>op('soy',esc(m.n),`data-id="${esc(id)}"`)).join('')}${op('nuevoG','Soy nuevo en el grupo','','p')}`,
+  pin:s=>`<h2>${esc(s.m[s.id].n)}</h2><label class="f">Tu PIN<input class="in pin" id="pc" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••"></label>${op('reclama','Entrar','','p')}`,
+  ocultar:()=>`<h2>Rivales</h2><p class="mu sm" style="margin-bottom:8px">Los ocultos no salen en tu comparativa. Solo afecta a este móvil.</p>${miembros().map(([id,m])=>`<button class="li" data-a="ojo" data-id="${esc(id)}" aria-pressed="${!S.ocultos.includes(id)}"><span class="g">${esc(m.n)}</span><b class="${S.ocultos.includes(id)?'mu':'ac'}">${S.ocultos.includes(id)?'Oculto':'Visible'}</b></button>`).join('')}${op('close','Listo','','p')}`,
+  code:()=>`<h2>Unirme a un grupo</h2><label class="f">Código del grupo<input class="in" id="cc" autocapitalize="characters" autocomplete="off" autocorrect="off" placeholder="XXXX-XXXX-XXXX-XXXX" style="font-size:18px"></label>${op('unir','Unirme','','p')}`
 };
 
 /* ───────── lógica del entreno ───────── */
@@ -840,21 +844,28 @@ const FB=cfgOk(FC);
 const FBURL='https://www.gstatic.com/firebasejs/10.12.2/';
 const duo={est:'',on:false,off:[],listo:false,choque:null};
 const compartida=p=>p!==BASE&&FB&&!!S.me?.code&&p.sh!==false;
-const amigo=()=>S.fr?.n||'Usuario '+(S.me?.u===2?1:2);
+const MAXG=10;
+const miembros=()=>Object.entries(S.grp||{}).sort((a,b)=>a[1].n.localeCompare(b[1].n));
+/* el PIN solo evita entrar en el perfil de otro por error: no es un cifrado */
+const pinH=(pin,id)=>{let h=2166136261;for(const c of id+':'+pin){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36)};
+const esId=id=>/^[a-z0-9]{6,40}$/.test(id);
 const limpiaCod=s=>String(s).toUpperCase().replace(/[^A-Z0-9]/g,'');
 const verCod=s=>s.match(/.{1,4}/g).join('-');
 function resumen(){
-  const {ss,day}=calc(),d0=addD(hoy(),-400),m0=addD(hoy(),-13),dias={},mus={};
+  const {ss,day}=calc(),d0=addD(hoy(),-400),m0=addD(hoy(),-13),dias={},mus={},P=S.me.prev||{};
   for(const k in day){if(k>=d0)dias[k]=1;if(k>=m0)mus[k]=musculosDe(day[k])}
-  const u=ss.at(-1);
-  return{n:S.me.name,dev:S.me.dev,t:Date.now(),goal:S.cfg.goal,peso:pesoAct()||null,dias,mus,last:u?{n:u.n,start:u.start,min:Math.max(1,Math.round((u.end-u.start)/6e4)),vol:Math.round(volS(u)),ser:nDone(u)}:null};
+  /* lo que ya había en el grupo si este perfil viene de otro móvil */
+  for(const k in P.dias){if(k>=d0)dias[k]=1}
+  for(const k in P.mus){if(k>=m0&&!mus[k])mus[k]=P.mus[k]}
+  const u=ss.at(-1),L=u?{n:u.n,start:u.start,min:Math.max(1,Math.round((u.end-u.start)/6e4)),vol:Math.round(volS(u)),ser:nDone(u)}:null;
+  return{n:S.me.name,ph:S.me.ph,dev:S.me.dev,t:Date.now(),goal:S.cfg.goal,peso:pesoAct()||P.peso||null,dias,mus,last:P.last&&(!L||P.last.start>L.start)?P.last:L};
 }
 /* todo lo que llega de fuera se valida antes de usarlo */
 function sano(r){
   if(!r||typeof r!=='object')return null;const N=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b?v:0,F=/^\d{4}-\d\d-\d\d$/,dias={},mus={};
   for(const k in r.dias||{})if(F.test(k))dias[k]=1;
   for(const k in r.mus||{})if(F.test(k)){mus[k]={};for(const m in MN)if(N(r.mus[k]?.[m],0,999))mus[k][m]=r.mus[k][m]}
-  return{n:String(r.n||'').slice(0,20)||'Tu amigo',t:N(r.t,0,9e15),goal:N(r.goal,1,7)||4,peso:N(r.peso,20,400),dias,mus,last:r.last&&N(r.last.start,1,9e15)?{n:String(r.last.n||'Entreno').slice(0,40),start:r.last.start,min:N(r.last.min,0,6000),vol:N(r.last.vol,0,1e7),ser:N(r.last.ser,0,999)}:null};
+  return{n:String(r.n||'').slice(0,20)||'Sin nombre',ph:String(r.ph||'').slice(0,12),t:N(r.t,0,9e15),goal:N(r.goal,1,7)||4,peso:N(r.peso,20,400),dias,mus,last:r.last&&N(r.last.start,1,9e15)?{n:String(r.last.n||'Entreno').slice(0,40),start:r.last.start,min:N(r.last.min,0,6000),vol:N(r.last.vol,0,1e7),ser:N(r.last.ser,0,999)}:null};
 }
 function sanoPlan(o){
   const T=(s,n)=>String(s??'').slice(0,n);if(!o||!Array.isArray(o.days))return null;
@@ -865,21 +876,40 @@ const falloFB=e=>{duo.est=/permission/i.test(e?.code||e?.message||'')?'Firebase 
 function repinta(){if(!ui.sheet&&!ui.pad&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)&&(ui.tab==='duo'||ui.tab==='rut')&&(!ui.scr||ui.scr.t==='plan'||ui.scr.t==='rut'))render()}
 function paraDuo(){duo.off.forEach(f=>f());duo.off=[];duo.listo=duo.on=false;duo.choque=null;duo.est='';clearTimeout(duo.tm)}
 let gen=0;
+async function carga(){
+  if(!duo.M){const[a,b]=await Promise.all([import(FBURL+'firebase-app.js'),import(FBURL+'firebase-database.js')]);if(!duo.M){duo.db=b.getDatabase(a.initializeApp(FC));duo.M=b}}
+}
+/* lista de miembros de un grupo, para elegir tu perfil en un móvil nuevo */
+async function leeGrupo(c){
+  await carga();
+  const s=await Promise.race([duo.M.get(duo.M.ref(duo.db,`duo/${c}/u`)),new Promise((_,no)=>setTimeout(()=>no(Error('sin red')),10000))]);
+  return limpiaGrupo(s.val());
+}
+function limpiaGrupo(v,yo){
+  const o={};for(const id in v||{}){if(id===yo||!esId(id)||!v[id]?.ph)continue;const m=sano(v[id]);if(m)o[id]=m}return o;
+}
 async function iniciaDuo(){
-  const g=++gen;paraDuo();if(!FB||!S.me?.code)return;
+  const g=++gen;paraDuo();if(!FB||!S.me?.code||!S.me.ph)return;
   if(!FC.databaseURL){duo.est='Falta la línea databaseURL en firebaseConfig. Crea la Realtime Database y copia el bloque otra vez.';return repinta()}
   try{
-    if(!duo.M){const[a,b]=await Promise.all([import(FBURL+'firebase-app.js'),import(FBURL+'firebase-database.js')]);duo.M=b;duo.db=b.getDatabase(a.initializeApp(FC))}
+    await carga();
     if(g!==gen)return;
-    const{ref,onValue}=duo.M,R='duo/'+S.me.code,yo=S.me.u,el=yo===1?2:1;
+    const{ref,onValue}=duo.M,R='duo/'+S.me.code;
     duo.off.push(onValue(ref(duo.db,'.info/connected'),s=>{duo.on=s.val()===true;if(duo.on)duo.est='';repinta()}));
-    duo.off.push(onValue(ref(duo.db,R+'/u/'+el),s=>{const f=sano(s.val());if(f){S.fr=f;kv('fr')}repinta()},falloFB));
-    duo.off.push(onValue(ref(duo.db,R+'/u/'+yo),s=>{const v=s.val(),pr=!duo.listo;duo.listo=true;duo.choque=v?.dev&&v.dev!==S.me.dev?String(v.n||'Alguien').slice(0,20):null;if(duo.choque)repinta();else if(pr){publica();repinta()}},falloFB));
+    duo.off.push(onValue(ref(duo.db,R+'/u'),s=>{
+      const v=s.val()||{},m=v[S.me.u],pr=!duo.listo;duo.listo=true;
+      if(S.me.claim&&m?.dev===S.me.dev){delete S.me.claim;kv('me')}
+      duo.choque=!S.me.claim&&m?.dev&&m.dev!==S.me.dev;
+      S.grp=limpiaGrupo(v,S.me.u);kv('grp');
+      /* restos de la versión Usuario 1 / Usuario 2 */
+      if(S.me.old){if(v[S.me.old]?.dev===S.me.dev)duo.M.set(ref(duo.db,R+'/u/'+S.me.old),null).catch(falloFB);delete S.me.old;kv('me')}
+      if(pr&&!duo.choque)publica();repinta();
+    },falloFB));
     duo.off.push(onValue(ref(duo.db,R+'/plans'),s=>recibe(s.val()||{}),falloFB));
   }catch(e){if(g===gen)falloFB(e)}
 }
 function publica(){ // envía mi resumen, sin bloquear nada
-  clearTimeout(duo.tm);if(!duo.M||!duo.listo||duo.choque||!S.me?.code)return;
+  clearTimeout(duo.tm);if(!duo.M||!duo.listo||duo.choque||!S.me?.code||!S.me.ph)return;
   duo.tm=setTimeout(()=>duo.M.set(duo.M.ref(duo.db,`duo/${S.me.code}/u/${S.me.u}`),resumen()).catch(falloFB),700);
 }
 function recibe(R){
@@ -906,22 +936,24 @@ function tocaPlan(p=plan(ui.scr.pid||ui.scr.id)){p.t=Math.max(Date.now(),(p.t||0
 function lapida(p){S.tomb[p.id]=Math.max(Date.now(),(p.t||0)+1);kv('tomb');envia()}
 function ejemplo(){const mus={},dias={};[[0,{pec:6,tri:4,del:3}],[2,{qua:9,glu:5,gem:3}],[3,{dor:10,tra:5,bic:6}],[6,{pec:8,tri:9,del:7,delp:4}],[8,{qua:10,glu:9,ham:12}],[10,{dor:9,tra:6,bic:13}]].forEach(([n,m])=>mus[addD(hoy(),-n)]=m);for(let i=0;i<60;i++)if(i%7!==1&&i%7!==4&&i%7!==6)dias[addD(hoy(),-i)]=1;return{n:'Álex',t:Date.now(),goal:3,peso:78.4,dias,mus,last:{n:'Empuje',start:Date.now()-36e5*3,min:62,vol:7340,ser:21}}}
 function vDuo(){
-  const link=FB&&S.me?.code,F=link?S.fr:ui.demo?ejemplo():null,d6=addD(hoy(),-13),m=hoy().slice(0,7),{day,ss}=calc(),u=ss.at(-1);
+  const link=FB&&S.me?.code,todos=link?miembros():[],ver=todos.filter(([id])=>!S.ocultos.includes(id)),sel=ver.find(([id])=>id===S.me.rival)||ver[0],F=link?sel?.[1]:ui.demo?ejemplo():null,d6=addD(hoy(),-13),m=hoy().slice(0,7),Y=resumen();
   const mf={};if(F)for(const k in F.mus)if(k>=d6&&k<=hoy())for(const x in F.mus[k])mf[x]=(mf[x]||0)+F.mus[k][x];entero(mf);
-  const mia=suma14(),gana=Object.keys(MN).filter(x=>(mia[x]||0)>(mf[x]||0)).length,pierde=Object.keys(MN).filter(x=>(mia[x]||0)<(mf[x]||0)).length;datM.duo=mia;datM.duoB=mf;datM.rival=F?.n;
+  const mia={};for(const k in Y.mus)if(k>=d6&&k<=hoy())for(const x in Y.mus[k])mia[x]=(mia[x]||0)+Y.mus[k][x];entero(mia);
+  const gana=Object.keys(MN).filter(x=>(mia[x]||0)>(mf[x]||0)).length,pierde=Object.keys(MN).filter(x=>(mia[x]||0)<(mf[x]||0)).length;datM.duo=mia;datM.duoB=mf;datM.rival=F?.n;
   const mes=o=>Object.keys(o).filter(k=>k.startsWith(m)).length,cmp=(a,t,b,x)=>`<div class="cmp"><div><b>${a}</b><span class="sm mu">${t}</span><b>${b}</b></div>${x?`<div class="two"><u><i style="width:${a/Math.max(a,b,1)*100}%"></i></u><u><i style="width:${b/Math.max(a,b,1)*100}%"></i></u></div>`:''}</div>`;
   const uC=(n,l)=>`<div class="card"><p class="sm mu">${esc(n)}</p>${l?`<h3 class="ell" style="margin:4px 0">${esc(l.n)}</h3><p class="sm mu">${cap(hace(l.start))}</p><p class="n" style="margin-top:8px">${durTxt(l.min*6e4)}<br>${vol(l.vol)}</p>`:'<p class="sm" style="margin-top:8px">Sin entrenos</p>'}</div>`;
-  const av=duo.choque?`<div class="card"><h3>El Usuario ${S.me.u} ya está en uso</h3><p class="sm mu" style="margin:8px 0 16px">${esc(duo.choque)} usa ese número desde otro móvil.</p>${op('otroU',`Soy el Usuario ${S.me.u===1?2:1}`,'','p')}${op('esMio','Soy yo, he cambiado de móvil')}</div>`:duo.est?`<div class="card sm">${esc(duo.est)}</div>`:'';
-  const pie=!FB?`<div class="card"><h3>Todavía sin conectar</h3><p class="sm mu" style="margin:8px 0 16px">Cuando pegues la configuración de Firebase, aquí verás los datos de tu amigo en tiempo real.</p>${op('demo',ui.demo?'Quitar el ejemplo':'Ver un ejemplo')}</div>`
-  :!link?`<div class="card"><h3>Conecta con tu amigo</h3><p class="sm mu" style="margin:8px 0 16px">Uno crea el código y el otro lo escribe en su móvil. Verá tu peso, tus días y tus músculos trabajados.</p>${op('crear','Crear código','','p')}${op('codigo','Tengo un código')}</div>`
-  :`<div class="card"><div class="fx sb"><h3>Vuestro código</h3><span class="sm ${duo.on?'up':'mu'}">${duo.on?'Conectado':'Sin conexión'}</span></div><div class="code">${verCod(S.me.code)}</div>${op('copiaC','Copiar código')}${op('salir','Desconectar','','d')}</div>`;
-  if(!F)return`<div class="top"><h1>Dúo</h1></div>${av}${link?'<div class="card emp">Esperando a tu amigo. Pásale el código y elegid números distintos.</div>':''}${pie}`;
-  return`<div class="top"><h1>Dúo</h1>${!link?'<span class="tag">Datos de ejemplo</span>':''}</div>${av}
+  const av=duo.choque?`<div class="card"><h3>Tu perfil está en otro móvil</h3><p class="sm mu" style="margin:8px 0 16px">Se ha entrado con tu PIN desde otro dispositivo y este ha dejado de enviar datos.</p>${op('esMio','Volver a usar este móvil','','p')}</div>`:duo.est?`<div class="card sm">${esc(duo.est)}</div>`:'';
+  const pie=!FB?`<div class="card"><h3>Todavía sin conectar</h3><p class="sm mu" style="margin:8px 0 16px">Cuando pegues la configuración de Firebase, aquí verás los datos de tu grupo en tiempo real.</p>${op('demo',ui.demo?'Quitar el ejemplo':'Ver un ejemplo')}</div>`
+  :!link?`<div class="card"><h3>Tu grupo privado</h3><p class="sm mu" style="margin:8px 0 16px">Uno crea el código y los demás lo escriben en su móvil, hasta ${MAXG} personas. Verán tu nombre, peso, días, músculos y último entreno.</p>${op('crear','Crear código','','p')}${op('codigo','Tengo un código')}</div>`
+  :`<div class="card"><div class="fx sb"><h3>Código del grupo</h3><span class="sm ${duo.on?'up':'mu'}">${duo.on?'Conectado':'Sin conexión'}</span></div><div class="code">${verCod(S.me.code)}</div><p class="sm mu" style="margin-bottom:12px">${todos.length+1} de ${MAXG}: ${esc([S.me.name,...todos.map(t=>t[1].n)].join(', '))}</p>${op('copiaC','Copiar código')}${todos.length?op('rivales','Mostrar u ocultar rivales'):''}${op('salir','Salir del grupo','','d')}</div>`;
+  const chips=ver.length>1?`<div class="chips rivales">${ver.map(([id,o])=>`<button class="chip ${id===sel[0]?'on':''}" data-a="rival" data-id="${esc(id)}" aria-pressed="${id===sel[0]}">${esc(o.n)}</button>`).join('')}</div>`:'';
+  if(!F)return`<div class="top"><h1>VS</h1></div>${av}${link?`<div class="card emp">${todos.length?'Tienes a todos ocultos.':'Esperando a tu grupo. Pásales el código.'}</div>`:''}${pie}`;
+  return`<div class="top"><h1>VS</h1>${!link?'<span class="tag">Datos de ejemplo</span>':''}</div>${av}${chips}
   <div class="card"><div class="mar"><div><p class="ell sm" style="font-weight:700">${esc(S.me.name)}</p><b class="n ac">${gana}</b></div><span class="sm mu">músculos<br>ganados</span><div><p class="ell sm" style="font-weight:700">${esc(F.n)}</p><b class="n el">${pierde}</b></div></div></div>
   <div class="seg">${['Delante','Detrás'].map((t,i)=>`<button data-a="cara" data-v="${i}" class="${ui.cara===i?'on':''}">${t}</button>`).join('')}</div>
   <div class="vs"><div class="card map one">${cara(ui.cara?BACK:FRONT,'tú',mia,'duo')}</div><span class="vsb">VS</span><div class="card map one">${cara(ui.cara?BACK:FRONT,esc(F.n),mf,'duo')}</div></div><p class="sm mu" style="text-align:center;margin-top:14px">Toca un músculo para ver el pique</p>${leyenda}
-  <div class="card" style="margin-top:24px">${cmp(mes(day),'días este mes',mes(F.dias),1)}${cmp(racha(),'semanas de racha',rachaDe(k=>F.dias[k],1),1)}${cmp(pesoAct()?fmt(pesoAct()):'–','kg de peso',F.peso?fmt(F.peso):'–')}</div>
-  <h2>Último entreno</h2><div class="vs">${uC(S.me.name,u&&{n:u.n,start:u.start,min:Math.max(1,(u.end-u.start)/6e4),vol:volS(u)})}${uC(F.n,F.last)}</div>${link?`<p class="xs mu" style="text-align:center;margin:14px 0 24px">Datos de ${esc(F.n)}: ${F.t?new Date(F.t).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'–'}</p>`:'<div style="height:24px"></div>'}${pie}`;
+  <div class="card" style="margin-top:24px">${cmp(mes(Y.dias),'días este mes',mes(F.dias),1)}${cmp(racha(),'semanas de racha',rachaDe(k=>F.dias[k],1),1)}${cmp(Y.peso?fmt(Y.peso):'–','kg de peso',F.peso?fmt(F.peso):'–')}</div>
+  <h2>Último entreno</h2><div class="vs">${uC(S.me.name,Y.last)}${uC(F.n,F.last)}</div>${link?`<p class="xs mu" style="text-align:center;margin:14px 0 24px">Datos de ${esc(F.n)}: ${F.t?new Date(F.t).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'–'}</p>`:'<div style="height:24px"></div>'}${pie}`;
 }
 /* ───────── copia de seguridad ───────── */
 const volcado=()=>JSON.stringify({app:'migym',v:3,fecha:new Date().toISOString(),plans:S.plans,custom:S.custom,body:S.body,cfg:S.cfg,notas:S.notas,sessions:S.sessions,active:S.active});
@@ -947,7 +979,8 @@ function importar(txt){
 /* ───────── acciones ───────── */
 const rutina=()=>plan(ui.scr.pid)?.days.find(d=>d.id===ui.scr.id);
 const mueve=(l,i,d)=>{const j=i+d;if(j>=0&&j<l.length)[l[i],l[j]]=[l[j],l[i]]};
-const conecta=c=>{S.me.code=c;S.fr=null;kv('me');kv('fr');sheet(null);render();iniciaDuo()};
+const conecta=c=>{S.me.code=c;S.grp={};kv('me');kv('grp');sheet(null);render();iniciaDuo()};
+const dentro=()=>{ui.join=null;sheet(null);ui.scr=S.active?{t:'live'}:null;render(true);iniciaDuo()};
 const A={
   tab(d){ui.tab=d.k;ui.scr=null;ui.pad=null;pintaPad();render(true)},back:volver,close(){sheet(null);render()},cfg(){sheet({t:'cfg'})},
   set(d){ui[d.k]=d.k==='rng'||d.k==='met'?+d.v:d.v;render()},
@@ -992,7 +1025,7 @@ const A={
   pdup(){const o=plan(ui.scr.id),p=clon(o);p.id=uid();delete p.sh;p.n=o===BASE?'Mi rutina':o.n+' (copia)';p.days.forEach(d=>d.id=uid());A._np(p);toast('Copia creada y en uso')},
   async pdf(){const p=plan(ui.scr.id);if(!p.days.some(d=>d.ex.length))return toast('Añade ejercicios antes de exportar');try{await cargaPDF()}catch(e){return toast('Necesitas conexión para crear el PDF')}await entrega(hazPDF(p).output('blob'),(slug(p.n)||'rutina')+'.pdf',p.n)},
   prm(){const p=plan(ui.scr.id);ask('¿Eliminar la rutina?','Tus entrenos anteriores se conservan.','Eliminar',()=>{if(p.sh!==false)lapida(p);S.plans=S.plans.filter(x=>x!==p);if(S.cfg.plan===p.id){S.cfg.plan='base';kv('cfg')}kv('plans');ui.scr=null;render(true)},true)},
-  pshare(){const p=plan(ui.scr.id);if(!S.me.code){ui.tab='duo';ui.scr=null;render(true);return toast('Primero conecta con tu amigo')}if(p.sh===false){delete p.sh;delete S.tomb[p.id];kv('tomb');tocaPlan(p)}else{p.sh=false;kv('plans');lapida(p)}render()},
+  pshare(){const p=plan(ui.scr.id);if(!S.me.code){ui.tab='duo';ui.scr=null;render(true);return toast('Primero únete a un grupo')}if(p.sh===false){delete p.sh;delete S.tomb[p.id];kv('tomb');tocaPlan(p)}else{p.sh=false;kv('plans');lapida(p)}render()},
   dnew(){const p=plan(ui.scr.id),d={id:uid(),n:'Día '+(p.days.length+1),day:null,ex:[]};p.days.push(d);tocaPlan(p);ui.scr={t:'rut',pid:p.id,id:d.id};render(true)},
   dedit(d){ui.scr={t:'rut',pid:ui.scr.id,id:d.id};render(true)},
   rday(d){const r=rutina();r.day=r.day===+d.i?null:+d.i;tocaPlan();render()},
@@ -1008,14 +1041,47 @@ const A={
   medx(d){delete S.body.m[d.d][d.k];if(!Object.keys(S.body.m[d.d]).length)delete S.body.m[d.d];kv('body');render();pintaSheet()},
   obj(d){S.body.p.obj=d.v;kv('body');render()},pfs(d){S.body.p[d.k]=d.k==='dia'?+d.v:d.v;kv('body');document.querySelectorAll(`#sheet [data-a=pfs][data-k=${d.k}]`).forEach(b=>b.classList.toggle('on',b.dataset.v===d.v))},
   pfok(){const P=S.body.p,f=!pesoAct()?'tu peso':!P.altura?'tu altura':!P.edad?'tu edad':'';if(f)return toast('Revisa '+f);sheet(null);ui.cu='an';ui.scr=null;render(true);publica()},goal(d){S.cfg.goal=Math.min(7,Math.max(1,S.cfg.goal+ +d.d));kv('cfg');pintaSheet();render();publica()},
-  quien(){sheet(null);ui.scr={t:'hola'};render(true)},soy(d){ui.scr.d.u=+d.u;render()},
-  entrar(){const d=ui.scr.d,u=S.me?.u;S.me={dev:uid(),...S.me,u:d.u,name:d.name.trim()||'Usuario '+d.u};kv('me');if(u&&u!==d.u){S.fr=null;kv('fr')}ui.scr=S.active?{t:'live'}:null;render(true);if(u!==d.u)iniciaDuo();else publica()},
+  quien(){sheet(null);ui.scr={t:'hola'};render(true)},hfin(){ui.scr=null;render(true)},
+  entrar(){
+    const d=ui.scr.d,name=d.name.trim(),me=S.me,ya=!!me?.ph;
+    if(!name)return toast('Escribe tu nombre');
+    if((d.pin||!ya)&&!/^\d{4}$/.test(d.pin))return toast('El PIN son 4 números');
+    const u=ya?me.u:uid();
+    S.me={dev:uid(),...me,u,name,ph:d.pin?pinH(d.pin,u):me.ph};
+    if(!ya&&(me?.u===1||me?.u===2))S.me.old=me.u;
+    if(ui.join){S.me.code=ui.join;S.grp={};kv('grp')}
+    kv('me');dentro();if(ya)toast('Perfil guardado');
+  },
   demo(){ui.demo=!ui.demo;render(true)},codigo(){sheet({t:'code'})},
   crear(){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';conecta([...crypto.getRandomValues(new Uint8Array(16))].map(n=>a[n%32]).join(''))},
-  unir(){const c=limpiaCod($('cc').value);if(c.length!==16)return toast('El código tiene 16 letras y números');conecta(c)},
+  async unir(){
+    const c=limpiaCod($('cc').value);if(c.length!==16)return toast('El código tiene 16 letras y números');
+    if(ui.busca)return;ui.busca=true;toast('Buscando el grupo…');
+    let m;try{m=await leeGrupo(c)}catch(e){return toast('No se ha podido leer el grupo. Revisa la conexión.')}finally{ui.busca=false}
+    if(S.me?.ph)delete m[S.me.u];
+    if(Object.keys(m).length)return sheet({t:'quienes',code:c,m});
+    if(S.me?.ph)return conecta(c);
+    ui.join=c;sheet(null);render();toast('Grupo sin miembros todavía. Crea tu perfil.');
+  },
+  soy(d){const s=ui.sheet;sheet({t:'pin',code:s.code,m:s.m,id:d.id})},
+  nuevoG(){
+    const s=ui.sheet;if(Object.keys(s.m).length>=MAXG)return toast('El grupo está completo');
+    if(S.me?.ph)return conecta(s.code);
+    ui.join=s.code;sheet(null);render();
+  },
+  reclama(){
+    const{code,m,id}=ui.sheet,o=m[id],pin=$('pc').value;
+    if(pinH(pin,id)!==o.ph)return toast('PIN incorrecto');
+    S.me={dev:S.me?.dev||uid(),u:id,name:o.n,ph:o.ph,code,claim:1,prev:{dias:o.dias,mus:o.mus,last:o.last,peso:o.peso||null}};
+    S.grp={};S.cfg.goal=o.goal;kv('me');kv('grp');kv('cfg');dentro();toast('Hola de nuevo, '+o.n);
+  },
+  rival(d){S.me.rival=d.id;kv('me');render()},rivales(){sheet({t:'ocultar'})},
+  ojo(d){S.ocultos=S.ocultos.includes(d.id)?S.ocultos.filter(x=>x!==d.id):[...S.ocultos,d.id];kv('ocultos');pintaSheet();render()},
   async copiaC(){try{await navigator.clipboard.writeText(verCod(S.me.code));toast('Código copiado')}catch(e){toast('Mantén pulsado el código para copiarlo')}},
-  salir(){ask('¿Desconectar el modo Dúo?','Tus datos y rutinas se quedan en este móvil.','Desconectar',()=>{delete S.me.code;S.fr=null;kv('me');kv('fr');gen++;paraDuo();duo.rem=null;render(true)},true)},
-  otroU(){S.me.u=S.me.u===1?2:1;S.fr=null;kv('me');kv('fr');iniciaDuo();render()},esMio(){duo.choque=null;publica();render()},
+  salir(){ask('¿Salir del grupo?','Tus datos y rutinas se quedan en este móvil. Los demás dejarán de verte.','Salir',()=>{
+    if(duo.M&&!duo.choque)duo.M.set(duo.M.ref(duo.db,`duo/${S.me.code}/u/${S.me.u}`),null).catch(()=>{});
+    delete S.me.code;delete S.me.claim;S.grp={};kv('me');kv('grp');gen++;paraDuo();duo.rem=null;render(true)},true)},
+  esMio(){S.me.claim=1;kv('me');duo.choque=false;publica();render()},
   exp:exportar,async cpy(){try{await navigator.clipboard.writeText(volcado());toast('Datos copiados. Pégalos en Notas.')}catch(e){toast('No se ha podido copiar')}},imp(){sheet({t:'imp'})},impok(){importar($('ft').value)}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset)});
@@ -1024,6 +1090,7 @@ document.addEventListener('input',e=>{
   if(t.id==='q'){ui.lq=v;$('plist').innerHTML=lista(ui.sheet?'pk':'exv');return}
   switch(d.f){
     case'yo':ui.scr.d.name=v;break;
+    case'pin':ui.scr.d.pin=t.value=v.replace(/\D/g,'').slice(0,4);break;
     case'nn':ui.sheet.n=v;break;
     case'nota':{const t=v.trim();if(t)S.notas[ui.sheet.e]=t;else delete S.notas[ui.sheet.e];kv('notas');break}
     case'sn':cur().n=v||'Entreno';touch();break;
@@ -1034,6 +1101,7 @@ document.addEventListener('input',e=>{
 case'pf':{let n=parseFloat(v.replace(',','.'));if(d.k==='altura'&&n>=1&&n<2.5&&/[.,]\d\d/.test(v))n=Math.round(n*100);const r={altura:[100,250],edad:[10,110],peso:[30,300]}[d.k],ok=n>=r[0]&&n<=r[1];if(d.k==='peso'){if(ok)S.body.w[hoy()]=Math.round(n*10)/10}else if(ok)S.body.p[d.k]=n;else delete S.body.p[d.k];kv('body')}
   }
 });
+document.addEventListener('input',e=>{if(e.target.id==='pc')e.target.value=e.target.value.replace(/\D/g,'').slice(0,4)});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='nf'){e.preventDefault();A.close()}});
 document.addEventListener('change',async e=>{
   const t=e.target;
@@ -1052,7 +1120,7 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState!=='visible'){if(S.active)saveActive();return}
   if(ui.sheet||ui.pad||ui.scr?.t==='rut'||ui.scr?.t==='hola'||(ui.scr?.t==='live'&&ui.scr.id))return tick();
-  if(S.active&&S.me){ui.sj=null;ui.scr={t:'live'};render();scrollTo(0,0)}else if(!ui.scr)render();
+  if(S.active&&S.me?.ph){ui.sj=null;ui.scr={t:'live'};render();scrollTo(0,0)}else if(!ui.scr)render();
   publica();
 });
 window.addEventListener('online',()=>{if(!duo.M)iniciaDuo()});
@@ -1104,7 +1172,7 @@ function migraV1(){ // recupera lo apuntado en la primera versión
     if(!v[0]){if(!r2&&!S.sessions.length)migraV1();S.plans=deV2(r2);if(S.plans[0])S.cfg.plan=S.plans[0].id;S.custom=arreglaC(S.custom);['plans','custom','body','cfg'].forEach(kv)}
     try{const m=JSON.parse(localStorage.getItem('migym-activo')||'null');if(m&&(m.t>(S.active?.t||0))&&!S.sessions.some(s=>s.id===m.id))S.active=m}catch(e){}
   }catch(e){db=null}
-  if(!S.me)ui.scr={t:'hola'};else if(S.active)ui.scr={t:'live'};
+  if(!S.me?.ph)ui.scr={t:'hola'};else if(S.active)ui.scr={t:'live'};
   render(true);iniciaDuo();buscaVersion();
   try{if(sessionStorage.getItem('migym-act')){sessionStorage.removeItem('migym-act');toast('App actualizada')}}catch(e){}
   try{persist=await navigator.storage?.persisted?.()||await navigator.storage?.persist?.()||false}catch(e){}

@@ -2,7 +2,7 @@
    - Abre la app desde el móvil al instante, con o sin cobertura.
    - Cuando hay red, guarda por detrás la última versión publicada.
    No hay que tocar este archivo al actualizar la app: basta con subir el index.html nuevo. */
-const CACHE = 'migym-app-1';
+const CACHE = 'migym-app-2';
 const LIBS = 'migym-libs-1';
 const RAIZ = new URL('./', self.registration.scope).href;
 const PDF = 'https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js';
