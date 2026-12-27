@@ -165,6 +165,9 @@ nav{grid-template-columns:repeat(5,1fr)}nav button span{width:50px}
 .tx2 p{margin:0 0 12px}.tx2 p:not(.n){color:var(--mu)}.tx2 b{color:var(--tx)}.tx2 .li{color:var(--tx)}.seg button{padding:0 4px;line-height:1.15}
 .nt{display:flex;align-items:center;gap:8px;min-height:44px;max-width:100%;margin:2px 0 -4px;text-align:left;font-size:15px;font-weight:600;color:var(--ac)}.nt svg{width:17px;height:17px;flex:none}.nt span{overflow-wrap:anywhere;min-width:0}.nt.v{color:var(--mu);font-weight:500;font-size:14px}
 .pin{font-size:26px;letter-spacing:.4em;text-align:center}.rivales{margin-bottom:14px}.rivales .chip{flex:none;white-space:nowrap}
+.k0{fill:#27272a}.k1{fill:#8d857e}.k2{fill:#c2763b}.k3{fill:#cbd5e1}.k4{fill:#facc15}.k5{fill:#ef4444}.k6{fill:#22c55e}.k7{fill:#38bdf8}.k8{fill:#a855f7;filter:drop-shadow(0 0 4px #a855f7b0)}.k9{fill:#f0abfc;filter:drop-shadow(0 0 5px #f0abfcc0)}
+.rangos{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 0;margin-top:20px;text-align:center;font-size:12px;font-weight:700}.rangos span{width:20%;display:flex;flex-direction:column;align-items:center;gap:4px}.ins-s{width:46px;height:46px}.med{width:62px;height:62px;flex:none}
+.duelo{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;text-align:center}.av p{font-weight:700;margin-top:10px}.av b{font-size:13px}.ava{position:relative;display:flex;align-items:center;justify-content:center;width:112px;height:112px;margin:16px auto 0;border-radius:50%;border:4px solid;background:var(--c2)}.ava img{width:100%;height:100%;border-radius:50%;object-fit:cover}.ava>span{font-size:44px;font-weight:850}.sello{position:absolute;width:52px;height:52px;bottom:-18px;left:50%;margin-left:-26px}.duelo{margin:4px 0 16px}.av p{margin-top:20px!important;font-size:18px}.ff{position:absolute;opacity:0;width:1px;height:1px}label.ava,label.foto{cursor:pointer;position:relative}label.foto{display:inline-flex;align-items:center}
 </style>
 </head>
 <body>
@@ -325,20 +328,67 @@ const ANT='M53,154C58,155 63,153 65,154C69,166 73,181 74,194C71,198 68,198 66,19
 const FRONT=[['tra','M9,53C11,61 18,64 28,67C21,70 11,70 3,72C5,65 7,59 9,53Z'],['pec','M2,75C14,71 27,72 37,80C42,90 38,104 28,109C18,112 8,110 2,105Z'],['del','M31,69C46,70 55,79 57,97C57,105 54,108 51,105C47,95 42,82 31,74Z'],['bic','M45,109C50,113 56,112 59,117C62,128 63,138 63,147C57,150 53,149 51,143C48,131 45,120 45,109Z'],['ant',ANT],
 ['abs','M2,113Q9,112 15,115V127H2ZM2,130H15V144H2ZM2,147H15V161H2ZM2,164H15C15,180 9,196 2,204Z'],['obl','M18,115C26,115 33,112 39,109C40,128 36,146 35,165C32,174 26,184 18,191Z'],['add','M3,217C8,212 12,209 15,209C12,228 13,247 15,264C10,250 5,234 3,217Z'],['qua','M19,205C29,197 38,195 42,207C46,232 44,256 37,278C32,284 24,284 20,276C15,252 15,226 19,205Z'],['gem','M31,300C37,298 39,307 38,319C37,336 32,352 29,365C26,349 26,320 31,300ZM17,303C22,306 23,317 22,330C21,341 20,350 19,355C15,338 14,318 17,303Z']];
 const BACK=[['tra','M1,48L8,49C11,60 18,64 31,68C24,76 13,92 2,124Z'],['delp','M34,69C47,70 55,79 57,97C57,105 54,107 51,104C46,92 38,83 27,80C30,76 32,72 34,69Z'],['dor','M21,87C29,84 38,89 43,104C42,126 37,144 34,157C24,152 12,141 6,127C11,114 15,101 21,87Z'],['tri','M46,107C51,111 57,110 59,115C62,127 64,138 63,148C57,151 52,149 50,142C47,130 46,118 46,107Z'],['ant',ANT],['lum','M2,133C10,145 20,155 33,161C32,168 29,172 25,173C16,171 8,172 2,178Z'],['glu','M2,183C12,175 30,175 40,185C46,198 45,212 36,218C24,222 8,220 2,213Z'],['ham','M6,222C18,226 33,226 43,220C46,240 43,262 36,282C28,286 20,284 16,278C11,260 7,240 6,222Z'],['gem','M16,297C24,292 34,292 39,300C41,316 37,334 31,350C26,354 21,352 18,344C14,326 13,311 16,297Z']];
-/* rangos por series efectivas de los últimos 14 días: [nombre, color, desde] */
-const RG=[['Frío','#27272A',0],['Base','#64748B',1],['Activo','#10B981',6],['Fuerte','#06B6D4',12],['Élite','#A855F7',18],['Ápice','#FACC15',24]];
-const rango14=n=>n>=24?5:n>=18?4:n>=12?3:n>=6?2:n>=1?1:0;
+/* rangos: 85 puntos de fuerza (tu mejor marca frente a tu peso) y 15 de constancia (series en 8 semanas).
+   [nombre, color, puntos mínimos] */
+const RG=[['Sin rango','#3f3f46',0],['Hierro','#8d857e',1],['Bronce','#c2763b',15],['Plata','#cbd5e1',25],['Oro','#facc15',35],['Rubí','#ef4444',45],['Esmeralda','#22c55e',55],['Diamante','#38bdf8',66],['Campeón','#a855f7',77],['Leyenda','#f0abfc',88]];
+const tier=p=>{let i=0;RG.forEach((r,k)=>{if(p>0&&p>=r[2])i=k});return i};
+/* carga máxima estimada de referencia (hombre), en veces el peso corporal */
+const REF_M={pec:1,dor:1.2,tra:1.5,del:.4,delp:.8,bic:.6,tri:.7,ant:.5,qua:1.5,ham:1,glu:1.5,gem:2,add:1.3,lum:1.5,abs:1,obl:.8};
+const REF_E=[[/agarre cerrado/,1.5],[/(press banca|press inclinado|press declinado|inclinado) .*mancuernas|press banca con mancuernas/,.65],[/press (banca|inclinado|declinado|en multipower|en suelo|convergente|de pecho)/,1.6],[/aperturas .*mancuernas/,.35],[/aperturas|cruce/,1],[/peso muerto rumano|piernas rigidas/,2.2],[/peso muerto a una/,1.2],[/peso muerto/,2.75],[/rack pull/,3],[/bulgara|zancada|subidas|step/,1],[/sentadilla frontal/,1.8],[/goblet/,.8],[/hack|pendulum/,2.5],[/sentadilla/,2.25],[/prensa a una/,2],[/prensa/,4],[/hip thrust/,2.75],[/remo .*mancuerna/,.7],[/remo al menton/,.8],[/remo/,1.4],[/jalon/,1.4],[/press militar|push press/,1.1],[/hombro con mancuernas|arnold/,.45],[/press de hombro/,1.2],[/elevaciones/,.3],[/face pull/,.8],[/martillo|curl (con mancuernas|alterno|inclinado|concentrado|arana)/,.35],[/curl femoral/,1],[/curl/,.75],[/extension de cuadriceps/,1.5]];
+function fuerzas(){
+  const bw=pesoAct(),sf=S.body.p.sexo==='mujer'?.65:1,d=addD(hoy(),-55),o={};
+  if(bw)calc().ss.forEach(s=>s.ex.forEach(x=>{
+    const e=EX(x.e);if(e.t==='t')return;const n=norm(e.n);let frac=0;
+    if(e.t==='b'){if(/asistid|banco/.test(n))return;frac=/dominada|fondos/.test(n)?1:/flexion/.test(n)?.65:0;if(!frac)return}
+    const esp=REF_E.find(q=>q[0].test(n)),std=e.t==='b'?(/flexion/.test(n)?1.3:1.75):esp?.[1];
+    x.sets.filter(vale).forEach(q=>{
+      const e1=epley((frac?frac*bw:0)+(q.k||0),Math.min(q.r||0,20));if(!e1)return;
+      const pon=(m,w)=>{const ref=(std||REF_M[m])*sf,v=e1/bw/ref*w;if(!o[m]||v>o[m].v)o[m]={v,e1,n:e.n,ref,w,bw}};
+      (e.p||GM[e.g]||[]).forEach(m=>pon(m,1));(e.s||[]).forEach(m=>pon(m,.8));
+    });
+  }));
+  return{o,ser:musculosDe(calc().ss.filter(s=>iso(s.start)>=d)),todo:musculosDe(calc().ss)};
+}
+const constancia=(M,m)=>Math.min(1,(M.ser[m]||0)/60);
+function puntos(M=fuerzas()){
+  const p={};for(const m in MN){
+    const f=M.o[m],c=constancia(M,m);
+    if(f)p[m]=Math.min(100,Math.max(1,Math.round(85*Math.pow(Math.min(1,f.v),1.8)+15*c)));
+    else if(M.todo[m])p[m]=Math.max(1,Math.round(60*c));
+  }
+  return p;
+}
+const global=p=>{const v=Object.values(p||{}).filter(x=>x>0);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):0};
+/* insignias propias: escudo (metales), gema hexagonal (4-6) y emblema con alas (7-9) */
+const insignia=(t,c='hx')=>{
+  const g=t?Math.ceil(t/3)-1:0,n=t?(t-1)%3+1:0,col=RG[t][1],
+  F=['M40 8L66 18V42C66 58 55 69 40 75C25 69 14 58 14 42V18Z','M40 6L68 23V57L40 74L12 57V23Z','M40 9L60 20V50L40 75L20 50V20Z'][g],
+  p=(d,f,x='')=>`<path d="${d}" fill="${f}"${x}/>`,en=k=>` transform="translate(40 41) scale(${k}) translate(-40 -41)"`;
+  let s='';
+  if(g===2)for(const m of['','translate(80 0) scale(-1 1)'])s+=`<g transform="${m}">${p('M24 24L1 13L7 29L2 30L11 43L6 45L27 55Z',col)}${p('M24 30L7 29L11 43L27 49Z','#000',' opacity=".3"')}</g>`;
+  s+=p(F,col,' stroke="#ffffff70" stroke-width="2.5" stroke-linejoin="round"')+p(F,'#000',' opacity=".34"'+en(.76))+p(F,col,en(.64));
+  s+=p(['M40 18L24 24V42C24 52 31 60 40 64Z','M40 20L22 31V51L40 62Z','M40 22L27 29V47L40 62Z'][g],'#fff',' opacity=".2"');
+  if(g===0)for(let i=0;i<n;i++){const y=43+i*10-(n-1)*5;s+=`<path d="M29 ${y}L40 ${y-8}L51 ${y}" fill="none" stroke="#0b0b0d" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>`}
+  else{
+    s+=g===1?p('M40 25L52 39L40 57L28 39Z','#0b0b0d')+p('M40 30L47 39H33Z','#fff',' opacity=".85"')+p('M33 39H47L40 50Z',col)
+      :p('M40 26L44 36L55 37L46 44L49 55L40 49L31 55L34 44L25 37L36 36Z','#0b0b0d')+p('M40 32L42.500 39H40Z','#fff',' opacity=".8"');
+    for(let i=0;i<n;i++)s+=`<circle cx="${40+(i-(n-1)/2)*9}" cy="${g===1?64:62}" r="2.800" fill="#fff"/>`;
+  }
+  if(t===9)s+=p('M25 15L23 1L33 8L40 0L47 8L57 1L55 15Z','#fde047',' stroke="#0b0b0d" stroke-width="1.500" stroke-linejoin="round"');
+  if(!t)s+='<path d="M30 41H50" stroke="#a1a1aa" stroke-width="6" stroke-linecap="round"/>';
+  return`<svg class="${c}" viewBox="0 0 80 80" aria-hidden="true">${s}</svg>`;
+};
 const nSer=n=>n===1?'1 serie':fmt(n)+' series';
 const datM={};
-const claseM=(n,modo)=>modo==='ses'?(!n?'r0':n<3?'t1':'r5'):'r'+rango14(n||0);
+const claseM=(n,modo)=>modo==='ses'?(!n?'r0':n<3?'t1':'r5'):'k'+tier(n||0);
 const cara=(L,t,d,id,modo)=>`<svg viewBox="-86 -2 172 402" role="group" aria-label="Cuerpo, ${t}">${['','scale(-1,1)'].map(f=>`<g${f?` transform="${f}"`:''}><path class="b" d="${FIG}"/></g>`).join('')}${['','scale(-1,1)'].map(f=>`<g${f?` transform="${f}"`:''}>${L.map(([m,p])=>`<path class="${claseM(d[m],modo)}" d="${p}"${id?` data-a="mus" data-m="${m}" data-id="${id}"`:''}><title>${MN[m]}</title></path>`).join('')}</g>`).join('')}</svg>`;
 function figura(d,id,modo){datM[id]=d;return`<div class="map" id="map-${id}">${cara(FRONT,'de frente',d,id,modo)}${cara(BACK,'de espaldas',d,id,modo)}</div>`}
 function mini(d){ // músculos del día, en la tarjeta principal
   const o={};d.ex.forEach(x=>{const e=EX(x.e);(e.p||GM[e.g]||[]).forEach(m=>o[m]=(o[m]||0)+x.s);(e.s||[]).forEach(m=>o[m]=(o[m]||0)+.5)});
   const t=L=>L.reduce((a,[m])=>a+(o[m]||0),0);return`<div class="hf map one" aria-hidden="true">${t(BACK)>t(FRONT)*1.15?cara(BACK,'',o,'','ses'):cara(FRONT,'',o,'','ses')}</div>`;
 }
-const leyenda='<div class="lg r">'+RG.map(([t,c])=>`<span><i style="background:${c}${c==='#27272A'?';box-shadow:0 0 0 1px #52525b':''}${c==='#FACC15'?';box-shadow:0 0 8px #facc15':''}"></i>${t}</span>`).join('')+'</div>';
-const hexa=n=>{const r=rango14(n);return`<svg class="hx" viewBox="0 0 74 80" aria-hidden="true"><path d="M37 3L69 21V59L37 77L5 59V21Z" fill="${RG[r][1]}" stroke="${r?RG[r][1]:'#52525b'}" stroke-width="5" stroke-linejoin="round"${r===5?' style="filter:drop-shadow(0 0 6px #facc15a0)"':''}/><text x="37" y="51" text-anchor="middle" fill="${r===0||r===4||r===1?'#fff':'#0a0a0a'}">${r}</text></svg>`};
+const leyenda='<div class="rangos">'+RG.slice(1).map((r,i)=>`<span>${insignia(i+1,'ins-s')}${r[0]}</span>`).join('')+'</div>';
+const hexa=p=>insignia(tier(p));
 const chip=(i,c='')=>`<span class="ch1 ${c}">${ic(i)}</span>`;
 const barra=p=>`<div class="pg"><i style="width:${Math.min(100,Math.max(0,p*100))}%"></i></div>`;
 
@@ -429,6 +479,10 @@ function toca(){ // qué día de la rutina toca ahora, o el que hayas elegido
   if(!D.length)return{h};
   const u=calc().ss.filter(s=>D.some(d=>d.id===s.rid)).pop(),i=u?D.findIndex(d=>d.id===u.rid):-1;return{d:D[(i+1)%D.length],h,t:'Te toca'};
 }
+function tarjetaRangos(){
+  const p=puntos(),g=global(p),t=tier(g);
+  return`<div class="card"><div class="fx" style="gap:14px">${insignia(t,'med')}<div class="g"><h3 style="font-size:20px">Tus rangos</h3><p class="sm mu">General: <b style="color:${t?RG[t][1]:'inherit'}">${RG[t][0]}</b></p></div></div>${pesoAct()?'':'<p class="sm mu" style="margin-top:10px">Apunta tu peso en Cuerpo para que cuente tu fuerza.</p>'}<div style="max-width:320px;margin:20px auto 0">${figura(p,'yo')}</div>${leyenda}</div>`;
+}
 const TAB={
 train(){
   const h=hoy(),{day,ss}=calc(),l=lunes(h),{d,p:pd,t,h:he,libre}=toca(),A0=S.active,r=racha(),u=ss.at(-1);let nW=0;
@@ -444,7 +498,7 @@ train(){
   <div class="bx"><span class="tp">${chip('fire')}Racha</span><div><div class="nn">${r}<small>${r===1?'semana':'semanas'}</small></div></div><span class="sm" style="font-weight:650;color:${nW?'var(--ac)':'var(--mu)'}">${nW?'Semana sumada':r?'Entrena para mantenerla':'Empieza con un entreno'}</span></div>
   <div class="bx"><span class="tp">${chip('cal')}Este mes</span><div class="nn">${nM}<small>${nM===1?'día':'días'}</small></div>${barra(nM/mt)}</div>
   <button class="bx w" ${u?`data-a="ses" data-id="${u.id}"`:'disabled'}><span class="fx" style="gap:14px;width:100%">${chip('dumb','gg')}<span class="g"><span class="sm mu" style="display:block">Último entreno${u?', '+hace(u.start):''}</span><b class="ell" style="display:block;font-size:20px">${u?esc(u.n):'Aún ninguno'}</b></span>${u?`<span class="n" style="font-size:24px;font-weight:850;white-space:nowrap">${durTxt(u.end-u.start)}</span>`:''}</span></button></div>
-  <div class="card"><div class="fx sb"><h3 style="font-size:20px">Tus rangos</h3><span class="sm mu">14 días</span></div><div style="max-width:320px;margin:20px auto 0">${figura(suma14(),'yo')}</div>${leyenda}</div>`;
+  ${tarjetaRangos()}`;
 },
 rut(){
   return`<div class="top"><h1>Rutinas</h1>${ibtn('pnew','plus','Crear rutina')}</div>
@@ -737,17 +791,18 @@ const SH={
   otro(){const t=toca(),ps=[enUso(),...planes().filter(p=>p!==enUso())],on=(p,d)=>t.d&&t.d.id===d.id&&(t.p||enUso())===p;return`<h2>¿Qué entrenas hoy?</h2>${ps.filter(p=>p.days.some(d=>d.ex.length)).map(p=>`${ps.length>1?`<p class="sm mu" style="margin:16px 0 8px">${esc(p.n)}</p>`:''}${p.days.filter(d=>d.ex.length).map(d=>op('elige',`<span class="g" style="flex:1;text-align:left">${esc(d.n)}</span><span class="sm" style="opacity:.7">${d.ex.length} ejercicios</span>`,`data-p="${esc(p.id)}" data-id="${esc(d.id)}"`,on(p,d)?'p':'')).join('')}`).join('')}<p style="height:10px"></p>${op('elige','Entreno libre','data-id=""',t.libre?'p':'')}`},
   day:s=>`<h2>${flarga(noon(s.k))}</h2>${(calc().day[s.k]||[]).map(sesCard).join('')}<p class="sm mu" style="margin:6px 0 10px">Añadir un entreno de este día</p>${enUso().days.filter(r=>r.ex.length).map(r=>op('past',esc(r.n),`data-id="${esc(r.id)}"`)).join('')}${op('past','Entreno libre')}`,
   whist:()=>`<h2>Registros de peso</h2>${Object.keys(S.body.w).sort().reverse().slice(0,120).map(d=>`<div class="li"><span class="g">${flarga(noon(d))}</span><b class="n">${fmt(S.body.w[d])} kg</b>${ibtn('wed','edit','Corregir','t',`data-k="${d}"`)}${ibtn('wdel','x','Borrar','t',`data-k="${d}"`)}</div>`).join('')||'<p class="emp">Sin registros.</p>'}`,
-  cfg(){const c=S.cfg;return`<h2>Ajustes</h2><div class="li"><div class="g"><b>${esc(S.me?.name||'')}</b><p class="sm mu">Perfil con PIN</p></div><button class="chip" data-a="quien">Cambiar</button></div><div class="li"><span class="g">Días por semana</span><div class="stp"><button data-a="goal" data-d="-1" aria-label="Menos">−</button><b class="n">${c.goal}</b><button data-a="goal" data-d="1" aria-label="Más">+</button></div></div><div class="li"><div class="g"><b>Copia de seguridad</b><p class="sm mu">${!db?'Almacenamiento bloqueado en este navegador.':persist?'Datos protegidos en este móvil.':'Tus datos están en este móvil.'}</p></div></div>${op('exp','Guardar archivo')}${op('cpy','Copiar datos')}${op('imp','Restaurar')}`},
+  cfg(){const c=S.cfg;return`<h2>Ajustes</h2><div class="li"><div class="g"><b>${esc(S.me?.name||'')}</b><p class="sm mu">Perfil con PIN</p></div><label class="chip foto">${S.me?.foto?'Cambiar foto':'Poner foto'}${inFoto}</label><button class="chip" data-a="quien">Cambiar</button></div><div class="li"><span class="g">Días por semana</span><div class="stp"><button data-a="goal" data-d="-1" aria-label="Menos">−</button><b class="n">${c.goal}</b><button data-a="goal" data-d="1" aria-label="Más">+</button></div></div><div class="li"><div class="g"><b>Copia de seguridad</b><p class="sm mu">${!db?'Almacenamiento bloqueado en este navegador.':persist?'Datos protegidos en este móvil.':'Tus datos están en este móvil.'}</p></div></div>${op('exp','Guardar archivo')}${op('cpy','Copiar datos')}${op('imp','Restaurar')}`},
   imp:()=>`<h2>Restaurar copia</h2><p class="mu sm" style="margin-bottom:14px">Sustituye todo lo que hay ahora en la app.</p><label class="btn" style="margin-bottom:12px">Elegir archivo<input type="file" id="fi" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px"></label><label class="f">O pega aquí los datos copiados<textarea class="in" id="ft" rows="4"></textarea></label>${op('impok','Restaurar','','p')}`,
   mus:s=>{
     const n=datM[s.id][s.m]||0,N=MN[s.m];
     if(s.id==='ses')return`<div class="rk">${chip('dumb','gg')}<div><h2 style="margin:0">${N}</h2><p class="mu">${n?nSer(n)+' en esta sesión':'Sin trabajar en esta sesión'}</p></div></div>`;
-    const lad=(a,b)=>`<div class="lad">${RG.map(([t,c],i)=>`<span class="${i===a||i===b?'y':''}"><i style="background:${i?c:'#71717a'}"></i>${t}</span>`).join('')}</div>`;
-    if(s.id==='duo'){const f=datM.duoB[s.m]||0,d=f-n,P=(q,v)=>`<div>${hexa(v)}<p class="ell sm" style="max-width:120px;margin:auto">${esc(q)}</p><b class="n">${fmt(v)}</b><p class="sm mu">${RG[rango14(v)][0]}</p></div>`;
-      return`<h2 style="text-align:center;font-size:26px">${N}</h2><div class="duel">${P('Tú',n)}<span class="vsb">VS</span>${P(datM.rival,f)}</div><p class="pique">${d>0?`Te ${d===1?'falta 1 serie':`faltan ${fmt(d)} series`} para igualarle`:d<0?`¡Le sacas ${nSer(-d)}!`:n?'Empate. La próxima serie desempata':'Ninguno lo ha entrenado aún'}</p>`}
-    const r=rango14(n),nx=RG[r+1],q=nx?nx[2]-n:0;
-    return`<div class="rk">${hexa(n)}<div class="g"><h2 style="margin:0;font-size:28px">${N}</h2><b style="color:${r?RG[r][1]:'var(--mu)'};font-size:18px;filter:brightness(1.25)">${RG[r][0]}</b></div><div style="text-align:right"><b class="n" style="font-size:44px;line-height:1;font-weight:850">${fmt(n)}</b><p class="xs mu">${n===1?'serie':'series'} en 14 días</p></div></div>
-    <div class="pg" style="height:14px;border-radius:8px"><i style="border-radius:8px;width:${nx?n/nx[2]*100:100}%;background:${nx?nx[1]:RG[5][1]}"></i></div><p style="margin-top:12px;font-weight:650">${nx?`Te ${q===1?'falta 1 serie':`faltan ${q} series`} para subir a ${nx[0]}`:'Rango máximo. ¡Aguántalo!'}</p>${lad(r)}`;
+    if(s.id==='duo'){const f=datM.duoB[s.m]||0,d=f-n,P=(q,v)=>`<div>${hexa(v)}<p class="ell sm" style="max-width:120px;margin:auto">${esc(q)}</p><b class="n">${v}</b><p class="sm mu">${RG[tier(v)][0]}</p></div>`;
+      return`<h2 style="text-align:center;font-size:26px">${N}</h2><div class="duel">${P('Tú',n)}<span class="vsb">VS</span>${P(datM.rival,f)}</div><p class="pique">${d>0?`Te ${d===1?'falta 1 punto':`faltan ${d} puntos`} para igualarle`:d<0?`¡Le sacas ${-d===1?'1 punto':-d+' puntos'}!`:n?'Empate. El próximo kilo desempata':'Ninguno lo ha entrenado aún'}</p>`}
+    const M=fuerzas(),r=tier(n),nx=RG[r+1],q=nx?nx[2]-n:0,f=M.o[s.m];
+    let meta='';if(f&&nx){const v=Math.pow(Math.max(0,nx[2]-15*constancia(M,s.m))/85,1/1.8);if(v<=1&&v>f.v)meta=`<p class="sm mu" style="margin-top:6px">Con ${esc(f.n)}: llega a ${fmt(Math.ceil(v*f.ref*f.bw/f.w))} kg de máximo estimado.</p>`}
+    return`<div class="rk">${hexa(n)}<div class="g"><h2 style="margin:0;font-size:28px">${N}</h2><b style="color:${r?RG[r][1]:'var(--mu)'};font-size:18px">${RG[r][0]}</b></div><div style="text-align:right"><b class="n" style="font-size:44px;line-height:1;font-weight:850">${n}</b><p class="xs mu">de 100</p></div></div>
+    <div class="pg" style="height:14px;border-radius:8px"><i style="border-radius:8px;width:${nx?n:100}%;background:${nx?nx[1]:RG[9][1]}"></i></div><p style="margin-top:12px;font-weight:650">${nx?`Te ${q===1?'falta 1 punto':`faltan ${q} puntos`} para ${nx[0]}`:'Rango máximo. ¡Aguántalo!'}</p>${meta}
+    <p class="sm mu" style="margin:14px 0 4px">${f?`Mejor marca: ${esc(f.n)}, ${fmt(Math.round(f.e1))} kg de máximo estimado.`:'Sin marcas de fuerza todavía.'} Series en 8 semanas: ${fmt(Math.floor(M.ser[s.m]||0))} de 60.</p>`;
   },
   info:s=>{const a=analiza(),e=ESC[s.k]?.(a),z=e&&zona(e.v,e.T);return`<h2 style="font-size:26px">${e?e.n:{energia:'Lo que gastas',prop:'Proporciones',pot:'Potencial natural'}[s.k]}</h2>${e?`<div class="n" style="font-size:44px;font-weight:850;line-height:1">${fmt(e.v,e.d||1)}${e.u?' '+e.u:''} <span style="font-size:18px;color:${z[1]}">${z[2]}</span></div>${escala(e.v,e.a,e.b,e.T)}<div class="lg" style="margin:4px 0 16px">${e.T.map(t=>`<span><i style="background:${t[1]}"></i>${t[2]}</span>`).join('')}</div>`:''}<div class="tx2">${INFO[s.k](a)}</div>`},
   precision(){const a=analiza(),Q=[['cintura','Grasa y salud'],['cuello','Afina la grasa'],['cadera',a.H?'Reparto de grasa':'Necesaria para la grasa'],['muneca','Estructura y proporciones'],['tobillo','Potencial'],['pecho','Proporciones'],['brazo','Proporciones'],['muslo','Proporciones']].filter(q=>!a.M[q[0]]&&(a.H||q[0]!=='tobillo'));return`<h2>Precisión: ${a.pre} %</h2>${Q.length?`<p class="mu" style="margin-bottom:8px">Añade medidas para afinar el análisis.</p>${Q.map(([k,t])=>`<button class="li" data-a="medi" data-k="${k}"><span class="g"><b>${medN(k)}</b><span class="sm mu" style="display:block">${t}</span></span><b class="ac">Añadir</b></button>`).join('')}`:'<p class="mu">Tienes todas las medidas. Repítelas cada 2 o 4 semanas.</p>'}`},
@@ -858,14 +913,28 @@ function resumen(){
   for(const k in P.dias){if(k>=d0)dias[k]=1}
   for(const k in P.mus){if(k>=m0&&!mus[k])mus[k]=P.mus[k]}
   const u=ss.at(-1),L=u?{n:u.n,start:u.start,min:Math.max(1,Math.round((u.end-u.start)/6e4)),vol:Math.round(volS(u)),ser:nDone(u)}:null;
-  return{n:S.me.name,ph:S.me.ph,dev:S.me.dev,t:Date.now(),goal:S.cfg.goal,peso:pesoAct()||P.peso||null,dias,mus,last:P.last&&(!L||P.last.start>L.start)?P.last:L};
+  const rk=puntos();for(const m in P.rk){if(P.rk[m]>(rk[m]||0))rk[m]=P.rk[m]}
+  return{rk,foto:S.me.foto||'',n:S.me.name,ph:S.me.ph,dev:S.me.dev,t:Date.now(),goal:S.cfg.goal,peso:pesoAct()||P.peso||null,dias,mus,last:P.last&&(!L||P.last.start>L.start)?P.last:L};
+}
+const fotoOk=f=>typeof f==='string'&&f.length<60000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(f)?f:'';
+/* foto de perfil: recorte cuadrado pequeño, para que pese poco en el grupo */
+function ponFoto(file){
+  const u=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{const l=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=180;c.getContext('2d').drawImage(im,(im.width-l)/2,(im.height-l)/2,l,l,0,0,180,180);URL.revokeObjectURL(u);S.me.foto=c.toDataURL('image/jpeg',.72);kv('me');publica();pintaSheet();render();toast('Foto guardada')};
+  im.onerror=()=>{URL.revokeObjectURL(u);toast('No se ha podido leer esa foto')};im.src=u;
+}
+const inFoto='<input type="file" class="ff" accept="image/*" aria-label="Elegir foto de perfil">';
+function avatar(p,yo){
+  const t=tier(global(p.rk)),f=fotoOk(p.foto),T=yo?'label':'div';
+  return`<div class="av"><${T} class="ava" style="border-color:${RG[t][1]}">${f?`<img src="${f}" alt="">`:`<span>${esc(p.n.slice(0,1).toUpperCase())}</span>`}${insignia(t,'sello')}${yo?inFoto:''}</${T}><p class="ell">${esc(p.n)}</p><b style="color:${t?RG[t][1]:'var(--mu)'}">${RG[t][0]}</b></div>`;
 }
 /* todo lo que llega de fuera se valida antes de usarlo */
 function sano(r){
   if(!r||typeof r!=='object')return null;const N=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b?v:0,F=/^\d{4}-\d\d-\d\d$/,dias={},mus={};
   for(const k in r.dias||{})if(F.test(k))dias[k]=1;
   for(const k in r.mus||{})if(F.test(k)){mus[k]={};for(const m in MN)if(N(r.mus[k]?.[m],0,999))mus[k][m]=r.mus[k][m]}
-  return{n:String(r.n||'').slice(0,20)||'Sin nombre',ph:String(r.ph||'').slice(0,12),t:N(r.t,0,9e15),goal:N(r.goal,1,7)||4,peso:N(r.peso,20,400),dias,mus,last:r.last&&N(r.last.start,1,9e15)?{n:String(r.last.n||'Entreno').slice(0,40),start:r.last.start,min:N(r.last.min,0,6000),vol:N(r.last.vol,0,1e7),ser:N(r.last.ser,0,999)}:null};
+  const rk={};for(const m in MN){const v=N(r.rk?.[m],1,100);if(v)rk[m]=v}
+  return{rk,foto:fotoOk(r.foto),n:String(r.n||'').slice(0,20)||'Sin nombre',ph:String(r.ph||'').slice(0,12),t:N(r.t,0,9e15),goal:N(r.goal,1,7)||4,peso:N(r.peso,20,400),dias,mus,last:r.last&&N(r.last.start,1,9e15)?{n:String(r.last.n||'Entreno').slice(0,40),start:r.last.start,min:N(r.last.min,0,6000),vol:N(r.last.vol,0,1e7),ser:N(r.last.ser,0,999)}:null};
 }
 function sanoPlan(o){
   const T=(s,n)=>String(s??'').slice(0,n);if(!o||!Array.isArray(o.days))return null;
@@ -937,9 +1006,7 @@ function lapida(p){S.tomb[p.id]=Math.max(Date.now(),(p.t||0)+1);kv('tomb');envia
 function ejemplo(){const mus={},dias={};[[0,{pec:6,tri:4,del:3}],[2,{qua:9,glu:5,gem:3}],[3,{dor:10,tra:5,bic:6}],[6,{pec:8,tri:9,del:7,delp:4}],[8,{qua:10,glu:9,ham:12}],[10,{dor:9,tra:6,bic:13}]].forEach(([n,m])=>mus[addD(hoy(),-n)]=m);for(let i=0;i<60;i++)if(i%7!==1&&i%7!==4&&i%7!==6)dias[addD(hoy(),-i)]=1;return{n:'Álex',t:Date.now(),goal:3,peso:78.4,dias,mus,last:{n:'Empuje',start:Date.now()-36e5*3,min:62,vol:7340,ser:21}}}
 function vDuo(){
   const link=FB&&S.me?.code,todos=link?miembros():[],ver=todos.filter(([id])=>!S.ocultos.includes(id)),sel=ver.find(([id])=>id===S.me.rival)||ver[0],F=link?sel?.[1]:ui.demo?ejemplo():null,d6=addD(hoy(),-13),m=hoy().slice(0,7),Y=resumen();
-  const mf={};if(F)for(const k in F.mus)if(k>=d6&&k<=hoy())for(const x in F.mus[k])mf[x]=(mf[x]||0)+F.mus[k][x];entero(mf);
-  const mia={};for(const k in Y.mus)if(k>=d6&&k<=hoy())for(const x in Y.mus[k])mia[x]=(mia[x]||0)+Y.mus[k][x];entero(mia);
-  const gana=Object.keys(MN).filter(x=>(mia[x]||0)>(mf[x]||0)).length,pierde=Object.keys(MN).filter(x=>(mia[x]||0)<(mf[x]||0)).length;datM.duo=mia;datM.duoB=mf;datM.rival=F?.n;
+  const mf=F?.rk||{},mia=Y.rk,gana=Object.keys(MN).filter(x=>(mia[x]||0)>(mf[x]||0)).length,pierde=Object.keys(MN).filter(x=>(mia[x]||0)<(mf[x]||0)).length;datM.duo=mia;datM.duoB=mf;datM.rival=F?.n;
   const mes=o=>Object.keys(o).filter(k=>k.startsWith(m)).length,cmp=(a,t,b,x)=>`<div class="cmp"><div><b>${a}</b><span class="sm mu">${t}</span><b>${b}</b></div>${x?`<div class="two"><u><i style="width:${a/Math.max(a,b,1)*100}%"></i></u><u><i style="width:${b/Math.max(a,b,1)*100}%"></i></u></div>`:''}</div>`;
   const uC=(n,l)=>`<div class="card"><p class="sm mu">${esc(n)}</p>${l?`<h3 class="ell" style="margin:4px 0">${esc(l.n)}</h3><p class="sm mu">${cap(hace(l.start))}</p><p class="n" style="margin-top:8px">${durTxt(l.min*6e4)}<br>${vol(l.vol)}</p>`:'<p class="sm" style="margin-top:8px">Sin entrenos</p>'}</div>`;
   const av=duo.choque?`<div class="card"><h3>Tu perfil está en otro móvil</h3><p class="sm mu" style="margin:8px 0 16px">Se ha entrado con tu PIN desde otro dispositivo y este ha dejado de enviar datos.</p>${op('esMio','Volver a usar este móvil','','p')}</div>`:duo.est?`<div class="card sm">${esc(duo.est)}</div>`:'';
@@ -949,9 +1016,10 @@ function vDuo(){
   const chips=ver.length>1?`<div class="chips rivales">${ver.map(([id,o])=>`<button class="chip ${id===sel[0]?'on':''}" data-a="rival" data-id="${esc(id)}" aria-pressed="${id===sel[0]}">${esc(o.n)}</button>`).join('')}</div>`:'';
   if(!F)return`<div class="top"><h1>VS</h1></div>${av}${link?`<div class="card emp">${todos.length?'Tienes a todos ocultos.':'Esperando a tu grupo. Pásales el código.'}</div>`:''}${pie}`;
   return`<div class="top"><h1>VS</h1>${!link?'<span class="tag">Datos de ejemplo</span>':''}</div>${av}${chips}
-  <div class="card"><div class="mar"><div><p class="ell sm" style="font-weight:700">${esc(S.me.name)}</p><b class="n ac">${gana}</b></div><span class="sm mu">músculos<br>ganados</span><div><p class="ell sm" style="font-weight:700">${esc(F.n)}</p><b class="n el">${pierde}</b></div></div></div>
+  <div class="duelo">${avatar({n:S.me.name,foto:S.me.foto,rk:mia},1)}<span class="vsb">VS</span>${avatar(F)}</div>
   <div class="seg">${['Delante','Detrás'].map((t,i)=>`<button data-a="cara" data-v="${i}" class="${ui.cara===i?'on':''}">${t}</button>`).join('')}</div>
   <div class="vs"><div class="card map one">${cara(ui.cara?BACK:FRONT,'tú',mia,'duo')}</div><span class="vsb">VS</span><div class="card map one">${cara(ui.cara?BACK:FRONT,esc(F.n),mf,'duo')}</div></div><p class="sm mu" style="text-align:center;margin-top:14px">Toca un músculo para ver el pique</p>${leyenda}
+  <div class="card"><div class="mar"><div><p class="ell sm" style="font-weight:700">${esc(S.me.name)}</p><b class="n ac">${gana}</b></div><span class="sm mu">músculos<br>ganados</span><div><p class="ell sm" style="font-weight:700">${esc(F.n)}</p><b class="n el">${pierde}</b></div></div></div>
   <div class="card" style="margin-top:24px">${cmp(mes(Y.dias),'días este mes',mes(F.dias),1)}${cmp(racha(),'semanas de racha',rachaDe(k=>F.dias[k],1),1)}${cmp(Y.peso?fmt(Y.peso):'–','kg de peso',F.peso?fmt(F.peso):'–')}</div>
   <h2>Último entreno</h2><div class="vs">${uC(S.me.name,Y.last)}${uC(F.n,F.last)}</div>${link?`<p class="xs mu" style="text-align:center;margin:14px 0 24px">Datos de ${esc(F.n)}: ${F.t?new Date(F.t).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'–'}</p>`:'<div style="height:24px"></div>'}${pie}`;
 }
@@ -1072,7 +1140,7 @@ const A={
   reclama(){
     const{code,m,id}=ui.sheet,o=m[id],pin=$('pc').value;
     if(pinH(pin,id)!==o.ph)return toast('PIN incorrecto');
-    S.me={dev:S.me?.dev||uid(),u:id,name:o.n,ph:o.ph,code,claim:1,prev:{dias:o.dias,mus:o.mus,last:o.last,peso:o.peso||null}};
+    S.me={dev:S.me?.dev||uid(),u:id,name:o.n,ph:o.ph,code,claim:1,foto:o.foto,prev:{rk:o.rk,dias:o.dias,mus:o.mus,last:o.last,peso:o.peso||null}};
     S.grp={};S.cfg.goal=o.goal;kv('me');kv('grp');kv('cfg');dentro();toast('Hola de nuevo, '+o.n);
   },
   rival(d){S.me.rival=d.id;kv('me');render()},rivales(){sheet({t:'ocultar'})},
@@ -1102,6 +1170,7 @@ case'pf':{let n=parseFloat(v.replace(',','.'));if(d.k==='altura'&&n>=1&&n<2.5&&/
   }
 });
 document.addEventListener('input',e=>{if(e.target.id==='pc')e.target.value=e.target.value.replace(/\D/g,'').slice(0,4)});
+document.addEventListener('change',e=>{if(e.target.classList?.contains('ff')&&e.target.files[0]){ponFoto(e.target.files[0]);e.target.value=''}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='nf'){e.preventDefault();A.close()}});
 document.addEventListener('change',async e=>{
   const t=e.target;
