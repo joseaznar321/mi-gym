@@ -175,6 +175,15 @@ nav{grid-template-columns:repeat(5,1fr)}nav button span{width:50px}
 .mus p{font-size:13px;color:var(--mu);margin:0 0 6px}.mus div{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.mus span{padding:7px 13px;border-radius:12px;background:var(--c2);color:#a1a1aa;font-size:14px;font-weight:600}.mus .pri{background:var(--ac);color:#09090b;font-weight:750}
 .tt{font-size:20px;margin:22px 0 12px}.pasos{list-style:none;margin:0;padding:0;counter-reset:p}.pasos li{counter-increment:p;display:flex;gap:12px;align-items:flex-start;padding:9px 0;line-height:1.4}.pasos li::before{content:counter(p);flex:none;width:26px;height:26px;border-radius:9px;background:var(--c2);color:var(--ac);font-weight:800;font-size:14px;display:grid;place-items:center}
 .cla{display:grid;gap:10px;margin:16px 0 22px}.cla p{margin:0;padding:14px 16px;border-radius:16px;background:var(--c2);line-height:1.4}.cla b{display:block;font-size:13px;color:var(--ac);margin-bottom:3px}.cla .ev b{color:#f87171}
+
+.fue{color:var(--mu);margin:12px 0 4px!important;line-height:1.5}.fue a{color:var(--mu);text-decoration:underline;text-underline-offset:2px}
+.avi{font-size:14px;line-height:1.45;border-radius:14px;background:#2a1a0c;color:#fdba74!important;padding:12px 14px;margin:16px 0}
+.ladd{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 10px}.ladd>*{background:var(--c2);border:1px solid var(--ln);border-radius:18px;padding:12px;text-align:center;min-height:84px}.ladd b{display:block;font-size:30px;font-weight:850;color:var(--ac)}
+.inf{list-style:none;padding:0;margin:10px 0 18px}.inf li{position:relative;padding:6px 0 6px 20px;line-height:1.4}.inf li:before{content:"";position:absolute;left:2px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--ac)}.inf.si li:before{background:#22c977}
+.pcb{display:block;position:relative;height:6px;border-radius:3px;background:var(--c3);margin-top:9px}.pcb i{position:absolute;top:-3px;width:12px;height:12px;border-radius:50%;background:var(--ac);transform:translateX(-50%)}
+.obj4{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.obj4 .chip{min-height:48px}.pl{display:block;width:100%;text-align:left;padding:16px 18px;margin-bottom:10px}.dos{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-top:6px}.dias button{padding:0;font-size:13.5px}
+.ck i{flex:none;width:26px;height:26px;border-radius:9px;border:2px solid #52525b;display:grid;place-items:center}.ck i svg{width:16px;height:16px}.ck.ya i{background:var(--ac);border-color:var(--ac);color:var(--on)}.ck.ya .g,.ck.ya b{color:var(--mu);text-decoration:line-through}a.li{color:var(--tx);text-decoration:none}
+.dos .btn{margin:0}
 </style>
 </head>
 <body>
@@ -944,16 +953,17 @@ const MED=[
 ['cintura','Cintura','A la altura del ombligo, de pie, relajado y sin meter tripa. Si eres mujer, por la parte más estrecha.',[],0],
 ['cadera','Cadera','Por la parte más ancha de los glúteos, con los pies juntos.',['glu'],0],
 ['muslo','Muslo','Por la parte más gruesa, justo debajo del glúteo.',['qua','ham'],.53],
+['muslob','Muslo bajo','Justo por encima de la rótula, de pie y con la pierna relajada.',['qua'],0],
 ['gemelo','Gemelo','De pie, por la parte más gruesa.',['gem'],.34],
 ['muneca','Muñeca','Justo por encima del hueso de la muñeca, hacia la mano. Sirve para calcular tu estructura.',[],0],
 ['tobillo','Tobillo','Por la parte más estrecha, encima del hueso. Afina tu potencial.',[],0]];
 const medN=k=>MED.find(m=>m[0]===k)[1];
 const DIAF=[[1.4,'Sentado','Estudio u oficina'],[1.55,'De pie','Camino y me muevo'],[1.7,'Físico','Obra, carga, instalaciones']];
-const OBJ={perder:['Perder grasa',-.15],mantener:['Mantener',0],ganar:['Ganar músculo',.08]};
+const OBJ={perder:['Perder grasa',-.15,-.006],mantener:['Mantener',0,0],ganar:['Ganar músculo',.1,.0025],subir:['Subir de peso',.17,.0045]};
 const lim=(v,a,b)=>Math.min(b,Math.max(a,v));
 
-function tendencia(){ // kg por semana: recta de regresión de los últimos 28 días
-  const d0=addD(hoy(),-28),p=Object.keys(S.body.w).filter(d=>d>=d0).sort().map(d=>[dDif(d0,d),S.body.w[d]]);
+function tendencia(desde=''){ // kg por semana: recta de regresión de los últimos 28 días
+  let d0=addD(hoy(),-28);if(desde>d0)d0=desde;const p=Object.keys(S.body.w).filter(d=>d>=d0).sort().map(d=>[dDif(d0,d),S.body.w[d]]);
   if(p.length<4||p.at(-1)[0]-p[0][0]<10)return null;
   const n=p.length,mx=p.reduce((a,q)=>a+q[0],0)/n,my=p.reduce((a,q)=>a+q[1],0)/n;
   return p.reduce((a,q)=>a+(q[0]-mx)*(q[1]-my),0)/p.reduce((a,q)=>a+(q[0]-mx)**2,0)*7;
@@ -984,16 +994,15 @@ function analiza(){
   a.bajo=a.imc<18.5||a.gc===0;
   a.rec=a.bajo?'ganar':a.fino?(a.gc>=3?'perder':a.gc<=1?'ganar':'mantener'):a.imc>=27?'perder':a.imc<23?'ganar':'mantener';
   a.obj=OBJ[P.obj]?P.obj:a.rec;if(a.bajo&&a.obj==='perder')a.obj=a.rec;
-  a.kcal=Math.round(Math.max(a.tmb,a.tot*(1+OBJ[a.obj][1]))/10)*10;
-  a.ref=a.imc>=30?25*m*m:pe;a.pro=Math.round(a.ref*(a.obj==='perder'?2:1.8));a.fat=Math.round(a.ref*.9);a.hid=Math.max(0,Math.round((a.kcal-a.pro*4-a.fat*9)/4));a.agua=pe*.035;
-  a.rit=pe*(a.obj==='perder'?-.006:a.obj==='ganar'?.0025:0);a.ten=tendencia();
+  a.aj=+P.aj||0;a.kcal=Math.round(Math.max(a.tmb,a.tot*(1+OBJ[a.obj][1])+a.aj)/10)*10;
+  a.ref=a.imc>=30?25*m*m:pe;a.pro=Math.round(a.ref*(a.obj==='perder'?2:1.8));a.fat=Math.round(a.ref*.9);a.hid=Math.max(0,Math.round((a.kcal-a.pro*4-a.fat*9)/4));a.agua=H?2.5:2;
+  a.rit=pe*OBJ[a.obj][2];a.ten=tendencia();
   /* estructura */
   if(M.muneca){const r=al/M.muneca,[u,v]=H?[10.4,9.6]:[11,10.1];a.est=r>u?'Fina':r<v?'Ancha':'Media';
     if(H){const b=6.5*M.muneca;a.prop=MED.filter(q=>q[4]&&M[q[0]]).map(q=>({k:q[0],n:q[1],v:M[q[0]],id:b*q[4],mu:q[3]})).map(q=>({...q,p:q.v/q.id})).sort((u,v)=>u.p-v.p)}}
   if(H&&M.muneca&&M.tobillo){const i=al/2.54;a.pot=i**1.5*(Math.sqrt(M.muneca/2.54)/22.667+Math.sqrt(M.tobillo/2.54)/17.0104)*(10/224+1)*.45359}
-  a.ado=H&&M.hombros&&ci?M.hombros/ci:0;
   a.pre=Math.min(100,(['peso','altura','edad'].length*10+(ci?20:0)+(cu?15:0)+(ca?(H?5:15):0)+(M.muneca?10:0)+(H?(M.tobillo?5:0):0)+['pecho','brazo','muslo'].filter(k=>M[k]).length*5));
-  a.inf=informe(a);return a;
+  amplia(a);a.inf=informe(a);return a;
 }
 const GN=['Muy bajo','Atlético','En forma','Medio','Alto'];
 function perfilDe(a){
@@ -1005,12 +1014,10 @@ function informe(a){ // conclusiones ordenadas por importancia, cada una con un 
   const F=[],u=suma14(),K=v=>fmt(Math.abs(v),2)+' kg';if(a.menor)return F;
   if(a.bajo)F.push(['heart','Tu peso o tu grasa salen muy bajos','No te propongo bajar más. Si no es algo buscado o te notas sin energía, coméntalo con tu médico.']);
   if(a.ica>=.5)F.push(['heart',`Cintura: ${fmt(a.M.cintura)} cm`,`Lo recomendable es menos de la mitad de tu altura: ${fmt(a.al/2)} cm. Te sobran ${fmt(a.M.cintura-a.al/2+.1)} cm.`]);
-  if(a.ten!=null){const t=a.ten,r=a.rit,ok=a.obj==='mantener'?Math.abs(t)<=a.pe*.002:a.obj==='perder'?t<=-a.pe*.003&&t>=-a.pe*.01:t>=a.pe*.0008&&t<=a.pe*.005,mas=t<r;
-    F.push(['chart',ok?'Tu peso va en buen ritmo':a.obj==='mantener'?'Tu peso se está moviendo':'Tu peso no va al ritmo del objetivo',`${Math.abs(t)<.03?'Estás estable':`${t>0?'Subes':'Bajas'} ${K(t)} por semana`}.${ok?' Sigue igual.':a.obj==='perder'&&t<-a.pe*.01?' Es demasiado rápido: come unas 200 kcal más al día.':` Prueba con unas 150 kcal ${mas?'más':'menos'} al día y revisa en dos semanas.`}`])}
+  if(a.ten!=null){const t=a.ten,r=a.rit,ok=a.obj==='mantener'?Math.abs(t)<=a.pe*.002:a.obj==='perder'?t<=-a.pe*.003&&t>=-a.pe*.01:t>=r*.4&&t<=r*1.7,mas=t<r;
+    F.push(['chart',ok?'Tu peso va en buen ritmo':a.obj==='mantener'?'Tu peso se está moviendo':'Tu peso no va al ritmo del objetivo',`${Math.abs(t)<.03?'Estás estable':`${t>0?'Subes':'Bajas'} ${K(t)} por semana`}.${ok?' Sigue igual.':a.obj==='perder'&&t<-a.pe*.01?' Es demasiado rápido: come unas 200 kcal más al día.':` La app ajustará unas 150 kcal ${mas?'más':'menos'} al día cuando haya dos semanas de pesajes.`}`])}
   if(a.fino){const mt=a.H?21:16.5;
     F.push(a.ffn<mt?['dumb','Tienes margen para ganar músculo',`Tu índice de masa magra es ${fmt(a.ffn)}. Llegar a ${fmt(mt)} serían unos ${fmt(Math.max(.5,(mt-a.ffn)*a.m**2))} kg más de masa magra.`]:['cup','Tu masa muscular está por encima de la media',`Índice de masa magra: ${fmt(a.ffn)}. ${a.gc>=3?'Bajar grasa hará que se note más.':'Ahora progresar depende de subir pesos poco a poco.'}`])}
-  const w=a.prop?.filter(q=>q.p<.97&&q.mu.length)[0];
-  if(w){const n=w.mu.reduce((x,y)=>x+(u[y]||0),0)/w.mu.length,obj=Math.max(12,Math.min(24,Math.floor(n)+6));F.push(['target',`Prioriza ${w.n.toLowerCase()}`,`Es tu medida más atrasada: ${fmt(w.v)} cm frente a ${fmt(w.id)} cm de referencia. Llevas ${nSer(Math.floor(n))} por músculo en 14 días${n>=24?': ya entrenas mucho, asegura descanso y comida':`, busca ${obj}`}.`])}
   const em=(u.pec||0)+(u.del||0),ti=(u.dor||0)+(u.delp||0),qu=u.qua||0,fe=u.ham||0;
   if(em+ti>=12&&(em>ti*1.7||ti>em*1.7))F.push(['bolt',em>ti?'Empujas mucho más de lo que tiras':'Tiras mucho más de lo que empujas',`${fmt(em)} series de empuje y ${fmt(ti)} de tirón en 14 días. Añade ${em>ti?'espalda':'pecho y hombro'} para equilibrar.`]);
   else if(qu>=8&&fe<qu*.45)F.push(['bolt','Tu femoral va por detrás del cuádriceps',`${fmt(fe)} series frente a ${fmt(qu)} en 14 días. Añade curl femoral o peso muerto rumano.`]);
@@ -1024,53 +1031,445 @@ const AZ='#38bdf8',VE='#22c977',AM='#facc15',NA='#fb923c',RO='#f87171';
 const ESC={
   grasa:a=>({n:'Grasa corporal',v:a.g,u:'%',a:a.H?3:10,b:a.H?35:42,T:(a.H?[6,14,18,25,99]:[14,21,25,32,99]).map((h,i)=>[h,[AZ,VE,AM,NA,RO][i],GN[i]])}),
   ffmi:a=>({n:'Masa magra (FFMI)',v:a.ffn,u:'',a:a.H?15:11,b:a.H?27:23,T:(a.H?[18,20,22,25,99]:[14,16,18,21,99]).map((h,i)=>[h,[RO,NA,AM,VE,AZ][i],['Baja','Normal','Buena','Muy alta','Excepcional'][i]])}),
+  fmi:a=>({n:'Masa grasa (FMI)',v:a.fmi,u:'',a:a.H?1:2,b:a.H?14:20,T:(a.H?[3,6,9,99]:[5,9,13,99]).map((h,i)=>[h,[AZ,VE,NA,RO][i],['Baja','Normal','Alta','Muy alta'][i]])}),
+  bri:a=>({n:'Redondez (BRI)',v:a.bri,u:'',a:1,b:9,T:[[3.41,AZ,'Más baja'],[4.45,VE,'Baja'],[5.46,AM,'Media'],[6.91,NA,'Alta'],[99,RO,'Muy alta']]}),
   imc:a=>({n:'IMC',v:a.imc,u:'',a:15,b:38,T:[[18.5,AZ,'Bajo peso'],[25,VE,'Normal'],[30,NA,'Sobrepeso'],[99,RO,'Obesidad']]}),
   ica:a=>({n:'Cintura / altura',v:a.ica,u:'',d:2,a:.34,b:.68,T:[[.4,AZ,'Baja'],[.5,VE,'Saludable'],[.6,NA,'Elevada'],[9,RO,'Alta']]}),
   icc:a=>({n:'Cintura / cadera',v:a.icc,u:'',d:2,a:.65,b:1.1,T:a.H?[[.9,VE,'Saludable'],[1,NA,'Elevada'],[9,RO,'Alta']]:[[.8,VE,'Saludable'],[.85,NA,'Elevada'],[9,RO,'Alta']]})
 };
 const INFO={
-  grasa:a=>`<p>Resultado de cada método con tus datos:</p>${a.met.map(([n,v,e],i)=>`<div class="fx sb li"><span>${n}${i?'':' <b class="ac">usado</b>'}</span><b class="n">${fmt(v)} % <span class="mu sm">±${e}</span></b></div>`).join('')}<p>Lo útil es la tendencia: mídete siempre igual, por la mañana y en ayunas.</p>`,
-  ffmi:a=>`<p>Es tu masa magra entre tu altura al cuadrado, ajustada a 1,80 m. Dice cuánto músculo tienes para tu altura, algo que el IMC no distingue.</p><p class="n">${fmt(a.mm)} kg ÷ ${fmt(a.m,2)}² = ${fmt(a.ffmi)}. Ajustado: ${fmt(a.ffn)}</p><p>En hombres, pasar de 25 sin fármacos es muy raro. En mujeres, de unos 21.</p>`,
+  grasa:a=>`<p>Resultado de cada método con tus datos:</p>${a.met.map(([n,v,e],i)=>`<div class="fx sb li"><span>${n}${i?'':' <b class="ac">usado</b>'}</span><b class="n">${fmt(v)} % <span class="mu sm">±${e}</span></b></div>`).join('')}<p>Es una estimación: el método de la Marina falla unos 3,5 puntos de media en hombres. Lo útil es la tendencia, midiéndote siempre igual, por la mañana y en ayunas.</p><p><b>En kilos.</b> Con tu masa magra de hoy, ${(a.H?[12,15]:[20,24]).map(g=>`al ${g} % pesarías <b>${fmt(a.mm/(1-g/100))} kg</b>`).join(' y ')}.</p>${fuente('navy')}`,
+  ffmi:a=>`<p>Es tu masa magra entre tu altura al cuadrado, ajustada a 1,80 m. Dice cuánto músculo tienes para tu altura, algo que el IMC no distingue.</p><p class="n">${fmt(a.mm)} kg ÷ ${fmt(a.m,2)}² = ${fmt(a.ffmi)}. Ajustado: ${fmt(a.ffn)}</p><p>En hombres, pasar de 25 sin fármacos es muy raro. En mujeres, de unos 21.</p><p><b>Qué hacer.</b> Sube comiendo en superávit y progresando en el gimnasio. Compara cada 2 o 3 meses, no cada semana.</p>`,
+  fmi:a=>`<p class="n">${fmt(a.kg)} kg de grasa ÷ ${fmt(a.m,2)}² = ${fmt(a.fmi)}</p><p>Son tus kilos de grasa ajustados a tu altura. A diferencia del porcentaje, no baja solo porque ganes músculo, así que dice si de verdad te sobra grasa.</p><p>Normal: ${a.H?'3 a 6 en hombres':'5 a 9 en mujeres'}. Parte de tu grasa estimada, así que arrastra el mismo margen de error.</p>${fuente('fmi')}`,
+  bri:a=>`<p>Usa la cintura y la altura para calcular cómo de redonda es la silueta. Se relaciona con la grasa del abdomen mejor que el peso solo.</p><p>Los tramos son los cinco grupos de un estudio con 32.995 adultos de EE. UU. Los valores más altos se asociaron a más mortalidad, y los más bajos también. En gente joven y delgada, un valor bajo es lo esperable.</p>${fuente('bri')}`,
   imc:a=>`<p class="n">${fmt(a.pe)} kg ÷ ${fmt(a.m,2)}² = ${fmt(a.imc)}</p><p>Peso de referencia para tu altura: <b>${fmt(a.sano[0],0)} a ${fmt(a.sano[1],0)} kg</b>.</p><p>No separa músculo de grasa: si entrenas fuerza puede salirte alto estando bien.</p>`,
-  ica:a=>`<p class="n">${fmt(a.M.cintura)} ÷ ${fmt(a.al)} cm = ${fmt(a.ica,2)}</p><p>Indica la grasa abdominal mejor que el IMC. La guía británica NICE aconseja mantener la cintura por debajo de la mitad de la altura: en tu caso, <b>${fmt(a.al/2)} cm</b>.</p>`,
+  ica:a=>`<p class="n">${fmt(a.M.cintura)} ÷ ${fmt(a.al)} cm = ${fmt(a.ica,2)}</p><p>Indica la grasa abdominal mejor que el IMC. La guía británica NICE aconseja mantener la cintura por debajo de la mitad de la altura: en tu caso, <b>${fmt(a.al/2)} cm</b>. ${a.M.cintura<a.al/2?`Te quedan ${fmt(a.al/2-a.M.cintura)} cm de margen.`:`Te sobran ${fmt(a.M.cintura-a.al/2)} cm.`}</p><p>De 0,4 a 0,49 es saludable, de 0,5 a 0,59 hay más riesgo y desde 0,6 el riesgo es alto.</p>${fuente('nice')}`,
   icc:a=>`<p class="n">${fmt(a.M.cintura)} ÷ ${fmt(a.M.cadera)} cm = ${fmt(a.icc,2)}</p><p>Muestra dónde acumulas grasa. La OMS sitúa el riesgo aumentado desde ${a.H?'0,90 en hombres':'0,85 en mujeres'}.</p>`,
-  energia:a=>`<p><b>Reposo.</b> ${a.kat?`Media de Mifflin-St Jeor (${fmt(a.mif,0)}) y Katch-McArdle (${fmt(a.kat,0)}), que usa tu masa magra.`:`Fórmula de Mifflin-St Jeor. Con cintura y cuello añadiré Katch-McArdle, que usa tu masa magra.`}</p><p><b>Tu día.</b> Reposo × ${fmt(a.fd-1,2)}, según tu tipo de jornada.</p><p><b>Gimnasio.</b> ${a.gy.real?`${fmt(a.gy.h)} h por semana, sacadas de tus entrenos de las últimas 4 semanas.`:`Estimado con tu objetivo de ${S.cfg.goal} días. Usará tus entrenos reales en cuanto los tengas.`}</p><p>Puede desviarse un 10 %. Si en dos semanas tu peso no hace lo esperado, ajusta 150 kcal.</p>`,
-  prop:()=>`<p>Compara tus medidas con las proporciones clásicas de McCallum, calculadas a partir de tu muñeca.</p><p>Es un ideal estético, no de salud. Sirve para ver qué zona va más atrasada respecto al resto.</p>`,
-  pot:a=>`<p>Modelo de Casey Butt: con tu altura, muñeca y tobillo estima la masa magra máxima sin fármacos y con muchos años de entreno.</p><p class="n">Hoy: ${a.mm?fmt(a.mm):'–'} kg. Techo estimado: ${fmt(a.pot)} kg.</p><p>Es orientativo: la genética puede moverlo varios kilos.</p>`
+  energia:a=>`<p><b>Reposo.</b> ${a.kat?`Media de Mifflin-St Jeor (${fmt(a.mif,0)}) y Katch-McArdle (${fmt(a.kat,0)}), que usa tu masa magra.`:`Fórmula de Mifflin-St Jeor. Con cintura y cuello añadiré Katch-McArdle, que usa tu masa magra.`}</p><p><b>Tu día.</b> Reposo × ${fmt(a.fd-1,2)}, según tu tipo de jornada.</p><p><b>Gimnasio.</b> ${a.gy.real?`${fmt(a.gy.h)} h por semana, sacadas de tus entrenos de las últimas 4 semanas.`:`Estimado con tu objetivo de ${S.cfg.goal} días. Usará tus entrenos reales en cuanto los tengas.`}</p><p>Puede desviarse un 10 %. Por eso la app corrige 150 kcal cuando tu peso real no sigue el ritmo dos semanas.</p>${fuente('mif')}`,
+  evo:a=>`<p>Compara tus ${a.evo.dias} últimos días:</p><div class="li"><span class="g">Peso medio</span><b class="n">${sg(a.evo.dp)} kg</b></div><div class="li"><span class="g">Cintura</span><b class="n">${sg(a.evo.dc)} cm</b></div><div class="li"><span class="g">Fuerza en tus ejercicios</span><b class="n">${a.evo.df==null?'sin datos':sg(a.evo.df)+' %'}</b></div><p style="margin-top:14px">El músculo sube peso y fuerza sin ensanchar la cintura. La grasa se nota antes en el abdomen. Es una lectura con sentido, pero no una medición: solo una prueba como la DXA separa músculo y grasa.</p>`,
+  plan:a=>`<div class="li"><span class="g">Lo que gastas</span><b class="n">${fmt(a.tot,0)}</b></div><div class="li"><span class="g">${OBJ[a.obj][0]}</span><b class="n">${sg(OBJ[a.obj][1]*100,0)} %</b></div>${a.aj?`<div class="li"><span class="g">Corrección por tu peso real</span><b class="n">${sg(a.aj,0)}</b></div>`:''}<p style="margin-top:14px"><b>Ritmo.</b> ${a.obj==='perder'?'Perder alrededor de un 0,6 % de tu peso por semana ayuda a conservar músculo.':a.obj==='mantener'?'Mismo peso, con proteína suficiente para mejorar.':'Para ganar músculo se aconseja un 10 a 20 % más de calorías y subir del 0,25 al 0,5 % de tu peso por semana. Más rápido suele ser grasa.'}</p><p><b>Proteína.</b> ${fmt(a.pro/a.ref)} g por kilo. De media, por encima de 1,6 no se ha visto más ganancia; voy algo por encima para tener margen. Repartida en 4 comidas son unos ${fmt(a.pro/4,0)} g cada una.</p><p><b>Grasas.</b> ${fmt(a.fat/a.ref)} g por kilo, y el resto en hidratos, que dan energía para entrenar.</p><p><b>Fibra y agua.</b> Al menos 25 g de fibra. De agua, ${fmt(a.agua)} litros al día contando la de los alimentos, y más si sudas.</p><p>Cada dos semanas, si tu peso no sigue el ritmo, la app corrige 150 kcal sola.</p>${fuente('sup','pro','rep','efs')}`,
+  prop:()=>`<p>Compara tus medidas con las proporciones clásicas de McCallum, calculadas a partir de tu muñeca.</p><p><b>Orientativo:</b> es un ideal estético del culturismo antiguo, no una referencia científica ni de salud. Sirve para ver qué zona va más atrasada respecto al resto.</p>`,
+  pot:a=>`<p>Modelo de Casey Butt: con tu altura, muñeca y tobillo estima la masa magra máxima sin fármacos y con muchos años de entreno.</p><p class="n">Hoy: ${a.mm?fmt(a.mm):'–'} kg. Techo estimado: ${fmt(a.pot)} kg.</p><p><b>Orientativo:</b> sale de culturistas naturales de élite, no de un ensayo científico. La genética puede moverlo varios kilos.</p>`,
+  est:a=>`<p class="n">${fmt(a.al)} cm ÷ ${fmt(a.M.muneca)} cm de muñeca = ${fmt(a.al/a.M.muneca)}</p><p>La muñeca casi no tiene músculo ni grasa, así que indica lo ancho que es tu esqueleto para tu altura.</p><div class="li"><span class="g">Fina</span><b class="n">más de ${a.H?'10,4':'11'}</b></div><div class="li"><span class="g">Media</span><b class="n">${a.H?'9,6 a 10,4':'10,1 a 11'}</b></div><div class="li"><span class="g">Ancha</span><b class="n">menos de ${a.H?'9,6':'10,1'}</b></div><p style="margin-top:14px"><b>Qué significa para ti.</b> ${a.est==='Fina'?'Tienes huesos finos. No es malo: el músculo se ve antes porque las articulaciones son estrechas, y a cambio pesarás menos que alguien de hueso ancho con tu misma altura. No te compares por kilos.':a.est==='Ancha'?'Tienes huesos anchos. Sueles pesar más con el mismo porcentaje de grasa, así que el IMC puede salirte alto sin que te sobre grasa.':'Estás en el punto medio: las referencias generales te sirven bien.'}</p><p>No cambia con el entreno y no decide cuánto puedes mejorar. Es una clasificación sencilla, solo orientativa.</p>`,
+  v:a=>`<p class="n">${fmt(a.M.hombros)} ÷ ${fmt(a.M.cintura)} cm = ${fmt(a.v,2)}</p><p>Divide el contorno de tus hombros entre el de tu cintura. Cuanto más alto, más se ensancha tu espalda hacia arriba y más se dibuja una V.</p><p><b>Tu resultado.</b> ${a.H?`${cap(txP(a.vp))} de los hombres de referencia. La mitad está por debajo de ${fmt(a.vm,2)}.`:'En mujeres no doy percentil porque la cintura se mide en otro punto.'}</p><p><b>El famoso 1,62</b> viene del número áureo. Es un gusto estético, sin respaldo científico: no lo tomes como meta obligatoria.</p><p><b>Cómo se mejora.</b> Con más hombro lateral y dorsal, con menos cintura si te sobra grasa, o con las dos cosas.</p>${fuente('ansur')}`,
+  perfil:a=>`<p>Es un resumen con dos datos:</p><div class="li"><span class="g">Grasa: ${fmt(a.g)} %</span><b>${GN[a.gc]}</b></div><div class="li"><span class="g">Masa magra (FFMI): ${fmt(a.ffn)}</span><b>${zona(a.ffn,ESC.ffmi(a).T)[2]}</b></div><p style="margin-top:14px"><b>Delgado</b> quiere decir poca grasa, <b>con margen para crecer</b> que tu masa magra aún está por debajo de la media de quien entrena, y <b>musculado o fuerte</b> que está por encima.</p><p>No es una nota: dice qué objetivo te conviene primero.</p>${op('info','Ver mi masa magra','data-k="ffmi"')}`,
+  pulso:a=>`<p>En reposo, lo normal en adultos es de 60 a 100 pulsaciones por minuto. En gente entrenada es frecuente estar por debajo.</p><p>Mídelo al despertar, antes de levantarte. Si baja con los meses, suele indicar mejor forma. Si un día sale 5 o 10 por encima de lo tuyo, puede ser cansancio, poco sueño o que estés incubando algo.</p><p><b>Tu máximo estimado:</b> ${fmt(a.fcm,0)} ppm, con un error de unas 10.</p>${a.pul?`<p><b>Zonas para el cardio</b>, usando tu pulso en reposo:</p>${[['Suave',.4,.6],['Moderado',.6,.75],['Intenso',.75,.9]].map(([n,x,y])=>`<div class="li"><span class="g">${n}</span><b class="n">${fmt(a.pul+(a.fcm-a.pul)*x,0)} a ${fmt(a.pul+(a.fcm-a.pul)*y,0)}</b></div>`).join('')}`:''}<p class="avi">Si tienes mareos, dolor en el pecho o pasas de 100 en reposo a menudo, consúltalo con un médico.</p>${fuente('fcm')}`
 };
-const filaE=(k,a)=>{const e=ESC[k](a);if(!e.v)return'';const z=zona(e.v,e.T);return`<button class="ei" data-a="info" data-k="${k}"><span class="fx sb"><span style="font-weight:650">${e.n}</span><span><b class="n" style="font-size:21px">${fmt(e.v,e.d||1)}${e.u?' '+e.u:''}</b> <span class="sm" style="color:${z[1]};font-weight:700">${z[2]}</span></span></span>${escala(e.v,e.a,e.b,e.T)}</button>`};
+const filaE=(k,a)=>{const e=ESC[k](a);if(!e.v)return'';const z=zona(e.v,e.T);return`<button class="ei" data-a="info" data-k="${k}"><span class="fx sb"><span style="font-weight:650">${e.n}</span><span><b class="n" style="font-size:21px">${fmt(e.v,e.d||1)}${e.u?' '+e.u:''}</b> <span class="sm" style="color:${z[1]};font-weight:700">${z[2]}</span></span></span>${escala(e.v,e.a,e.b,e.T)}<span class="sm mu" style="display:block;margin-top:8px">${QI[k]}</span></button>`};
+const QI={ffmi:'Cuánto músculo tienes para tu altura.',fmi:'Cuánta grasa llevas para tu altura.',ica:'Grasa del abdomen. La mejor pista de salud.',bri:'Forma de tu tronco, según cintura y altura.',icc:'Dónde acumulas la grasa.',imc:'Solo peso y altura. No distingue músculo de grasa.'};
 const anillo=(p,t)=>`<svg class="ring" style="width:66px;height:66px" viewBox="0 0 84 84" role="img" aria-label="Precisión ${t}"><circle cx="42" cy="42" r="36"/><circle class="r" cx="42" cy="42" r="36" transform="rotate(-90 42 42)" stroke-dasharray="${p*226.2} 300"/><text x="42" y="50" text-anchor="middle" style="font-size:22px">${t}</text></svg>`;
 
+const sg=(v,d=1)=>`${v>0?'+':v<0?'−':''}${fmt(Math.abs(v),d)}`;
 const CU={
 an(){
   const a=analiza();
   if(!a)return`<section class="hero"><div class="hf map one">${cara(FRONT,'',{},'','ses')}</div><div class="tx"><span class="eb">1 minuto</span><h1 style="font-size:32px">Analiza tu cuerpo</h1><p class="mu" style="max-width:62%;margin-top:8px">Grasa, músculo, calorías y qué mejorar</p></div><button class="btn" data-a="perfil">Poner mis datos</button><p style="height:14px"></p></section>`;
   if(a.menor)return`<div class="card"><h3>${fmt(a.pe)} kg y ${fmt(a.al)} cm</h3><p class="mu" style="margin-top:10px">Estas fórmulas están hechas para adultos, así que con menos de 18 años no doy grasa, calorías ni objetivos de peso. Tus medidas y tu evolución sí funcionan.</p></div>`;
   const z=a.g!=null?zona(a.g,ESC.grasa(a).T):null,tot=a.pro*4+a.fat*9+a.hid*4,mac=(n,g,k,c)=>`<div><b class="n" style="font-size:24px">${g}<small class="mu" style="font-size:14px"> g</small></b><span>${n}</span><div class="pg" style="margin-top:8px"><i style="width:${g*k/tot*100}%;background:${c}"></i></div></div>`,p12=a.pe+a.rit*12;
-  return`<section class="hero" style="padding-bottom:22px"><div class="fx sb" style="align-items:flex-start"><div class="g"><span class="eb" style="max-width:none">Tu cuerpo hoy</span><h1 style="font-size:28px;max-width:none">${perfilDe(a)}</h1></div><button data-a="precision" aria-label="Precisión del análisis">${anillo(a.pre/100,a.pre+'%')}</button></div>
+  return`<section class="hero" style="padding-bottom:22px"><div class="fx sb" style="align-items:flex-start"><div class="g"><span class="eb" style="max-width:none">Tu cuerpo hoy</span><button data-a="info" data-k="perfil" style="text-align:left"${a.g==null?' disabled':''}><h1 style="font-size:28px;max-width:none">${perfilDe(a)}</h1><span class="sm mu">Qué significa</span></button></div><button data-a="precision" aria-label="Precisión del análisis">${anillo(a.pre/100,a.pre+'%')}</button></div>
   ${a.g!=null?`<button data-a="info" data-k="grasa" style="display:block;width:100%;text-align:left;margin-top:20px"><span class="n" style="font-size:54px;font-weight:850;line-height:1">${fmt(a.g)}<small style="font-size:22px"> %</small></span> <span class="sm mu">grasa ±${a.gm}</span> <b class="sm" style="color:${z[1]}">${z[2]}</b><span class="cpb"><i style="width:${a.g}%"></i><i></i></span><span class="fx sb sm"><span><b class="n">${fmt(a.kg)} kg</b> <span class="mu">grasa</span></span><span><b class="n ac">${fmt(a.mm)} kg</b> <span class="mu">masa magra</span></span></span></button>`:''}</section>
   ${a.inf.length?`<h2>Qué te conviene</h2>${a.inf.map(([i,t,x],n)=>`<div class="card fx fi" style="align-items:flex-start;gap:14px">${chip(i,'gg')}<div class="g"><h3>${t}</h3><p class="sm mu" style="margin-top:5px">${x}</p></div></div>`).join('')}`:''}
-  <h2>Tu plan</h2><div class="seg">${Object.entries(OBJ).map(([k,[t]])=>`<button data-a="obj" data-v="${k}" class="${a.obj===k?'on':''}"${k==='perder'&&a.bajo?' disabled style="opacity:.35"':''}>${t}</button>`).join('')}</div>
-  <div class="card"><div class="fx sb"><div><div class="n" style="font-size:46px;font-weight:850;line-height:1">${fmt(a.kcal,0)}</div><p class="sm mu">kcal al día</p></div>${a.obj===a.rec?'<span class="tag o">Recomendado</span>':''}</div><div class="mc">${mac('Proteína',a.pro,4,AM)}${mac('Grasas',a.fat,9,NA)}${mac('Hidratos',a.hid,4,AZ)}</div></div>
-  <div class="bento"><div class="bx"><span class="tp">${chip('chart')}Ritmo ideal</span><div class="nn" style="font-size:27px">${a.rit?(a.rit>0?'+':'−')+fmt(Math.abs(a.rit),2):'0'}<small>kg/sem</small></div><span class="sm mu">${a.ten!=null?`Tú: ${a.ten>0?'+':a.ten<0?'−':''}${fmt(Math.abs(a.ten),2)}`:'Pésate 10 días para comparar'}</span></div><div class="bx"><span class="tp">${chip('target')}12 semanas</span><div class="nn" style="font-size:32px">${fmt(p12)}<small>kg</small></div><span class="sm mu">hoy ${fmt(a.pe)} kg</span></div></div>
-  <h2>Tus índices</h2><div class="card" style="padding:6px 20px">${['ffmi','imc','ica','icc'].map(k=>filaE(k,a)).join('')}</div>
+  ${a.pl.length?`<h2>Tus planes</h2><div class="card" style="padding:6px 20px">${a.pl.map(q=>`<button class="li" data-a="cplan" data-k="${q.k}">${chip(q.i,'gg')}<span class="g"><b>${q.t}</b><span class="sm mu" style="display:block">${q.s}</span></span><b class="ac">Ver</b></button>`).join('')}</div>`:''}
+  <h2>Comida</h2><button class="card fx" style="width:100%;text-align:left;gap:14px" data-a="irco">${chip('bolt','gg')}<span class="g"><b class="n" style="font-size:20px">${fmt(a.kcal,0)} kcal</b><span class="sm mu" style="display:block">${OBJ[a.obj][0]} · ${a.pro} g de proteína</span></span><b class="ac">Menú</b></button>
+  <h2>Tus índices</h2><div class="card" style="padding:6px 20px">${['ffmi','fmi','ica','bri','icc','imc'].map(k=>filaE(k,a)).join('')}</div>
   <h2>Lo que gastas</h2><button class="card" style="display:block;width:100%;text-align:left" data-a="info" data-k="energia"><span class="n" style="font-size:34px;font-weight:850">${fmt(a.tot,0)}</span> <span class="mu">kcal al día</span><span class="cpb" style="margin:14px 0"><i style="width:${a.tmb/a.tot*100}%;background:${AM}"></i><i style="width:${a.dia/a.tot*100}%;background:${NA}"></i><i style="background:${AZ}"></i></span>${[['Reposo',a.tmb,AM],['Tu día',a.dia,NA],['Gimnasio',a.kgym,AZ]].map(([n,v,c])=>`<span class="fx sb sm" style="padding:4px 0"><span><i class="pt" style="background:${c}"></i>${n}</span><b class="n">${fmt(v,0)}</b></span>`).join('')}</button>
+  ${(b=>`<h2>Tu informe</h2><div class="card">${b.B.length?`<h3>Lo que va bien</h3><ul class="inf si">${b.B.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${b.M2.length?`<h3>A mejorar</h3><ul class="inf">${b.M2.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${b.n?`<p class="sm mu">Próxima medición: <b style="color:var(--tx)">${b.n<=hoy()?'ya toca':flarga(noon(b.n))}</b></p>`:''}</div>`)(balance(a))}
+  ${falta().length?`<button class="btn" data-a="precision">Añadir medidas que faltan (${falta().length})</button>`:''}<button class="add" data-a="fuentes">Fuentes científicas</button>
   <p class="xs mu" style="text-align:center;padding:4px 10px">Toca cualquier dato para ver cómo se calcula. Son estimaciones para personas sanas, no un diagnóstico.</p>`;
 },
 me(){
-  const a=analiza(),b=k=>{const v=medida(k);return`<button class="mb ${v?'v':''}" data-a="medi" data-k="${k}"><span>${medN(k)}</span><b class="n">${v?fmt(v):'+'}</b></button>`},on=k=>medida(k)?'#facc15':'#52525b';
-  const L=[['cuello',55,14],['hombros',78,58],['pecho',95,45],['cintura',150,36],['cadera',204,44]],lados=[['muslo',235,24,20],['gemelo',316,27,13],['tobillo',372,24,8],['brazo',128,53,10],['antebrazo',165,59,8],['muneca',192,70,6]];
-  return`<div class="card" style="padding:18px 12px"><div class="mmap"><div>${['hombros','pecho','brazo','antebrazo','muneca','muslo'].map(b).join('')}</div><svg viewBox="-86 -2 172 402" aria-hidden="true"><g class="map">${['','scale(-1,1)'].map(f=>`<g${f?` transform="${f}"`:''}><path class="b" d="${FIG}"/></g>`).join('')}${['','scale(-1,1)'].map(f=>`<g${f?` transform="${f}"`:''}>${FRONT.map(([,p])=>`<path class="r0" d="${p}"/>`).join('')}</g>`).join('')}</g><g fill="none" stroke-width="3.5" stroke-linecap="round">${L.map(([k,y,w])=>`<path d="M${-w} ${y}Q0 ${y+9} ${w} ${y}" stroke="${on(k)}"/>`).join('')}${lados.map(([k,y,x,w])=>`<path d="M${x-w} ${y}Q${x} ${y+5} ${x+w} ${y}" stroke="${on(k)}"/>`).join('')}</g></svg><div>${['cuello','cintura','cadera','gemelo','tobillo'].map(b).join('')}</div></div><p class="xs mu" style="text-align:center;margin-top:14px">En centímetros. Toca una para apuntarla.</p></div>
-  ${a?.prop?.length?`<h2>Proporciones</h2><button class="card" style="display:block;width:100%;text-align:left" data-a="info" data-k="prop">${a.prop.map(q=>`<span class="br" style="display:block"><span class="fx sb sm"><span>${q.n}</span><span class="n">${fmt(q.v)} <span class="mu">/ ${fmt(q.id)} cm</span></span></span><u><i style="width:${lim(q.p*100,4,100)}%;background:${q.p>=.97?VE:AM}"></i></u></span>`).join('')}</button>`:a&&!a.menor&&a.H?`<button class="card fx" style="width:100%;text-align:left;gap:14px" data-a="medi" data-k="muneca">${chip('ruler','gg')}<div class="g"><h3>Mide tu muñeca</h3><p class="sm mu">Y verás qué zonas van más atrasadas</p></div></button>`:''}
-  ${a&&!a.menor&&(a.est||a.ado||a.pot)?`<div class="bento">${a.est?`<div class="bx"><span class="tp">${chip('body')}Estructura</span><div class="nn" style="font-size:32px">${a.est}</div><span class="sm mu">muñeca de ${fmt(a.M.muneca)} cm</span></div>`:''}${a.ado?`<div class="bx"><span class="tp">${chip('target')}Forma en V</span><div class="nn" style="font-size:32px">${fmt(a.ado,2)}</div><span class="sm mu">hombros / cintura, ideal 1,62</span></div>`:''}${a.pot&&a.mm?`<button class="bx w" data-a="info" data-k="pot"><span class="tp">${chip('dumb')}Potencial natural</span><span class="fx sb"><span class="nn" style="font-size:32px">${fmt(a.mm)}<small>kg magros</small></span><span class="sm mu">techo ${fmt(a.pot)} kg</span></span><span style="display:block;width:100%">${barra(a.mm/a.pot)}</span></button>`:''}</div>`:''}`;
+  const a=analiza(),nz=a&&!a.menor?a.ref2:[],b=k=>{const v=medida(k);return`<button class="mb ${v?'v':''}" data-a="medi" data-k="${k}"><span>${medN(k)}</span><b class="n">${v?fmt(v):'+'}</b></button>`},on=k=>medida(k)?'#facc15':'#52525b';
+  const L=[['cuello',55,14],['hombros',78,58],['pecho',95,45],['cintura',150,36],['cadera',204,44]],lados=[['muslo',235,24,20],['muslob',272,23,15],['gemelo',316,27,13],['tobillo',372,24,8],['brazo',128,53,10],['antebrazo',165,59,8],['muneca',192,70,6]];
+  return`<div class="card" style="padding:18px 12px"><div class="mmap"><div>${['hombros','pecho','brazo','antebrazo','muneca','cadera'].map(b).join('')}</div><svg viewBox="-86 -2 172 402" aria-hidden="true"><g class="map">${['','scale(-1,1)'].map(f=>`<g${f?` transform="${f}"`:''}><path class="b" d="${FIG}"/></g>`).join('')}${['','scale(-1,1)'].map(f=>`<g${f?` transform="${f}"`:''}>${FRONT.map(([,p])=>`<path class="r0" d="${p}"/>`).join('')}</g>`).join('')}</g><g fill="none" stroke-width="3.5" stroke-linecap="round">${L.map(([k,y,w])=>`<path d="M${-w} ${y}Q0 ${y+9} ${w} ${y}" stroke="${on(k)}"/>`).join('')}${lados.map(([k,y,x,w])=>`<path d="M${x-w} ${y}Q${x} ${y+5} ${x+w} ${y}" stroke="${on(k)}"/>`).join('')}</g></svg><div>${['cuello','cintura','muslo','muslob','gemelo','tobillo'].map(b).join('')}</div></div><p class="xs mu" style="text-align:center;margin-top:14px">Contorno en centímetros. Toca una para apuntarla y ver qué significa.</p></div>
+  <button class="card fx" style="width:100%;text-align:left;gap:14px" data-a="medi" data-k="pulso">${chip('heart','gg')}<span class="g"><b>Pulso en reposo</b><span class="sm mu" style="display:block">${medida('pulso')?`${fmt(medida('pulso'),0)} ppm`:'Añade zonas de cardio y seguimiento'}</span></span><b class="ac">${medida('pulso')?'Ver':'Añadir'}</b></button>
+  ${a&&!a.menor?`<h2>Izquierda y derecha</h2><div class="card" style="padding:6px 20px">${LADOS.map(k=>{const q=a.asi.find(z=>z.k===k);return`<button class="li" data-a="${q?.lv?'cplan':'medi'}" data-k="${q?.lv?'sim:':''}${k}"><span class="g"><b>${medN(k)}</b><span class="sm mu n" style="display:block">${q?`${fmt(q.i)} izq. · ${fmt(q.d)} der.`:'Mide los dos lados'}</span></span><b class="sm" style="color:${q?[VE,AM,NA][q.lv]:'var(--ac)'}">${q?(q.lv?`${fmt(q.df)} cm, ver plan`:'Igualado'):'Añadir'}</b></button>`}).join('')}</div>`:''}
+  ${nz.length?`<h2>Frente a otras personas</h2><div class="card" style="padding:6px 20px">${nz.map(q=>`<button class="li" data-a="medi" data-k="${q.k}"><span class="g"><b>${q.n}</b><span class="xs mu" style="display:block">Para tu altura y peso: ${fmt(q.e)} cm</span><span class="pcb"><i style="left:${q.p}%"></i></span></span><span style="text-align:right"><b class="n">${fmt(q.v)}</b><span class="xs mu" style="display:block">${q.p<5?'<5':q.p>95?'>95':q.p} de 100</span></span></button>`).join('')}</div><p class="xs mu" style="padding:0 6px 6px">«60 de 100» quiere decir que mides más que 60 de cada 100. Se compara con militares adultos de EE. UU., que suelen pesar más que un joven español. Fíjate sobre todo en lo esperable para tu altura y peso.</p>`:''}
+  ${a?.prop?.length?`<h2>Proporciones clásicas</h2><button class="card" style="display:block;width:100%;text-align:left" data-a="info" data-k="prop">${a.prop.map(q=>`<span class="br" style="display:block"><span class="fx sb sm"><span>${q.n}</span><span class="n">${fmt(q.v)} <span class="mu">/ ${fmt(q.id)} cm</span></span></span><u><i style="width:${lim(q.p*100,4,100)}%;background:${q.p>=.97?VE:AM}"></i></u></span>`).join('')}</button>`:a&&!a.menor&&a.H?`<button class="card fx" style="width:100%;text-align:left;gap:14px" data-a="medi" data-k="muneca">${chip('ruler','gg')}<div class="g"><h3>Mide tu muñeca</h3><p class="sm mu">Y verás qué zonas van más atrasadas</p></div></button>`:''}
+  ${a&&!a.menor&&(a.est||a.v||a.pot)?`<div class="bento">${a.est?`<button class="bx" data-a="info" data-k="est"><span class="tp">${chip('body')}Estructura</span><div class="nn" style="font-size:32px">${a.est}</div><span class="sm mu">ancho de tus huesos. Ver qué es</span></button>`:''}${a.v?`<button class="bx" data-a="info" data-k="v"><span class="tp">${chip('target')}Forma en V</span><div class="nn" style="font-size:32px">${fmt(a.v,2)}</div><span class="sm mu">hombros entre cintura. Ver qué es</span></button>`:''}${a.pot&&a.mm?`<button class="bx w" data-a="info" data-k="pot"><span class="tp">${chip('dumb')}Potencial natural</span><span class="fx sb"><span class="nn" style="font-size:32px">${fmt(a.mm)}<small>kg magros</small></span><span class="sm mu">techo ${fmt(a.pot)} kg</span></span><span style="display:block;width:100%">${barra(a.mm/a.pot)}</span></button>`:''}</div>`:''}`;
 },
 ev(){
   const B=S.body,ds=Object.keys(B.w).sort(),lm=ui.rng?addD(hoy(),-ui.rng):'',cur=pesoAct(),pts=ds.map(d=>{const q=ds.filter(k=>k<=d&&dDif(k,d)<7);return{d,t:+noon(d),y:B.w[d],a:q.reduce((s,k)=>s+B.w[k],0)/q.length}}),vis=pts.filter(p=>p.d>=lm),dif=vis.length>1?vis.at(-1).a-vis[0].a:0;
   const cam=MED.map(([k,n])=>{const r=Object.keys(B.m).filter(d=>B.m[d][k]).sort();return r.length>1?[k,n,B.m[r[0]][k],B.m[r.at(-1)][k]]:null}).filter(Boolean);
   return`<div class="card"><div class="fx sb"><div class="n" style="font-size:48px;font-weight:850;line-height:1.1">${cur?fmt(cur):'–'}<span class="mu" style="font-size:20px"> kg</span></div>${vis.length>1?`<div style="text-align:right"><b class="n">${dif>0?'+':dif<0?'−':''}${fmt(Math.abs(dif))} kg</b><p class="xs mu">tendencia</p></div>`:''}</div>${ds.length?`<div style="margin-top:14px">${segR('background:var(--c2);margin:0')}</div>${grafica(vis,{avg:true,u:'kg',label:'Peso corporal'})}<button class="add" data-a="whist">Corregir registros</button>`:'<p class="emp">Apunta tu peso para ver la tendencia.</p>'}</div>
+  ${(a=>a?.evo?`<h2>¿Músculo o grasa?</h2><button class="card" style="display:block;width:100%;text-align:left" data-a="info" data-k="evo"><h3>${a.evo.t}</h3><p class="sm mu" style="margin:6px 0 12px">${a.evo.s}</p><span class="fx sb sm n"><span>Peso <b>${sg(a.evo.dp)} kg</b></span><span>Cintura <b>${sg(a.evo.dc)} cm</b></span><span>Fuerza <b>${a.evo.df==null?'–':sg(a.evo.df)+' %'}</b></span></span></button>`:a&&!a.menor?'<div class="card"><h3>¿Músculo o grasa?</h3><p class="sm mu" style="margin-top:6px">Con 3 semanas de peso y cintura te diré qué estás ganando o perdiendo.</p></div>':'')(analiza())}
   ${cam.length?`<h2>Desde que empezaste</h2><div class="card" style="padding:6px 20px">${cam.map(([k,n,x,y])=>`<button class="li" data-a="medi" data-k="${k}"><span class="g">${n}</span><span class="n mu">${fmt(x)} → <span style="color:var(--tx)">${fmt(y)}</span></span><b class="n" style="min-width:58px;text-align:right">${y>x?'+':y<x?'−':''}${fmt(Math.abs(y-x))}</b></button>`).join('')}</div>`:''}`;
 }};
-const vCuerpo=()=>`<div class="top"><h1>Cuerpo</h1>${ibtn('perfil','edit','Editar mis datos')}</div><div class="seg" style="margin-bottom:18px">${[['an','Análisis'],['me','Medidas'],['ev','Evolución']].map(([k,t])=>`<button data-a="set" data-k="cu" data-v="${k}" class="${ui.cu===k?'on':''}">${t}</button>`).join('')}</div><button class="btn" style="margin-bottom:16px" data-a="peso">${ic('scale')}${pesoAct()?`Apuntar peso (${fmt(pesoAct())} kg)`:'Apuntar mi peso'}</button>${CU[ui.cu]()}`;
+const vCuerpo=()=>`<div class="top"><h1>Cuerpo</h1>${ibtn('perfil','edit','Editar mis datos')}</div><div class="seg" style="margin-bottom:18px">${[['an','Análisis'],['me','Medidas'],['co','Comida'],['ev','Evolución']].map(([k,t])=>`<button data-a="set" data-k="cu" data-v="${k}" class="${ui.cu===k?'on':''}">${t}</button>`).join('')}</div><button class="btn" style="margin-bottom:16px" data-a="peso">${ic('scale')}${pesoAct()?`Apuntar peso (${fmt(pesoAct())} kg)`:'Apuntar mi peso'}</button>${CU[ui.cu]()}`;
+/* ═════════ CUERPO: referencias, explicaciones, planes y menú ═════════ */
+/* ANSUR II (2012, 4.082 hombres y 1.986 mujeres): percentiles 5-95, regresión con altura y peso, y desviación */
+const ANS={"H":{"cuello":[[36.0,36.7,37.9,39.5,41.4,43.2,44.3],[40.7756,-0.0851,0.1629],1.48],"hombros":[[108.0,110.0,113.5,117.6,122.0,126.0,128.8],[87.7375,-0.0171,0.3873],3.27],"pecho":[[92.2,94.8,99.6,105.6,111.7,117.2,120.7],[103.6434,-0.2909,0.6235],3.23],"brazo":[[30.3,31.5,33.5,35.7,38.0,40.2,41.8],[38.0299,-0.1223,0.2253],1.88],"antebrazo":[[27.5,28.3,29.5,31.0,32.4,33.8,34.8],[25.2737,-0.0315,0.1317],1.29],"cintura":[[76.8,79.7,85.7,93.7,101.6,108.6,113.1],[102.4906,-0.4358,0.7962],4.4],"cadera":[[89.9,92.2,96.7,101.7,106.8,111.8,114.9],[80.8411,-0.1401,0.5346],2.63],"muslo":[[53.2,55.1,58.6,62.4,66.2,69.8,72.3],[59.4745,-0.1836,0.4125],2.26],"gemelo":[[34.6,35.5,37.2,39.2,41.2,43.0,44.3],[35.0962,-0.0684,0.1888],1.6],"muneca":[[16.2,16.5,17.0,17.6,18.2,18.7,19.1],[9.75,0.0252,0.0398],0.6],"tobillo":[[20.6,21.1,21.9,22.8,23.9,24.8,25.4],[15.3091,0.0079,0.0729],1.01],"muslob":[[35.9,37.0,38.7,40.8,42.9,45.0,46.3],[34.419,-0.0658,0.2112],1.49],"v":[1.091,1.125,1.181,1.257,1.344,1.419,1.457]},"M":{"cuello":[[30.2,30.7,31.6,32.8,34.2,35.5,36.3],[30.5816,-0.0469,0.148],1.22],"hombros":[[94.4,96.1,99.1,102.7,106.2,109.9,111.9],[69.0948,0.0475,0.3836],2.96],"pecho":[[82.4,84.5,88.9,94.0,99.9,105.7,109.4],[99.0341,-0.3292,0.7269],4.26],"brazo":[[25.9,26.8,28.5,30.4,32.4,34.7,36.0],[34.1408,-0.1399,0.2833],1.4],"antebrazo":[[23.5,24.1,25.1,26.3,27.6,28.7,29.6],[21.5883,-0.0318,0.1477],1.05],"cintura":[[71.0,73.9,79.0,85.2,92.5,99.5,104.0],[101.4124,-0.4717,0.9076],4.85],"cadera":[[90.1,92.6,96.9,101.8,106.9,111.7,115.6],[84.6892,-0.1784,0.6861],2.95],"muslo":[[52.7,54.4,57.9,61.3,65.1,68.8,71.1],[58.4014,-0.1942,0.5142],2.28],"gemelo":[[32.8,33.8,35.4,37.2,39.2,41.0,42.3],[30.5854,-0.0514,0.223],1.7],"muneca":[[14.2,14.5,15.0,15.4,16.0,16.5,16.8],[8.0862,0.0279,0.0419],0.53],"tobillo":[[19.3,19.7,20.5,21.5,22.5,23.5,24.2],[13.9867,0.0141,0.0782],1.18],"muslob":[[34.7,35.8,37.7,39.8,42.2,44.5,46.5],[35.0163,-0.0911,0.2936],1.91],"v":[1.034,1.07,1.134,1.204,1.278,1.343,1.381]}};
+const PC=[5,10,25,50,75,90,95],LADOS=['brazo','antebrazo','muslo','gemelo'];
+const pctl=(v,T)=>{if(v<=T[0])return 4;if(v>=T[6])return 96;let i=0;while(v>T[i+1])i++;return Math.round(PC[i]+(PC[i+1]-PC[i])*(v-T[i])/(T[i+1]-T[i]))};
+const fiN=z=>{const t=1/(1+.2316419*Math.abs(z)),p=1-.3989423*Math.exp(-z*z/2)*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?p:1-p};
+const txP=p=>p<5?'entre el 5 % más bajo':p>95?'entre el 5 % más alto':`mayor que el ${p} %`;
+const FUE={
+ansur:['ANSUR II, medidas de 6.068 militares de EE. UU.','https://www.openlab.psu.edu/ansur2/'],
+navy:['Hodgdon y Beckett, 1984','https://apps.dtic.mil/sti/pdfs/ADA143890.pdf'],
+nice:['Guía NICE NG246, cintura y altura','https://www.nice.org.uk/guidance/ng246'],
+bri:['Zhang y col., JAMA Netw Open, 2024','https://pubmed.ncbi.nlm.nih.gov/38837158/'],
+fmi:['Kelly y col., PLOS ONE, 2009','https://pmc.ncbi.nlm.nih.gov/articles/PMC2737140/'],
+mif:['Frankenfield y col., 2005 (revisión de fórmulas)','https://pure.psu.edu/en/publications/comparison-of-predictive-equations-for-resting-metabolic-rate-in-/'],
+pro:['Morton y col., Br J Sports Med, 2018','https://pubmed.ncbi.nlm.nih.gov/28698222/'],
+rep:['Schoenfeld y Aragon, 2018','https://pubmed.ncbi.nlm.nih.gov/29497353/'],
+sup:['Iraki y col., Sports, 2019','https://pubmed.ncbi.nlm.nih.gov/31247944/'],
+vol:['Schoenfeld y col., 2017 (series por semana)','https://pubmed.ncbi.nlm.nih.gov/27433992/'],
+vol2:['Baz-Valle y col., 2022 (12 a 20 series)','https://pubmed.ncbi.nlm.nih.gov/35291645/'],
+fre:['Schoenfeld y col., 2016 (2 días por músculo)','https://pubmed.ncbi.nlm.nih.gov/27102172/'],
+uni:['Metaanálisis unilateral y bilateral, Sports Med, 2025','https://pubmed.ncbi.nlm.nih.gov/39794667/'],
+asi:['Zhang y col., Front Physiol, 2024','https://pmc.ncbi.nlm.nih.gov/articles/PMC11234801/'],
+fcm:['Tanaka y col., 2001','https://pubmed.ncbi.nlm.nih.gov/11153730/'],
+aes:['Recomendaciones de la AESAN, 2022','https://www.aesan.gob.es/AECOSAN/web/noticias_y_actualizaciones/noticias/2022/recomendaciones_dieteticas.htm'],
+bed:['BEDCA, base española de composición de alimentos','https://www.bedca.net/'],
+efs:['EFSA, fibra y agua','https://www.efsa.europa.eu/en/press/news/nda100326']};
+const fuente=(...k)=>`<p class="xs fue">Fuente: ${k.map(x=>`<a href="${FUE[x][1]}" target="_blank" rel="noopener">${FUE[x][0]}</a>`).join(' · ')}</p>`;
+/* qué cuenta cada medida */
+const QUE={
+cuello:'Junto con la cintura sirve para estimar tu grasa. Crece sobre todo con el trapecio y al ganar peso en general.',
+hombros:'Marca la anchura de arriba. Con la cintura da tu forma en V.',
+pecho:'Suma pectoral, dorsal y caja torácica, así que crece tanto con press como con remos y jalones.',
+brazo:'El tríceps ocupa más parte del brazo que el bíceps: para que crezca hay que entrenar los dos.',
+antebrazo:'Depende mucho de tu hueso y tus tendones. Responde a los agarres pesados y a los curls de muñeca.',
+cintura:'Es la medida más útil para tu salud: refleja la grasa del abdomen. Si sube el peso y ella no, buena señal.',
+cadera:'Mezcla hueso, glúteo y grasa. Con la cintura dice dónde acumulas la grasa.',
+muslo:'Cuádriceps, femoral y aductores, más la grasa de la zona.',
+muslob:'Justo encima de la rodilla hay poca grasa, así que un aumento aquí suele venir del cuádriceps.',
+gemelo:'Muy marcado por la genética y la altura a la que nace el músculo. Crece despacio.',
+muneca:'Casi no tiene músculo ni grasa: indica lo ancho que es tu esqueleto. No cambia con el entreno.',
+tobillo:'Como la muñeca, refleja tu hueso. Solo se usa para el potencial.'};
+const EJM={tra:['Encogimientos con mancuernas','Remo con barra'],del:['Elevaciones laterales','Press de hombro con mancuernas','Pájaros con mancuernas'],pec:['Press inclinado con mancuernas','Press banca con barra','Cruce de poleas'],dor:['Jalón al pecho agarre ancho','Remo con mancuerna a una mano','Remo sentado en polea'],bic:['Curl inclinado','Curl con barra','Curl martillo'],tri:['Extensión de tríceps sobre la cabeza con cuerda','Press francés'],ant:['Curl de muñeca','Curl inverso'],qua:['Sentadilla','Prensa de piernas','Extensión de cuádriceps'],ham:['Peso muerto rumano','Curl femoral sentado'],glu:['Hip thrust','Sentadilla búlgara'],gem:['Gemelo de pie','Gemelo sentado']};
+const EJU={brazo:['Curl concentrado','Curl alterno','Extensión de tríceps a una mano','Patada de tríceps en polea'],antebrazo:['Curl de muñeca','Curl de muñeca inverso'],muslo:['Sentadilla búlgara','Prensa a una pierna','Extensión de cuádriceps a una pierna','Peso muerto a una pierna'],gemelo:['Gemelo a una pierna']};
+const ejer=l=>l.map(n=>{const id=slug(n);return`<button class="li" data-a="tec" data-id="${id}">${thumb(id)}<span class="g"><b>${esc(n)}</b><span class="sm mu" style="display:block">Ver cómo se hace</span></span></button>`}).join('');
+
+/* completa el análisis con comparaciones, asimetrías y pulso */
+function amplia(a){
+  const A2=ANS[a.H?'H':'M'],{al,pe,M,m}=a;
+  if(a.kg)a.fmi=a.kg/m**2;
+  if(M.cintura){const r=M.cintura/(2*Math.PI),x=1-r*r/(al/2)**2;if(x>0)a.bri=364.2-365.5*Math.sqrt(x)}
+  a.ref2=MED.filter(q=>M[q[0]]&&A2[q[0]]&&(a.H||q[0]!=='cintura')).map(q=>{const[T,b,sd]=A2[q[0]],e=b[0]+b[1]*al+b[2]*pe;return{k:q[0],n:q[1],v:M[q[0]],p:pctl(M[q[0]],T),e,z:(M[q[0]]-e)/sd,mu:q[3],med:T[3]}});
+  if(M.hombros&&M.cintura){a.v=M.hombros/M.cintura;if(a.H)a.vp=pctl(a.v,A2.v);a.vm=A2.v[3]}
+  a.asi=LADOS.map(k=>{const i=medida(k+'_i'),d=medida(k+'_d');if(!i||!d)return null;const df=Math.abs(i-d),pc=df/Math.max(i,d)*100;return{k,n:medN(k),i,d,df,pc,me:i<d?'izquierdo':'derecho',lv:df<1&&pc<3?0:pc<6?1:2}}).filter(Boolean);
+  a.pul=medida('pulso');a.fcm=208-.7*a.ed;
+  a.evo=lectura(a);a.pl=planesC(a);return a;
+}
+/* ¿músculo o grasa? cruza peso, cintura y fuerza de los últimos 120 días */
+function lectura(){
+  const h=hoy(),d0=addD(h,-120),B=S.body,ps=Object.keys(B.w).filter(d=>d>=d0).sort(),cs=Object.keys(B.m).filter(d=>d>=d0&&B.m[d].cintura).sort();
+  if(ps.length<2||cs.length<2||dDif(ps[0],ps.at(-1))<21||dDif(cs[0],cs.at(-1))<21)return null;
+  const me=l=>l.reduce((s,d)=>s+B.w[d],0)/l.length,dp=me(ps.filter(d=>dDif(d,ps.at(-1))<7))-me(ps.filter(d=>dDif(ps[0],d)<7)),dc=B.m[cs.at(-1)].cintura-B.m[cs[0]].cintura;
+  const x={},t0=+noon(ps[0]);for(const s of calc().ss){if(s.start<t0)continue;for(const e of s.ex)for(const q of e.sets)if(vale(q)){const v=epley(q.k,q.r);if(v)(x[e.e]??=[]).push([s.start,v])}}
+  const rs=Object.values(x).map(l=>{const a=l[0][0],b=l.at(-1)[0];if(b-a<21*864e5)return 0;const mx=f=>Math.max(...l.filter(f).map(q=>q[1]));return mx(q=>q[0]>b-14*864e5)/mx(q=>q[0]<a+14*864e5)-1}).filter(v=>v).sort((a,b)=>a-b),df=rs.length>2?rs[rs.length>>1]*100:null;
+  const P=dp>.7?1:dp<-.7?-1:0,C=dc>1?1:dc<-1?-1:0,F=df==null?0:df>2?1:df<-3?-1:0;
+  const[t,s]=P>0?(C<=0?['Buena subida: parece sobre todo músculo','Pesas más y la cintura no ha crecido.']:dc>dp*1.1?['Estás cogiendo bastante grasa','La cintura crece deprisa para lo que has subido. Recorta unas 150 kcal al día.']:['Subes músculo y también algo de grasa','Es lo habitual en volumen. Vigila que la cintura no crezca más rápido.']):P<0?(C<0?(F<0?['Bajas grasa, pero pierdes fuerza','Puede que estés perdiendo algo de músculo. Baja más despacio y asegura la proteína.']:['Bajas grasa y mantienes la fuerza','Es justo lo que se busca al definir.']):['Bajas de peso sin bajar cintura','Puede ser agua o músculo. Revisa la proteína y no recortes más.']):C<0?['Recomposición: menos cintura con el mismo peso','Suele significar que cambias grasa por músculo.']:C>0?['Mismo peso y más cintura','Puede ser hinchazón o algo de grasa. Repite la medida en ayunas.']:['Estás estable','Ni el peso ni la cintura se han movido lo suficiente como para sacar conclusiones.'];
+  return{t,s,dp,dc,df,dias:dDif(ps[0],ps.at(-1))};
+}
+/* planes concretos, por orden de importancia */
+function planesC(a){
+  const L=[];
+  if(a.ica>=.5&&!a.bajo)L.push({k:'cin',t:'Bajar cintura',s:`${fmt(a.M.cintura)} cm, objetivo menos de ${fmt(a.al/2)}`,i:'heart'});
+  a.asi.filter(q=>q.lv).sort((x,y)=>y.pc-x.pc).forEach(q=>L.push({k:'sim:'+q.k,t:`Igualar ${q.n.toLowerCase()}`,s:`${fmt(q.df)} cm menos en el ${q.me}`,i:'scale'}));
+  a.ref2.filter(q=>q.mu.length&&q.z<-.35&&q.k!=='cuello').sort((x,y)=>x.z-y.z).slice(0,3).forEach(q=>L.push({k:'mus:'+q.k,t:`Hacer crecer ${q.n.toLowerCase()}`,s:`${fmt(q.v)} cm, lo normal para ti serían ${fmt(q.e)}`,i:'dumb'}));
+  if(a.v&&a.H&&a.vp<60)L.push({k:'v',t:'Mejorar tu forma en V',s:`Hombros ÷ cintura: ${fmt(a.v,2)}`,i:'target'});
+  return L;
+}
+function hojaPlan(k){
+  const a=analiza(),[t,x]=k.split(':'),u=suma14(),pr=(n,s)=>`<h3 style="margin:20px 0 8px">${n}</h3>${s}`,ol=l=>`<ol class="pasos">${l.map(q=>`<li>${q}</li>`).join('')}</ol>`;
+  if(t==='sim'){const q=a.asi.find(z=>z.k===x);if(!q)return'<p class="mu">Ya no hay desnivel que corregir.</p>';const pier=x==='muslo'||x==='gemelo';
+    return`<h2>Igualar ${q.n.toLowerCase()}</h2><div class="ladd"><div><span class="mu sm">Izquierdo</span><b class="n">${fmt(q.i)}</b></div><div><span class="mu sm">Derecho</span><b class="n">${fmt(q.d)}</b></div></div><p class="mu">Hay ${fmt(q.df)} cm de diferencia, un ${fmt(q.pc)} %. ${q.lv<2?'Es un desnivel pequeño y frecuente: casi nadie es simétrico y usar más un lado ya lo explica.':'Es un desnivel claro. Repite la medida para descartar un error de la cinta.'}</p>
+    ${pr('Qué hacer',ol([`Empieza cada ejercicio por el lado ${q.me}, cuando estás más fresco.`,'Haz con el otro lado las mismas repeticiones y el mismo peso, aunque pudieras más.',`Añade ${q.lv<2?'1 serie':'2 series'} solo para el lado ${q.me} en uno o dos ejercicios, dos días por semana.`,'Vuelve a medir en 8 semanas, siempre a la misma altura. Cuando la diferencia baje de 1 cm, quita las series extra.']))}
+    ${pr('Ejercicios a un lado',ejer(EJU[x]))}
+    ${pr('Qué dice la ciencia','<p class="mu">Entrenar por separado da más fuerza en cada lado, y el músculo crece igual que trabajando con los dos. En jugadores de baloncesto, 10 semanas con más series para la pierna débil redujeron la diferencia de <b style="color:var(--tx)">fuerza</b>. Que también se igualen los centímetros es razonable, pero está menos demostrado.</p>')}
+    <p class="avi">${pier?'Si una pierna se hincha de golpe, duele o está caliente, no es un desnivel de entreno: ve a urgencias.':'Si la diferencia es reciente, notas debilidad u hormigueo, o vienes de una lesión, coméntalo con un médico o un fisioterapeuta.'}</p>${fuente('uni','asi')}`}
+  if(t==='mus'){const q=a.ref2.find(z=>z.k===x);if(!q)return'<p class="mu">Falta esta medida.</p>';
+    return`<h2>Hacer crecer ${q.n.toLowerCase()}</h2><p class="mu">Con tu altura y tu peso, lo esperable son unos ${fmt(q.e)} cm y mides ${fmt(q.v)}. No es un defecto: es donde más margen tienes.</p>
+    ${pr('Cuánto entrenas ahora',q.mu.map(m=>{const s=(u[m]||0)/2;return`<div class="li"><span class="g">${MN[m]}</span><span class="n"><b>${fmt(s)}</b> <span class="mu sm">series/sem · objetivo ${s>=20?'mantener':'10 a 20'}</span></span></div>`}).join(''))}
+    ${pr('Qué hacer',ol(['Reparte las series en al menos dos días por semana.','Trabaja entre 6 y 15 repeticiones y acaba con 1 a 3 en reserva.','Sube 1 o 2 series por semana hasta llegar al objetivo, no de golpe.','Cuando completes todas las repeticiones, sube el peso un poco.',a.obj==='perder'?'Estás en déficit: espera mantener más que crecer.':'Come en tu objetivo de calorías y proteína, sin eso no crece.','Mide cada 4 semanas. En esta zona, medio centímetro ya cuenta.']))}
+    ${pr('Ejercicios',ejer([...new Set(q.mu.flatMap(m=>(EJM[m]||[]).slice(0,q.mu.length>1?2:3)))]))}${fuente('vol','vol2','fre','ansur')}`}
+  if(t==='cin')return`<h2>Bajar cintura</h2><p class="mu">Mides ${fmt(a.M.cintura)} cm. Menos de ${fmt(a.al/2)} cm, la mitad de tu altura, se asocia a menos riesgo de diabetes y corazón.</p>
+    ${pr('Qué hacer',ol(['No se puede elegir de dónde se pierde la grasa: los abdominales fortalecen, pero la cintura baja al bajar la grasa total.','Pon «Perder grasa» en la pestaña Comida. Perderás alrededor de un 0,6 % de tu peso por semana.','Mantén tus pesos en el gimnasio: es la señal que evita perder músculo.','Suma de 150 a 300 minutos de actividad moderada a la semana, como caminar a buen ritmo.','Mide la cintura cada 2 semanas, en ayunas.']))}${op('irco','Ver mi plan de comida','','p')}${fuente('nice')}`;
+  const ob=a.H?1.4:1.33,nh=a.M.cintura*ob-a.M.hombros;
+  return`<h2>Mejorar tu forma en V</h2><p class="mu">Hoy tus hombros miden ${fmt(a.v,2)} veces tu cintura. La mitad de los hombres de referencia está por debajo de ${fmt(a.vm,2)}.</p>${nh>.3?`<p class="mu" style="margin-top:10px">Para llegar a ${fmt(ob,2)}, de los más altos, harían falta unos ${fmt(nh)} cm más de hombros, menos cintura o un poco de cada.</p>`:''}
+    ${pr('Qué hacer',ol(['Prioriza hombro lateral y dorsal: son los que ensanchan la espalda.','Llega a 10 o 20 series semanales de cada uno, en dos días.',a.gc>=3?'Bajar cintura es lo que más se notará en tu caso.':'Tu cintura ya está bien: céntrate en ganar arriba.']))}
+    ${pr('Ejercicios',ejer([...EJM.del.slice(0,2),...EJM.dor.slice(0,2)]))}${fuente('ansur','vol')}`;
+}
+/* informe final */
+function balance(a){
+  const B=[],M2=[],f=a.ref2.filter(q=>q.mu.length).sort((x,y)=>y.z-x.z);
+  if(a.ica&&a.ica<.5&&a.ica>=.4)B.push(`Tu cintura está en la zona saludable: ${fmt(a.ica,2)} de tu altura.`);
+  if(a.fino&&a.gc>=1&&a.gc<=2)B.push(`Tu grasa estimada (${fmt(a.g)} %) está en un buen nivel.`);
+  f.filter(q=>q.z>.35).slice(0,2).forEach(q=>B.push(`${q.n}: ${fmt(q.v-q.e)} cm por encima de lo esperable para tu altura y peso.`));
+  if(a.asi.length&&a.asi.every(q=>!q.lv))B.push('Los dos lados están muy igualados.');
+  if(a.v&&a.H&&a.vp>=60)B.push('Buena anchura de hombros respecto a la cintura.');
+  if(a.fino&&a.ffn>=(a.H?21:16.5))B.push('Tienes más masa magra que la media.');
+  a.pl.slice(0,4).forEach(p=>M2.push(`${p.t}. ${p.s}.`));
+  if(a.fino&&a.ffn<(a.H?19:15))M2.push('Ganar masa magra en general: come en superávit y progresa en los básicos.');
+  const ds=Object.keys(S.body.m).filter(d=>Object.keys(S.body.m[d]).some(k=>k!=='pulso')).sort(),n=ds.length?addD(ds.at(-1),28):'';
+  return{B,M2,n};
+}
+const falta=()=>[...MED.filter(q=>!medida(q[0])).map(q=>[q[0],q[1]]),...LADOS.filter(k=>medida(k)&&(!medida(k+'_i')||!medida(k+'_d'))).map(k=>[k,medN(k)+', izquierdo y derecho']),...(medida('pulso')?[]:[['pulso','Pulso en reposo']])];
+const ALI=Object.fromEntries(`ave|Avena en copos|1010|3|g|16.9|66.3|6.9|10.6|1.0
+arr|Arroz (en seco)|2660|3||7.0|86.0|0.9|0.2|1.0
+pas|Pasta (en seco)|1117|3|g|12.5|70.9|1.4|5.0|1.0
+pai|Pasta integral (en seco)|1074|3|g|13.4|66.2|2.5|11.5|1.0
+qui|Quinoa (en seco)|1083|3||13.8|49.2|5.6|7.9|1.0
+pan|Pan de barra|2160|3|g|8.3|47.0|1.6|3.5|1.0
+pin|Pan integral|2163|3|g|10.9|44.0|3.0|6.0|1.0
+pat|Patata|2403|5||2.2|15.2|0.2|1.7|0.81
+bon|Boniato|731|5||1.2|23.0|0.3|2.9|0.79
+lej|Lentejas de bote (escurridas)|1126|4||6.3|11.4|0.2|5.1|1.0
+alu|Alubias de bote (escurridas)|898|4||6.7|15.7|0.2|4.4|1.0
+gar|Garbanzos (en seco)|1020|4||19.3|49.2|6.3|15.0|1.0
+gui|Guisantes congelados|1175|5||5.4|8.8|0.5|4.7|1.0
+lec|Leche semidesnatada|916|2|l|3.2|4.6|1.6|0.0|1.0
+yod|Yogur natural desnatado|2530|2|l|4.3|6.3|0.3|0.0|1.0
+qfb|Queso fresco de Burgos|2507|2|l|12.4|2.5|15.4|0.0|1.0
+moz|Mozzarella|2510|2|l|19.5|0.0|16.1|0.0|1.0
+hue|Huevo|2127|2|h|12.5|0|11.1|0.0|0.88
+cla|Clara de huevo|1173|2|h|10.5|0.3|0.1|0.0|1.0
+pol|Pechuga de pollo|994|1||23.1|0.0|1.2|0.0|1.0
+pav|Pechuga de pavo|2288|1||24.1|0|1.0|0.0|1.0
+con|Conejo|1162|1||20.7|0.0|5.3|0.0|0.57
+tlo|Ternera, lomo|991|1||20.2|0.0|3.3|0.0|1.0
+clo|Lomo de cerdo magro|2695|1||24.9|0|2.5|0|1.0
+jse|Jamón serrano|2273|1||28.8|0.2|22.6|0.0|1.0
+pfi|Fiambre de pavo|2287|1|ls|19.3|3.6|0.8|0.0|1.0
+atn|Atún al natural (lata)|2133|1|p|23.5|0.0|0.6|0.0|1.0
+sal|Salmón|2626|1|p|18.4|0.0|12.0|0.0|0.67
+mer|Merluza|2347|1|p|11.9|0.0|1.8|0.0|0.8
+bac|Bacalao fresco|2302|1|p|18.2|0|1.0|0|0.86
+cab|Caballa en aceite (lata)|805|1|p|14.9|0.0|16.6|0.0|1.0
+sar|Sardinas en aceite (lata)|2632|1|p|23.9|0.0|15.8|0.0|1.0
+gam|Gambas cocidas|2337|1|m|19.8|0.0|1.7|0.0|1.0
+tof|Tofu|1121|4|s|11.5|3.3|6.6|0.3|1.0
+bso|Bebida de soja|2491|4|s|3.2|5.8|1.8|1.3|1.0
+tom|Tomate|2421|5||0.9|3.5|0.1|1.1|0.95
+ttr|Tomate triturado|2423|5||2.3|5.5|0.5|1.2|1.0
+lch|Lechuga|2399|5||1.1|1.4|0.6|1.5|0.9
+cbn|Calabacín|2376|5||1.8|2.0|0.2|1.0|0.9
+pim|Pimiento rojo|2409|5||1.3|4.5|0.6|1.8|0.83
+ceb|Cebolla|2381|5||1.1|5.3|0|1.8|0.9
+zan|Zanahoria|2424|5||0.8|7.0|0.3|2.6|0.9
+esp|Espinacas congeladas|861|5||2.7|1.0|0.8|2.9|1.0
+juv|Judías verdes|2198|5||2.2|3.7|0.4|2.8|0.92
+cha|Champiñones|2384|5||1.8|4.0|0.3|2.5|0.8
+bre|Brécol|1177|5||3.0|2.4|0.4|3.0|0.75
+ber|Berenjena|2370|5||0.7|3.8|0.2|2.4|0.7
+pep|Pepino|2407|5||0.7|2.0|0.1|0.8|0.9
+pla|Plátano|2245|5||1.2|20.0|0.3|3.4|0.66
+man|Manzana|2231|5||0.3|12.0|0|2.0|0.84
+nar|Naranja|2235|5||0.8|8.6|0|2.0|0.73
+fre|Fresas|2225|5||0.7|7.0|0.5|2.2|0.95
+kiw|Kiwi|2228|5||1.1|10.6|0.5|1.9|0.85
+per|Pera|2241|5||0.4|10.6|0|2.3|0.87
+agu|Aguacate|2216|5||1.5|0.4|12.0|6.3|0.6
+nue|Nueces|2201|6|f|14.0|3.3|63.3|5.2|1.0
+alm|Almendras|2181|6|f|21.2|5.4|54.1|13.5|0.98
+cca|Crema de cacahuete|979|6|c|25.5|11.2|50.9|7.0|1.0
+ace|Aceite de oliva virgen extra|2544|6||0|0.0|100.0|0.0|1.0
+mie|Miel|2643|6||0.5|76.8|0.0|0.0|1.0`.split("\n").map(l=>{const[k,n,id,c,al,p,h,f,fi,ed]=l.split("|");return[k,{k,n,id,c:+c,al,p:+p,h:+h,f:+f,fi:+fi,ed:+ed}]}));
+const PLA=Object.fromEntries(`d1|D|x|rb|Avena con leche, plátano y nueces|ave60C lec250P yod125P pla120 nue15G|Calienta la leche con la avena 3 o 4 minutos, removiendo.;Añade el yogur, el plátano en rodajas y las nueces.
+d2|D|x|r|Tostadas con tomate, jamón y aceite|pin90C tom80 jse45P ace8G lec200P|Tuesta el pan y frota o ralla el tomate por encima.;Añade el aceite y el jamón. Acompaña con la leche.
+d3|D|h|r|Tostadas con huevos revueltos|pin80C hue110P tom80 ace5G nar150|Cuaja los huevos a fuego suave con el aceite, sin dejarlos líquidos.;Sírvelos sobre el pan tostado con el tomate y la naranja aparte.
+d4|D|x|rb|Tostadas con atún y tomate|pin90C atn70P tom80 ace10G nar150|Tuesta el pan y cúbrelo con el tomate rallado y el aceite.;Escurre el atún y repártelo por encima.
+d5|D|h|r|Tostadas con aguacate y huevo|pin80C agu60G hue110P kiw100|Hierve los huevos 10 minutos.;Aplasta el aguacate sobre el pan y pon el huevo en rodajas. Kiwi aparte.
+d6|D|x|r|Yogur con avena, fresas y almendras|yod250P ave50C fre120 alm20G mie10|Mezcla el yogur con la avena y déjala 5 minutos para que se ablande.;Añade las fresas, las almendras y la miel.
+d7|D|x|rb|Tostadas con crema de cacahuete y plátano|pin80C cca20G pla100 lec300P|Tuesta el pan, úntalo y cúbrelo con el plátano en rodajas.;Acompaña con la leche.
+d8|D|x|rb|Avena con bebida de soja y manzana|ave60C bso350P man120 cca20G|Calienta la avena en la bebida de soja 3 o 4 minutos.;Añade la manzana en dados y la crema de cacahuete.
+d9|D|x|r|Tostadas con tofu revuelto y tomate|pin80C tof130P tom100 ace8G nar150|Desmenuza el tofu y saltéalo 5 minutos con el aceite y el tomate.;Sírvelo sobre el pan tostado, con la naranja aparte.
+d10|D|h|b|Tortilla con patata y pimiento|pat200C hue110P pim60 ace10G nar150|Cuece la patata en dados al microondas unos 6 minutos.;Saltéala con el pimiento, añade el huevo batido y cuájalo bien.
+d11|D|x|r|Tostadas con pavo y queso fresco|pin90C pfi50P qfb50P tom60 ace5G man130|Tuesta el pan y monta el tomate, el queso y el pavo.;Termina con el aceite. Manzana aparte.
+d12|D|x|rb|Yogur con kiwi, plátano y almendras|yod300P pla120 kiw100 alm20G|Trocea la fruta, mézclala con el yogur y añade las almendras.
+d13|D|x|b|Tofu revuelto con patata y pimiento|pat220C tof140P pim60 ace10G nar150|Cuece la patata en dados al microondas unos 6 minutos.;Saltéala con el tofu desmenuzado, el pimiento y el aceite.
+d14|D|x|b|Arroz cremoso con bebida de soja y plátano|arr55C bso400P pla100|Cuece el arroz en la bebida de soja a fuego bajo, removiendo, unos 20 minutos.;Sirve con el plátano en rodajas.
+d15|D|x|b|Arroz con garbanzos, tomate y aceite|arr50C gar50P tom120 ace10G nar150|Con el arroz y los garbanzos ya cocidos, saltea todo 5 minutos.;Añade el tomate y el aceite. Naranja aparte.
+m1|M|x|r|Bocadillo de pavo con tomate|pin70C pfi60P tom50 ace5G|Abre el pan, añade aceite y tomate y rellena con el pavo.
+m2|M|x|rb|Bocadillo de atún con tomate|pin70C atn60P tom50 ace6G|Escurre el atún y monta el bocadillo con el tomate y el aceite.
+m3|M|x|rb|Yogur con plátano y nueces|yod250P pla120C nue15G|Trocea el plátano y mézclalo con el yogur y las nueces.
+m4|M|x|rb|Batido de leche, avena y plátano|lec350P ave35C pla100 alm10G|Bate todo junto hasta que quede fino.
+m5|M|x|r|Queso fresco con fruta y pan|qfb80P pin40C per130|Sirve el queso en dados con la pera y el pan.
+m6|M|x|r|Bocadillo de jamón con tomate|pin70C jse40P tom50 ace5G|Abre el pan, añade aceite y tomate y rellena con el jamón.
+m7|M|x|rb|Batido de soja, plátano y cacahuete|bso350P pla120C cca20G|Bate todo junto hasta que quede fino.
+m8|M|h|rb|Bocadillo de tortilla francesa|pin70C hue110P tom50 ace5G|Cuaja la tortilla por los dos lados y ponla en el pan con el tomate.
+m9|M|x|b|Hummus con zanahoria y pan|gar45P pin40C zan100 ace8G|Con los garbanzos ya cocidos, tritúralos con el aceite, limón y sal.;Sirve con la zanahoria en bastones y el pan.
+m10|M|x|r|Sardinas con pan y tomate|sar60P pin60C tom60|Escurre las sardinas y sírvelas sobre el pan con el tomate.
+m11|M|x|b|Garbanzos crujientes y fruta|gar55P man130 ace6G|Seca bien los garbanzos ya cocidos y hornéalos 25 minutos a 200 °C con el aceite y pimentón.;Manzana aparte.
+m12|M|x|r|Fruta con almendras y yogur|yod200P man150 alm20G|Trocea la manzana y mézclala con el yogur y las almendras.
+l1|CN|L|b|Lentejas con verduras y arroz|lej250P arr50C zan60 ceb50 pim50 ace12G|Sofríe la cebolla, la zanahoria y el pimiento 10 minutos.;Añade las lentejas y un vaso de agua, 10 minutos más. Sirve con el arroz cocido.
+l2|CN|L|b|Garbanzos con espinacas y huevo|gar80C esp150 hue110P ceb50 ace12G|Sofríe la cebolla, añade las espinacas y los garbanzos ya cocidos, 8 minutos.;Pon encima el huevo duro, hervido 10 minutos.
+l3|C|L|b|Alubias guisadas con verduras y pavo|alu250C pav100P zan60 ceb50 ttr80 ace10G|Dora el pavo en dados y retíralo. Sofríe las verduras.;Añade el tomate, las alubias y el pavo, y cocina 12 minutos.
+l4|CN|L|rb|Ensalada de garbanzos con atún|gar75C atn80P tom120 pep80 ceb30 ace12G|Con los garbanzos ya cocidos, mezcla todo con el atún escurrido.;Aliña con el aceite, vinagre y sal.
+l5|CN|L|rb|Ensalada de lentejas con huevo|lej250C hue110P tom120 zan60 ceb30 ace12G|Hierve los huevos 10 minutos.;Enjuaga las lentejas, mézclalas con la verdura y aliña. Huevo por encima.
+l6|C|L||Potaje de garbanzos con bacalao|gar75C bac150P esp120 ttr60 ceb50 ace12G|Sofríe la cebolla con el tomate. Añade espinacas y garbanzos ya cocidos con un vaso de agua.;Incorpora el bacalao los últimos 8 minutos, hasta que se separe en lascas.
+l7|CN|L||Curry de garbanzos y tofu con arroz|gar50P tof120P arr55C ttr100 ceb50 ace10G|Sofríe la cebolla, añade curry, tomate, tofu y garbanzos ya cocidos, 12 minutos.;Sirve con el arroz cocido.
+l8|C|L|b|Pasta con boloñesa de lentejas|pas70C lej220P ttr120 zan50 ceb50 ace10G|Sofríe cebolla y zanahoria picadas, añade el tomate y las lentejas, 15 minutos.;Mezcla con la pasta cocida.
+l9|CN|L|rb|Alubias con arroz y pimiento|alu250P arr50C pim80 ceb50 ace12G|Sofríe el pimiento y la cebolla 10 minutos.;Añade las alubias y el arroz cocido y saltea 3 minutos.
+l10|CN|L||Quinoa con alubias y verduras|qui60C alu200P bre120 pim60 ace12G|Cuece la quinoa 15 minutos y el brécol 5.;Saltea todo con las alubias, el pimiento y el aceite.
+l11|C|L|b|Lentejas con pollo y verduras|lej220C pol100P zan60 ceb50 pim50 pan40C ace10G|Dora el pollo en dados hasta que no quede rosa por dentro.;Sofríe las verduras, añade las lentejas y el pollo, 10 minutos. Pan aparte.
+f1|CN|F||Merluza al horno con patata|mer200P pat250C ceb50 pim60 ace12G|Hornea la patata en rodajas finas con cebolla, pimiento y aceite 25 minutos a 200 °C.;Pon la merluza encima y hornea 12 minutos más.
+f2|CN|F||Salmón con arroz y brécol|sal140P arr65C bre200 ace5G|Cuece el arroz y el brécol.;Haz el salmón a la plancha 4 minutos por lado.
+f3|C|F|rb|Pasta con atún y tomate|pas85C atn110P ttr150 ceb50 ace12G|Sofríe la cebolla, añade el tomate y cocina 10 minutos.;Mezcla con la pasta cocida y el atún escurrido.
+f4|CN|F||Bacalao con tomate y patata|bac200P pat250C ttr150 ceb50 ace12G|Haz un sofrito de cebolla y tomate, 12 minutos.;Añade el bacalao y tapa 8 minutos. Sirve con la patata cocida.
+f5|N|F|rb|Ensalada con sardinas y pan|sar90P pan70C lch80 tom120 ceb30 ace5G|Monta la ensalada, añade las sardinas escurridas y aliña.;Pan aparte.
+f6|CN|F|r|Salteado de gambas con arroz y verduras|gam150P arr70C cbn120 pim80 ace12G|Saltea la verdura a fuego fuerte 6 minutos.;Añade el arroz cocido y las gambas 2 minutos.
+f7|CN|F|rb|Ensalada de patata con caballa|cab110P pat250C tom120 ceb30 pep60 ace3G|Cuece la patata en dados y déjala templar.;Mezcla con la verdura y la caballa escurrida.
+f8|N|F||Salmón con judías verdes y patata|sal140P pat220C juv200 ace5G|Cuece la patata y las judías verdes 15 minutos.;Haz el salmón a la plancha 4 minutos por lado.
+f9|N|F|r|Merluza a la plancha con calabacín y pan|mer220P cbn200 pan70C ace14G|Haz el calabacín en láminas a la plancha.;Cocina la merluza 3 o 4 minutos por lado. Pan aparte.
+a1|CN|A|b|Pollo con arroz y verduras|pol150P arr75C pim80 cbn100 ace12G|Corta el pollo en tiras y dóralo hasta que no quede rosa por dentro.;Añade la verdura 6 minutos y sirve con el arroz cocido.
+a2|CN|A|b|Pollo al horno con patata|pol160P pat280C ceb60 zan80 ace12G|Hornea patata, cebolla y zanahoria con el aceite 25 minutos a 200 °C.;Añade el pollo y hornea unos 20 minutos más, hasta que no quede rosa.
+a3|C|A|b|Pasta con pollo y calabacín|pas85C pol140P cbn150 ttr80 ace12G|Saltea el pollo hasta que esté hecho por dentro y añade el calabacín y el tomate.;Mezcla con la pasta cocida.
+a4|N|A|r|Pavo a la plancha con boniato y ensalada|pav160P bon220C lch80 tom100 ace12G|Cuece el boniato al microondas 7 u 8 minutos.;Haz el pavo a la plancha hasta que no quede rosa y sirve con la ensalada.
+a5|N|A|r|Bocadillo de pollo con ensalada|pol130P pan100C lch60 tom100 ace10G|Haz el pollo a la plancha hasta que esté hecho por dentro.;Monta el bocadillo con tomate y lechuga.
+a6|C|A||Conejo con patata y champiñones|con170P pat260C cha120 ceb50 ace10G|Dora el conejo y retíralo. Sofríe la cebolla y los champiñones.;Añade el conejo, la patata y agua, y guisa 35 minutos.
+r1|CN|R|r|Lomo con patata y pimientos|clo140P pat260C pim120 ace12G|Cuece la patata al microondas y dórala.;Haz el lomo a la plancha hasta que esté hecho y los pimientos salteados.
+r2|C|R||Ternera con arroz y champiñones|tlo140P arr75C cha120 ceb50 ace10G|Saltea la ternera en tiras a fuego fuerte y retírala.;Cocina la cebolla y los champiñones, junta todo y sirve con el arroz.
+r3|C|R|b|Pasta con carne y tomate|pas85C tlo120P ttr150 ceb50 zan40 ace8G|Pica la carne y dórala bien. Añade la verdura picada y el tomate, 15 minutos.;Mezcla con la pasta cocida.
+h1|CN|H|b|Tortilla de patata con ensalada|hue165P pat230C ceb50 lch80 tom100 ace15G|Cocina la patata y la cebolla con el aceite a fuego suave 20 minutos.;Mezcla con el huevo batido y cuaja bien por los dos lados. Ensalada aparte.
+h2|N|H|r|Revuelto de champiñones y gambas con pan|hue110P gam80P cha150 pan70C ace10G|Saltea los champiñones, añade las gambas.;Incorpora el huevo y remueve hasta que cuaje. Pan aparte.
+h3|CN|H||Huevos con pisto y pan|hue110P cbn120 ber100 pim80 ttr120 pan80C ace12G|Sofríe la verdura en dados 20 minutos y añade el tomate 10 más.;Cuaja los huevos encima con la sartén tapada.
+h4|C|H|rb|Arroz con huevo y tomate|arr80C hue110P ttr150 cla60P ace10G|Cuece el arroz y calienta el tomate con un poco de aceite.;Haz los huevos y las claras a la plancha y sirve todo junto.
+v1|CN|V|r|Tofu salteado con arroz y brécol|tof200P arr70C bre150 zan60 ace8G|Dora el tofu en dados 8 minutos.;Añade el brécol y la zanahoria ya cocidos y sirve con el arroz.
+v2|CN|V||Pasta integral con tofu y espinacas|pai80C tof180P esp120 ttr100 ace8G|Dora el tofu, añade las espinacas y el tomate, 8 minutos.;Mezcla con la pasta cocida.
+v3|N|V|r|Guisantes con patata y tofu|gui200P tof130P pat180C ceb60 ace10G|Sofríe la cebolla, añade la patata cocida y los guisantes, 8 minutos.;Termina con el tofu dorado.
+v4|N|V|r|Pasta con mozzarella, tomate y calabacín|pai75C moz90P tom150 cbn120 ace8G|Saltea el calabacín y mézclalo con la pasta cocida.;Añade el tomate y la mozzarella en dados fuera del fuego.
+v5|CN|V||Quinoa con tofu, pimiento y calabacín|qui75C tof180P pim80 cbn120 ace8G|Cuece la quinoa 15 minutos.;Saltea la verdura y el tofu y mezcla todo.`.split("\n").map(l=>{const[id,sl,ty,tg,n,ig,ps]=l.split("|");return[id,{id,sl,ty,tg,n,ig:ig.split(" ").map(t=>{const m=t.match(/^(...)(\d+)(.?)$/);return[m[1],+m[2],m[3]]}),ps:ps.split(";")}]}));
+/* ───────── menú: elige platos y ajusta los gramos a tus calorías y macros ───────── */
+const FRU=['man','nar','kiw','per','fre','pla'],ANI=['pol','pav','con','tlo','clo','jse','pfi','atn','sal','mer','bac','cab','sar','gam'],LAC=['lec','yod','qfb','moz'],HUE=['hue','cla'];
+const FRA={3:[['D',.29],['C',.4],['N',.31]],4:[['D',.25],['C',.34],['M',.15],['N',.26]],5:[['D',.21],['M',.12],['C',.32],['M',.12],['N',.23]]};
+const NCM={D:'Desayuno',C:'Comida',M:'Merienda',N:'Cena'};
+const DIE={todo:['De todo',[]],sincerdo:['Sin cerdo',['clo','jse']],vegetariano:['Vegetariana',ANI],vegano:['Vegana',[...ANI,...LAC,...HUE,'mie']]};
+const ALE={g:'Gluten',l:'Leche',h:'Huevo',p:'Pescado',m:'Marisco',f:'Frutos secos',c:'Cacahuete',s:'Soja'};
+const azar=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const vetado=(k,P)=>(P.no||[]).includes(k)||(DIE[P.die]||DIE.todo)[1].includes(k)||[...ALI[k].al].some(c=>(P.ale||[]).includes(c));
+const cabe=(p,P)=>p.ig.every(q=>!vetado(q[0],P));
+const platosDe=(sl,P)=>Object.values(PLA).filter(p=>p.sl.includes(sl)&&cabe(p,P));
+/* reparto semanal según AESAN 2022: 4 o más de legumbre, 3 o más de pescado, 3 como mucho de carne y hasta 4 huevos */
+function semanaTipos(P,r){const d=P.die||'todo',l=d==='vegano'?'LLLLLLLLVVVVVV':d==='vegetariano'?'LLLLLLLHHVVVVV':'LLLLLFFFFAARHV';const a=[...l];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const densa=p=>{const v=suma4(p.ig.map(([k,g,r])=>[k,Math.min(TOPE[k]||999,g*({P:1.9,C:.45,G:.4}[r]||1))]));return v[0]*4/kc4(v)};
+function creaMenu(P,seed,den=.19){
+  const nc=FRA[P.nc]?+P.nc:4,r=azar(seed),uso={},ti=semanaTipos(P,r),S7=[];
+  const pesa=(p,x=0)=>(uso[p.id]||0)*6+(P.rap&&!p.tg.includes('r')?3:0)+(P.bar&&!p.tg.includes('b')?3:0)+x+r()*2.5+Math.max(0,den*1.22-densa(p))*70;
+  for(let d=0;d<7;d++){
+    const dia=[];let prev='';
+    for(const[s]of FRA[nc]){
+      let c=platosDe(s,P);if(!c.length)c=platosDe(s==='D'?'M':s==='M'?'D':s==='C'?'N':'C',P);if(!c.length)return null;
+      const main=s==='C'||s==='N',ay=S7.at(-1)||[];
+      const m=c.map(p=>{let x=dia.includes(p.id)?20:0;if(ay.includes(p.id))x+=5;
+        if(main){const i=ti.indexOf(p.ty);x+=i<0?9:0;if(p.ty===prev)x+=6}
+        else if(p.ty==='h'&&P.die!=='vegetariano')x+=8;
+        return[pesa(p,x),p]}).sort((a,b)=>a[0]-b[0])[0][1];
+      uso[m.id]=(uso[m.id]||0)+1;dia.push(m.id);
+      if(main){const i=ti.indexOf(m.ty);if(i>=0)ti.splice(i,1);prev=m.ty}
+    }
+    S7.push(dia);
+  }
+  return S7;
+}
+const suma4=l=>l.reduce((a,[k,g])=>{const q=ALI[k];a[0]+=q.p*g/100;a[1]+=q.h*g/100;a[2]+=q.f*g/100;a[3]+=q.fi*g/100;return a},[0,0,0,0]);
+const kc4=v=>4*v[0]+4*v[1]+9*v[2]+2*v[3];
+const LIMI={P:[.4,2.6],C:[.2,2.4],G:[.2,2.6]};
+/* raciones que se pueden comer de verdad: ningún alimento pasa de aquí en un plato */
+const TOPE={pat:420,bon:400,pas:125,pai:125,arr:115,qui:110,pin:130,pan:130,ave:100,lej:400,alu:400,gar:110,gui:300,hue:220,pol:260,pav:260,con:300,tlo:240,clo:240,mer:350,bac:350,sal:220,sar:130,cab:150,atn:160,gam:260,tof:320,lec:450,bso:450,yod:375,jse:80,pfi:120,qfb:150,moz:150,cla:200,nue:40,alm:40,cca:40,ace:28,pla:200};
+/* un día: gramos de cada plato que mejor cuadran con el objetivo {k,p,f,h} */
+function ajustaDia(ids,ob,P,nc,di,seed){
+  const fr=FRA[nc],fs=FRU.filter(k=>!vetado(k,P)),pos=i=>fs.length?fs[(seed+di*2+i)%fs.length]:null;
+  const M=ids.map((id,i)=>{const p=PLA[id],ig=p.ig.map(q=>[...q]);if((fr[i][0]==='C'||fr[i][0]==='N')&&pos(i))ig.push([pos(i),ALI[pos(i)].c&&pos(i)==='pla'?100:150,'']);return{id,s:fr[i][0],fr:fr[i][1],ig}});
+  const e={P:1,C:1,G:1},X=M.map(()=>({...e})),huevo=q=>q[0]==='hue';
+  const red=(q,g)=>huevo(q)?Math.max(55,Math.round(g/55)*55):q[0]==='ace'?Math.max(3,Math.round(g)):Math.max(5,Math.round(g/5)*5);
+  const lista=(i,fin)=>M[i].ig.map(q=>{const g=Math.min(TOPE[q[0]]||999,q[1]*(q[2]?X[i][q[2]]:1));return[q[0],fin||huevo(q)?red(q,g):g]});
+  const V=M.map((_,i)=>suma4(lista(i)));
+  const coste=()=>{const t=[0,0,0,0];let c=0;V.forEach((v,i)=>{for(let j=0;j<4;j++)t[j]+=v[j];const z=kc4(v)/ob.k-M[i].fr;c+=1.4*z*z;for(const k in e){const l=Math.log(X[i][k]);c+=.012*l*l}});
+    const a=kc4(t)/ob.k-1,b=t[0]/ob.p-1,f=t[2]/ob.f-1,h=(t[1]-ob.h)*4/ob.k;return c+14*a*a+(b<0?11:2.5)*b*b+(f<0?1.2:2)*f*f+1.2*h*h};
+  const pule=()=>{let c=coste();
+  for(let paso=.3;paso>.012;paso*=.72)for(let i=0;i<M.length;i++)for(const k in e){if(!M[i].ig.some(q=>q[2]===k))continue;for(const m of[1+paso,1/(1+paso)]){const o=X[i][k],ov=V[i],n=Math.min(LIMI[k][1],Math.max(LIMI[k][0],o*m));if(n===o)continue;X[i][k]=n;V[i]=suma4(lista(i));const n2=coste();if(n2<c-1e-9)c=n2;else{X[i][k]=o;V[i]=ov}}}};
+  pule();
+  /* si no llega, añade guarnición o postre antes que hincar raciones imposibles */
+  const pri=l=>l.find(k=>!vetado(k,P)),gp=pri(['pin','bon','pla','arr']),pp=pri(['yod','bso','tof','atn','gar']),RG={pin:50,bon:150,pla:100,arr:40},RP={yod:125,bso:250,tof:100,atn:60,gar:40},ord=M.map((m,i)=>i).sort((a,b)=>M[b].fr-M[a].fr);
+  for(let n=0;n<8;n++){
+    const t=suma4(M.flatMap((_,i)=>lista(i))),fp=1-t[0]/ob.p,fk=1-kc4(t)/ob.k;
+    const k=fp>.04&&fk>-.06?pp:fk>.03?gp:null;if(!k)break;
+    const i=ord[n%ord.length],y=M[i].ig.find(q=>q[0]===k&&!q[2]),g=(RP[k]&&k===pp?RP:RG)[k];
+    if(y)y[1]+=g;else M[i].ig.push([k,g,'']);V[i]=suma4(lista(i));pule();
+  }
+  const out=M.map((m,i)=>{const l=lista(i,true),v=suma4(l);return{id:m.id,s:m.s,l,p:v[0],h:v[1],f:v[2],fi:v[3],k:kc4(v)}});
+  const t=suma4(out.flatMap(o=>o.l));return{m:out,p:t[0],h:t[1],f:t[2],fi:t[3],k:kc4(t)};
+}
+/* ───────── menú: pantalla, lista de la compra y PDF ───────── */
+const DSM=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'],DSL=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'],hoyL=()=>(noon(hoy()).getDay()+6)%7;
+const NOM=(sl,i,ids)=>sl==='M'&&ids.length===5?(i===1?'Media mañana':'Merienda'):NCM[sl];
+const objM=a=>({k:a.kcal,p:a.pro,f:a.fat,h:a.hid});
+/* prueba varias semanas y se queda con la que mejor cuadra */
+function generaMenu(a){
+  const P=S.body.p,ob=objM(a),nc=FRA[P.nc]?+P.nc:4;let best=null;
+  for(let i=0;i<6;i++){const seed=1+Math.floor(Math.random()*1e8),D=creaMenu(P,seed,a.pro*4/a.kcal);if(!D)return null;
+    const e=D.reduce((s,d,j)=>{const r=ajustaDia(d,ob,P,nc,j,seed);return s+Math.abs(r.k/ob.k-1)+Math.max(0,1-r.p/ob.p)*1.3+Math.abs(r.f/ob.f-1)*.3},0);
+    if(!best||e<best.e)best={e,seed,D}}
+  return{seed:best.seed,nc,D:best.D,ok:{}};
+}
+let MEM={};
+/* el menú guarda los platos: los gramos se recalculan con tu peso y objetivo de cada momento */
+function semana(a){
+  const m=S.body.menu,P=S.body.p;if(!m)return null;
+  if(m.nc!==(FRA[P.nc]?+P.nc:4)||m.D.some(d=>d.some(id=>!PLA[id]||!cabe(PLA[id],P))))return null;
+  const k=JSON.stringify([m.D,m.seed,objM(a),P.no,P.ale,P.die]);if(MEM.k!==k)MEM={k,v:m.D.map((d,i)=>ajustaDia(d,objM(a),P,m.nc,i,m.seed))};
+  return MEM.v;
+}
+const gr=([k,g])=>k==='hue'?`${Math.round(g/55)} ${g<=55?'huevo':'huevos'}`:k==='ace'?`${g} g (${fmt(Math.max(.5,Math.round(g/5)/2))} cda.)`:`${g} g`;
+const miniM=v=>`<span class="xs mu n">${fmt(v.k,0)} kcal · ${fmt(v.p,0)} g prot.</span>`;
+const nPref=P=>[(DIE[P.die]||DIE.todo)[0],`${FRA[P.nc]?P.nc:4} comidas`,...(P.ale||[]).map(k=>'sin '+ALE[k].toLowerCase()),P.no?.length?`${P.no.length} alimentos fuera`:'',P.rap?'rápido':'',P.bar?'barato':''].filter(Boolean).join(' · ');
+function compra(W){const T={};W.forEach(d=>d.m.forEach(m=>m.l.forEach(([k,g])=>T[k]=(T[k]||0)+g)));
+  const C=['','Carne y pescado','Huevos y lácteos','Pan, arroz y pasta','Legumbres y soja','Fruta y verdura','Despensa'];
+  return C.map((n,c)=>[n,Object.entries(T).filter(([k])=>ALI[k].c===c).sort((a,b)=>ALI[a[0]].n.localeCompare(ALI[b[0]].n)).map(([k,g])=>{const b=g/ALI[k].ed;return[k,ALI[k].n,k==='hue'?Math.ceil(g/55)+' uds.':b>=1000?fmt(Math.ceil(b/50)*50/1000,2)+' kg':Math.ceil(b/10)*10+' g']})]).filter(q=>q[1].length)}
+CU.co=()=>{
+  const a=analiza();if(!a||a.menor)return CU.an();
+  const P=S.body.p,W=semana(a),ma=a.pro*4+a.fat*9+a.hid*4,mac=(n,g,k,c)=>`<div><b class="n" style="font-size:24px">${g}<small class="mu" style="font-size:14px"> g</small></b><span>${n}</span><div class="pg" style="margin-top:8px"><i style="width:${g*k/ma*100}%;background:${c}"></i></div></div>`,p12=a.pe+a.rit*12;
+  const plan=`<h2>Tu objetivo</h2><div class="obj4">${Object.entries(OBJ).map(([k,[t]])=>`<button data-a="obj" data-v="${k}" class="chip ${a.obj===k?'on':''}"${k==='perder'&&a.bajo?' disabled style="opacity:.35"':''}>${t}</button>`).join('')}</div>
+  <div class="card"><div class="fx sb"><button data-a="info" data-k="plan" style="text-align:left"><span class="n" style="font-size:46px;font-weight:850;line-height:1;display:block">${fmt(a.kcal,0)}</span><span class="sm mu">kcal al día, ¿por qué?</span></button>${a.obj===a.rec?'<span class="tag o">Recomendado</span>':''}</div><div class="mc">${mac('Proteína',a.pro,4,AM)}${mac('Grasas',a.fat,9,NA)}${mac('Hidratos',a.hid,4,AZ)}</div>${a.aj?`<div class="li" style="margin-top:14px"><span class="g sm mu">Corregido ${a.aj>0?'+':'−'}${Math.abs(a.aj)} kcal según tu peso real</span><button class="chip" data-a="ajx">Quitar</button></div>`:''}</div>
+  <div class="bento"><div class="bx"><span class="tp">${chip('chart')}Ritmo ideal</span><div class="nn" style="font-size:27px">${a.rit?(a.rit>0?'+':'−')+fmt(Math.abs(a.rit),2):'0'}<small>kg/sem</small></div><span class="sm mu">${a.ten!=null?`Tú: ${a.ten>0?'+':a.ten<0?'−':''}${fmt(Math.abs(a.ten),2)}`:'Pésate 10 días para comparar'}</span></div><div class="bx"><span class="tp">${chip('target')}12 semanas</span><div class="nn" style="font-size:32px">${fmt(p12)}<small>kg</small></div><span class="sm mu">hoy ${fmt(a.pe)} kg</span></div></div>`;
+  if(!W)return plan+`<h2>Tu menú</h2><div class="card"><h3>Una semana hecha para ti</h3><p class="mu" style="margin:8px 0 14px">Platos normales, en gramos, ajustados a tus ${fmt(a.kcal,0)} kcal y ${a.pro} g de proteína. Con recetas y lista de la compra.</p><button class="li" data-a="mpref"><span class="g"><b>Mis gustos y alergias</b><span class="sm mu" style="display:block">${nPref(P)}</span></span>${ic('edit')}</button><button class="btn p" style="margin-top:10px" data-a="mcrea">Crear mi menú</button></div>`;
+  const i=ui.md??hoyL(),D=W[i],ids=S.body.menu.D[i],fp=a.pro-D.p,fk=D.k/a.kcal-1;
+  return`<div class="fx sb"><h2>Tu menú</h2><button class="chip" data-a="mpref">Gustos</button></div><div class="seg dias">${DSM.map((n,j)=>`<button data-a="mdia" data-i="${j}" class="${i===j?'on':''}" aria-label="${DSL[j]}">${n}</button>`).join('')}</div>
+  <div class="card" style="padding:14px 18px"><div class="fx sb n"><b style="white-space:nowrap">${fmt(D.k,0)} kcal</b><span class="sm mu" style="white-space:nowrap">${fmt(D.p,0)} g prot. · ${fmt(D.fi,0)} g fibra</span></div>${fp>a.pro*.08||Math.abs(fk)>.06?`<p class="sm mu" style="margin-top:8px">${fp>a.pro*.08?`Hoy se queda ${fmt(fp,0)} g corto de proteína${Math.abs(fk)>.06?' y no clava las calorías':''}.`:`Hoy se va un ${fmt(Math.abs(fk)*100,0)} % ${fk>0?'por encima':'por debajo'} en calorías.`} Prueba a cambiar un plato.</p>`:''}</div>
+  ${D.m.map((m,j)=>`<button class="card pl" data-a="mplato" data-i="${i}" data-j="${j}"><span class="fx sb"><span class="xs ac" style="font-weight:750">${NOM(m.s,j,ids)}</span>${miniM(m)}</span><h3 style="margin:6px 0">${PLA[m.id].n}</h3><span class="sm mu">${m.l.map(q=>`${ALI[q[0]].n.replace(/ \(.*/,'')} ${gr(q).replace(/ \(.*/,'')}`).join(', ')}</span></button>`).join('')}
+  <div class="dos"><button class="btn" data-a="mlista">Lista de la compra</button><button class="btn" data-a="mpdf">PDF</button></div><button class="add" data-a="motro">Hacer otro menú</button>
+  ${plan}<p class="xs mu" style="text-align:center;padding:4px 10px">Pesos en crudo y sin desperdicio. Son estimaciones para adultos sanos: con una enfermedad, embarazo o alergia grave, consulta a un dietista. Lee siempre las etiquetas.</p>${fuente('bed','aes')}`;
+};
+function hojaPlato(s){
+  const a=analiza(),W=semana(a);if(!W)return'';const m=W[s.i].m[s.j],p=PLA[m.id],al=[...new Set(m.l.flatMap(q=>[...ALI[q[0]].al]))];
+  return`<span class="xs ac" style="font-weight:750">${DSL[s.i]}, ${NOM(m.s,s.j,S.body.menu.D[s.i]).toLowerCase()}</span><h2 style="margin:4px 0 6px">${p.n}</h2><p class="mu n">${fmt(m.k,0)} kcal · ${fmt(m.p,0)} g proteína · ${fmt(m.f,0)} g grasa · ${fmt(m.h,0)} g hidratos</p>
+  <div style="margin:12px 0">${m.l.map(q=>`<div class="li" style="min-height:48px"><span class="g">${ALI[q[0]].n}</span><b class="n">${gr(q)}</b></div>`).join('')}</div>
+  <h3>Cómo se hace</h3><ol class="pasos">${p.ps.map(x=>`<li>${x}</li>`).join('')}</ol>${m.l.some(q=>q[0]==='gar')?'<p class="sm mu">Garbanzos en seco: remójalos 12 horas y cuécelos. Si son de bote, usa unas 2,2 veces el peso, ya escurridos.</p>':''}
+  ${al.length?`<p class="sm mu" style="margin:8px 0 14px">Contiene: ${al.map(c=>ALE[c].toLowerCase()).join(', ')}.</p>`:''}${op('mcamb','Cambiar este plato','','p')}${op('close','Listo')}`;
+}
+function hojaCambia(s){
+  const a=analiza(),P=S.body.p,M=S.body.menu,act=M.D[s.i][s.j],sl=FRA[M.nc][s.j][0],l=platosDe(sl,P).filter(p=>p.id!==act);
+  return`<h2>Cambiar plato</h2><p class="mu sm" style="margin-bottom:8px">Los gramos del día se vuelven a ajustar solos.</p>${l.map(p=>{const d=[...M.D[s.i]];d[s.j]=p.id;const m=ajustaDia(d,objM(a),P,M.nc,s.i,M.seed).m[s.j];return`<button class="li" data-a="mpon" data-id="${p.id}"><span class="g"><b>${p.n}</b><span style="display:block">${miniM(m)}${p.tg.includes('r')?' <span class="xs mu">· rápido</span>':''}${p.tg.includes('b')?' <span class="xs mu">· barato</span>':''}</span></span></button>`}).join('')||'<p class="emp">No quedan más platos con tus filtros.</p>'}`;
+}
+function hojaPref(){
+  const P=S.body.p,b=(k,v,t,on)=>`<button class="chip ${on?'on':''}" data-a="mp" data-k="${k}" data-v="${v}" aria-pressed="${!!on}">${t}</button>`,sec=(t,h)=>`<p class="sm mu" style="margin:18px 0 8px">${t}</p><div class="wrap">${h}</div>`;
+  return`<h2>Mis gustos y alergias</h2>${sec('Comidas al día',[3,4,5].map(n=>b('nc',n,n,(FRA[P.nc]?+P.nc:4)===n)).join(''))}${sec('Dieta',Object.entries(DIE).map(([k,[t]])=>b('die',k,t,(P.die||'todo')===k)).join(''))}${sec('Alergias e intolerancias',Object.entries(ALE).map(([k,t])=>b('ale',k,t,P.ale?.includes(k))).join(''))}${sec('Prefiero platos',b('rap',1,'Rápidos',P.rap)+b('bar',1,'Baratos',P.bar))}${sec('No me gusta',Object.values(ALI).filter(q=>!'ace'.includes(q.k)).sort((x,y)=>x.n.localeCompare(y.n)).map(q=>b('no',q.k,q.n.replace(/ \(.*/,''),P.no?.includes(q.k))).join(''))}<p class="avi">Con una alergia grave no te fíes solo de la app: puede haber trazas. Comprueba cada etiqueta.</p>${op('mcrea','Crear menú con esto','','p')}`;
+}
+function hojaLista(){const W=semana(analiza());if(!W)return'';const ok=S.body.menu.ok||{};return`<h2>Lista de la compra</h2><p class="mu sm">Para los 7 días, contando pieles y huesos.</p>${compra(W).map(([n,l])=>`<h3 style="margin:18px 0 4px">${n}</h3>${l.map(([k,t,g])=>`<button class="li ck ${ok[k]?'ya':''}" data-a="mtick" data-k="${k}" aria-pressed="${!!ok[k]}"><i>${ok[k]?ic('check'):''}</i><span class="g">${t}</span><b class="n">${g}</b></button>`).join('')}`).join('')}<p style="height:14px"></p>${op('mpdf','Guardar en PDF')}${op('close','Listo','','p')}`}
+function pdfMenu(a,W){
+  const d=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),L=s=>String(s||'').replace(/[–—−]/g,'-').replace(/[^\x20-\xFF]/g,'');
+  const cab=(t,s)=>{d.setFillColor(13,13,15);d.rect(0,0,210,30,'F');d.setFillColor(250,204,21);d.rect(0,30,210,1.4,'F');d.setTextColor(255,255,255);d.setFont('helvetica','bold');d.setFontSize(20);d.text(t,14,15);d.setFont('helvetica','normal');d.setFontSize(10);d.setTextColor(190,190,198);d.text(L(s),14,23)};
+  const sub=`${OBJ[a.obj][0]}  ·  ${fmt(a.kcal,0)} kcal  ·  ${a.pro} g proteína  ·  ${a.fat} g grasa  ·  ${a.hid} g hidratos`;
+  cab('Mi menú semanal',sub);let y=40;
+  W.forEach((D,i)=>{
+    const f=D.m.map((m,j)=>{d.setFontSize(8.5);return{t:NOM(m.s,j,S.body.menu.D[i]),n:PLA[m.id].n,k:fmt(m.k,0)+' kcal',l:d.splitTextToSize(L(m.l.map(q=>ALI[q[0]].n.replace(/ \(en seco\)/,' en seco').replace(/ \((?!en).*/,'')+' '+gr(q)).join(', ')),134)}}),h=12+f.reduce((s,q)=>s+8.6+q.l.length*3.7,0);
+    if(y+h>284){d.addPage();cab('Mi menú semanal',sub);y=40}
+    d.setFillColor(246,246,248);d.roundedRect(14,y,182,h-2,3,3,'F');d.setFont('helvetica','bold');d.setFontSize(12);d.setTextColor(18,18,20);d.text(L(DSL[i]),19,y+7);d.setFont('helvetica','normal');d.setFontSize(8.5);d.setTextColor(110,110,118);d.text(`${fmt(D.k,0)} kcal  ·  ${fmt(D.p,0)} g proteína`,191,y+7,{align:'right'});
+    let q=y+13;f.forEach(r=>{d.setFont('helvetica','bold');d.setFontSize(8);d.setTextColor(146,94,4);d.text(L(r.t),19,q);d.setFontSize(9.5);d.setTextColor(30,30,34);d.text(L(r.n),46,q);d.setFont('helvetica','normal');d.setFontSize(8.5);d.setTextColor(110,110,118);d.text(r.k,191,q,{align:'right'});d.setTextColor(80,80,88);d.text(r.l,46,q+4);q+=8.6+r.l.length*3.7});y+=h+2});
+  d.addPage();cab('Lista de la compra','Para 7 días, contando pieles y huesos');let c=0,Y=[42,42];
+  compra(W).forEach(([n,l])=>{const h=9+l.length*6;c=Y[0]<=Y[1]?0:1;const x=14+c*94;let q=Y[c];d.setFont('helvetica','bold');d.setFontSize(11);d.setTextColor(146,94,4);d.text(L(n),x,q);q+=6.5;d.setFont('helvetica','normal');d.setFontSize(9.5);d.setTextColor(35,35,40);l.forEach(r=>{d.setDrawColor(150,150,158);d.setLineWidth(.25);d.rect(x,q-3,3.2,3.2);d.text(L(r[1]),x+6,q);d.text(L(r[2]),x+86,q,{align:'right'});q+=6});Y[c]+=h+3});
+  const N=d.getNumberOfPages();for(let i=1;i<=N;i++){d.setPage(i);d.setFontSize(7.5);d.setTextColor(150,150,158);d.text(L('Mi Gym. Estimación para adultos sanos; valores de BEDCA. Revisa las etiquetas si tienes alergias.'),14,291);d.text(`${i} de ${N}`,196,291,{align:'right'})}
+  return d;
+}
+/* corrige las calorías si en dos semanas el peso real no sigue el ritmo */
+function corrige(){
+  const P=S.body.p;if(!P.ajd){P.ajd=hoy();kv('body');return}if(+P.edad<18||dDif(P.ajd,hoy())<14)return;const a=analiza();if(!a||a.menor)return;
+  const t=tendencia(P.ajd);if(t==null)return;const r=a.rit,m=a.pe*.0018;if(Math.abs(t-r)<=m)return;
+  const s=t<r?150:-150,n=lim((+P.aj||0)+s,-450,600);if(s<0&&(a.bajo||a.kcal-150<a.tmb))return;if(n===(+P.aj||0))return;
+  P.aj=n;P.ajd=hoy();kv('body');toast(`Calorías ajustadas: ${s>0?'+':'−'}150 al día`);
+}
 
 /* ───────── pantallas ───────── */
 const cur=()=>ui.scr?.id&&ui.scr.t==='live'?S.sessions.find(s=>s.id===ui.scr.id):S.active;
@@ -1187,9 +1586,16 @@ const SH={
     <div class="pg" style="height:14px;border-radius:8px"><i style="border-radius:8px;width:${nx?n:100}%;background:${nx?nx[1]:RG[9][1]}"></i></div><p style="margin-top:12px;font-weight:650">${nx?`Te ${q===1?'falta 1 punto':`faltan ${q} puntos`} para ${nx[0]}`:'Rango máximo. ¡Aguántalo!'}</p>${meta}
     <p class="sm mu" style="margin:14px 0 4px">${f?`Mejor marca: ${esc(f.n)}, ${fmt(Math.round(f.e1))} kg de máximo estimado.`:'Sin marcas de fuerza todavía.'} Series en 8 semanas: ${fmt(Math.floor(M.ser[s.m]||0))} de 60.</p>`;
   },
-  info:s=>{const a=analiza(),e=ESC[s.k]?.(a),z=e&&zona(e.v,e.T);return`<h2 style="font-size:26px">${e?e.n:{energia:'Lo que gastas',prop:'Proporciones',pot:'Potencial natural'}[s.k]}</h2>${e?`<div class="n" style="font-size:44px;font-weight:850;line-height:1">${fmt(e.v,e.d||1)}${e.u?' '+e.u:''} <span style="font-size:18px;color:${z[1]}">${z[2]}</span></div>${escala(e.v,e.a,e.b,e.T)}<div class="lg" style="margin:4px 0 16px">${e.T.map(t=>`<span><i style="background:${t[1]}"></i>${t[2]}</span>`).join('')}</div>`:''}<div class="tx2">${INFO[s.k](a)}</div>`},
-  precision(){const a=analiza(),Q=[['cintura','Grasa y salud'],['cuello','Afina la grasa'],['cadera',a.H?'Reparto de grasa':'Necesaria para la grasa'],['muneca','Estructura y proporciones'],['tobillo','Potencial'],['pecho','Proporciones'],['brazo','Proporciones'],['muslo','Proporciones']].filter(q=>!a.M[q[0]]&&(a.H||q[0]!=='tobillo'));return`<h2>Precisión: ${a.pre} %</h2>${Q.length?`<p class="mu" style="margin-bottom:8px">Añade medidas para afinar el análisis.</p>${Q.map(([k,t])=>`<button class="li" data-a="medi" data-k="${k}"><span class="g"><b>${medN(k)}</b><span class="sm mu" style="display:block">${t}</span></span><b class="ac">Añadir</b></button>`).join('')}`:'<p class="mu">Tienes todas las medidas. Repítelas cada 2 o 4 semanas.</p>'}`},
-  medi:s=>{const q=MED.find(m=>m[0]===s.k),B=S.body.m,r=Object.keys(B).filter(d=>B[d][s.k]).sort(),v=medida(s.k);CH.n=50;return`<div class="fx sb"><h2 style="font-size:26px">${q[1]}</h2>${v?`<b class="n" style="font-size:34px;font-weight:850">${fmt(v)}<span class="mu" style="font-size:16px"> cm</span></b>`:''}</div><p class="mu">${q[2]}</p>${r.length>1?grafica(r.map(d=>({t:+noon(d),y:B[d][s.k]})),{u:'cm',label:q[1]}):''}<p style="height:18px"></p>${op('med',v?'Apuntar medida de hoy':'Apuntar medida',`data-k="${s.k}" data-n="${q[1]}"`,'p')}${r.length?op('medx','Borrar la última, del '+fcorta(noon(r.at(-1))),`data-k="${s.k}" data-d="${r.at(-1)}"`,'d'):''}`},
+  info:s=>{const a=analiza(),e=ESC[s.k]?.(a),z=e&&zona(e.v,e.T);return`<h2 style="font-size:26px">${e?e.n:{energia:'Lo que gastas',prop:'Proporciones clásicas',pot:'Potencial natural',est:'Estructura '+(a.est||'').toLowerCase(),v:'Forma en V',perfil:perfilDe(a),pulso:'Pulso y cardio',evo:a.evo?.t,plan:'De dónde salen tus calorías'}[s.k]}</h2>${e?`<div class="n" style="font-size:44px;font-weight:850;line-height:1">${fmt(e.v,e.d||1)}${e.u?' '+e.u:''} <span style="font-size:18px;color:${z[1]}">${z[2]}</span></div>${escala(e.v,e.a,e.b,e.T)}<div class="lg" style="margin:4px 0 16px">${e.T.map(t=>`<span><i style="background:${t[1]}"></i>${t[2]}</span>`).join('')}</div>`:''}<div class="tx2">${INFO[s.k](a)}</div>`},
+  precision(){const a=analiza(),Q=falta();return`<h2>Precisión: ${a?.pre||0} %</h2>${Q.length?`<p class="mu" style="margin-bottom:8px">Con cada medida el análisis dice más cosas.</p>${Q.map(([k,t])=>`<button class="li" data-a="medi" data-k="${k}"><span class="g"><b>${t}</b></span><b class="ac">Añadir</b></button>`).join('')}`:'<p class="mu">Tienes todas las medidas. Repítelas cada 4 semanas.</p>'}`},
+  cplan:s=>hojaPlan(s.k),mplato:s=>hojaPlato(s),mcamb:s=>hojaCambia(s),mpref:()=>hojaPref(),mlista:()=>hojaLista(),
+  fuentes:()=>`<h2>Fuentes científicas</h2><p class="mu sm" style="margin-bottom:8px">De aquí salen los cálculos y consejos de Cuerpo y Comida.</p>${Object.values(FUE).map(([n,u])=>`<a class="li" href="${u}" target="_blank" rel="noopener"><span class="g">${n}</span><b class="ac">Abrir</b></a>`).join('')}<p class="sm mu" style="margin-top:14px">Son orientativas, sin respaldo fuerte: las proporciones clásicas, el potencial natural, la estructura por muñeca y el 1,62 de la forma en V.</p>`,
+  medi:s=>{const pu=s.k==='pulso',q=pu?['pulso','Pulso en reposo','Al despertar y sin levantarte, cuenta los latidos durante 30 segundos y multiplica por 2.']:MED.find(m=>m[0]===s.k),B=S.body.m,r=Object.keys(B).filter(d=>B[d][s.k]).sort(),v=medida(s.k),a=analiza(),x=a&&!a.menor?a.ref2.find(z=>z.k===s.k):null,la=LADOS.includes(s.k),u=pu?'ppm':'cm',L=l=>medida(s.k+'_'+l),as=a&&!a.menor&&la?a.asi.find(z=>z.k===s.k):null,F=falta().filter(z=>z[0]!==s.k)[0];CH.n=50;
+    return`<div class="fx sb"><h2 style="font-size:26px">${q[1]}</h2>${v?`<b class="n" style="font-size:34px;font-weight:850">${fmt(v)}<span class="mu" style="font-size:16px"> ${u}</span></b>`:''}</div><p class="mu">${q[2]}</p>
+    ${la?`<div class="ladd">${[['i','Izquierdo'],['d','Derecho']].map(([l,t])=>`<button data-a="med" data-k="${s.k}" data-l="${l}" data-n="${q[1]} ${t.toLowerCase()}"><span class="mu sm">${t}</span><b class="n">${L(l)?fmt(L(l)):'+'}</b></button>`).join('')}</div>${as?`<p class="sm" style="text-align:center;color:${[VE,AM,NA][as.lv]}">${as.lv?`${fmt(as.df)} cm menos en el ${as.me}`:'Están igualados: es lo normal'}</p>${as.lv?op('cplan','Plan para igualarlos',`data-k="sim:${s.k}"`):''}`:'<p class="xs mu" style="text-align:center">Mide los dos: la app usa la media y te avisa si hay desnivel.</p>'}`:op('med',v?'Apuntar medida de hoy':'Apuntar medida',`data-k="${s.k}" data-n="${q[1]}" data-u="${u}"`,'p')}
+    ${QUE[s.k]?`<h3 style="margin:16px 0 6px">Qué te dice</h3><p class="mu">${QUE[s.k]}</p>`:''}${pu&&a&&!a.menor?`<div class="tx2" style="margin-top:14px">${INFO.pulso(a)}</div>`:''}
+    ${x?`<h3 style="margin:18px 0 6px">Cómo estás</h3><div class="li"><span class="g">Para tu altura y peso se esperan</span><b class="n">${fmt(x.e)} cm</b></div><div class="li"><span class="g">Diferencia</span><b class="n" style="color:${x.mu.length?(x.z>.35?VE:x.z<-.35?AM:'inherit'):'inherit'}">${sg(x.v-x.e)} cm</b></div><p class="sm mu" style="margin-top:8px">Es ${txP(x.p)} de ${a.H?'los hombres':'las mujeres'} de referencia. Su media es ${fmt(x.med)} cm.</p>${x.mu.length&&s.k!=='cuello'?op('cplan','Plan para hacerlo crecer',`data-k="mus:${s.k}"`):''}${fuente('ansur')}`:''}
+    ${s.k==='cintura'&&a?.ica&&!a.menor?op('info','Qué dice de tu salud','data-k="ica"'):''}${r.length>1?`<h3 style="margin:18px 0 6px">Evolución: ${sg(B[r.at(-1)][s.k]-B[r[0]][s.k])} ${u}</h3>${grafica(r.map(d=>({t:+noon(d),y:B[d][s.k]})),{u,label:q[1]})}`:''}<p style="height:10px"></p>${F?op('medi','Siguiente: '+F[1].toLowerCase(),`data-k="${F[0]}"`):''}${r.length?op('medx','Borrar la última, del '+fcorta(noon(r.at(-1))),`data-k="${s.k}" data-d="${r.at(-1)}"`,'d'):''}`},
   perfil(){const P=S.body.p,ch=(k,l,d)=>`<div class="wrap" style="margin-bottom:18px">${l.map(([v,t,x])=>`<button class="chip ${String(P[k]??d)===String(v)?'on':''}" style="${x?'flex:1 1 100%;min-height:52px;text-align:left':'flex:1'}" data-a="pfs" data-k="${k}" data-v="${v}">${t}${x?` <span style="opacity:.7;font-weight:500">${x}</span>`:''}</button>`).join('')}</div>`,f=(k,t,v,u)=>`<label class="f" style="margin:0">${t}<input class="in n" style="font-size:20px;text-align:center" inputmode="decimal" data-f="pf" data-k="${k}" value="${v?esc(String(v).replace('.',',')):''}" placeholder="${u}"></label>`;return`<h2>Tus datos</h2><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px">${f('peso','Peso, kg',pesoAct(),'70')}${f('altura','Altura, cm',P.altura,'175')}${f('edad','Edad',P.edad,'20')}</div><p class="sm mu" style="margin-bottom:8px">Sexo, para las fórmulas</p>${ch('sexo',[['hombre','Hombre'],['mujer','Mujer']],'hombre')}<p class="sm mu" style="margin-bottom:8px">Tu día, sin contar el gimnasio</p>${ch('dia',DIAF,1.4)}${op('pfok','Ver mi análisis','','p')}`},
   nota:s=>`<h2>${esc(EX(s.e).n)}</h2><label class="f">Nota fija<input class="in" id="nf" data-f="nota" maxlength="120" enterkeyhint="done" autocomplete="off" value="${esc(S.notas[s.e]||'')}" placeholder="Asiento en el 4, agarre ancho"></label>${op('close','Listo','','p')}${S.notas[s.e]?op('notax','Borrar nota','','d'):''}`,
   quienes:s=>`<h2>¿Quién eres?</h2><p class="mu sm" style="margin-bottom:14px">Si ya estabas en el grupo, toca tu nombre.</p>${Object.entries(s.m).sort((a,b)=>a[1].n.localeCompare(b[1].n)).map(([id,m])=>op('soy',esc(m.n),`data-id="${esc(id)}"`)).join('')}${op('nuevoG','Soy nuevo en el grupo','','p')}`,
@@ -1433,7 +1839,7 @@ const mueve=(l,i,d)=>{const j=i+d;if(j>=0&&j<l.length)[l[i],l[j]]=[l[j],l[i]]};
 const conecta=c=>{S.me.code=c;S.grp={};kv('me');kv('grp');sheet(null);render();iniciaDuo()};
 const dentro=()=>{ui.join=null;sheet(null);ui.scr=S.active?{t:'live'}:null;render(true);iniciaDuo()};
 const A={
-  tab(d){ui.tab=d.k;ui.scr=null;ui.pad=null;pintaPad();render(true)},back:volver,close(){const p=ui.sheet?.t==='tec'&&ui.sheet.prev;if(p){const y=p.y;sheet(p);const l=$('plist');if(l&&y)l.scrollTop=y;return}sheet(null);render()},tec(d){const p=ui.sheet;if(p){p.y=$('plist')?.scrollTop||0}FV.s=0;sheet({t:'tec',id:d.id,prev:p?.t==='pick'?p:null})},pau(){FV.p=!FV.p;reproduce()},vel(){FV.v=FV.v<1?1:.5;$('vel').setAttribute('aria-pressed',FV.v<1)},cfg(){sheet({t:'cfg'})},
+  tab(d){ui.tab=d.k;ui.scr=null;ui.pad=null;pintaPad();render(true)},back:volver,close(){const p=ui.sheet?.t==='tec'&&ui.sheet.prev;if(p){const y=p.y;sheet(p);const l=$('plist');if(l&&y)l.scrollTop=y;return}sheet(null);render()},tec(d){const p=ui.sheet;if(p){p.y=$('plist')?.scrollTop||0}FV.s=0;sheet({t:'tec',id:d.id,prev:p?.t==='pick'||p?.t==='cplan'?p:null})},pau(){FV.p=!FV.p;reproduce()},vel(){FV.v=FV.v<1?1:.5;$('vel').setAttribute('aria-pressed',FV.v<1)},cfg(){sheet({t:'cfg'})},
   set(d){ui[d.k]=d.k==='rng'||d.k==='met'?+d.v:d.v;render()},
   askok(){const f=ui.sheet.fn;ui.sheet=null;f();pintaSheet(!!ui.sheet)},
   mus(d){sheet({t:'mus',m:d.m,id:d.id})},cara(d){ui.cara=+d.v;render()},
@@ -1485,12 +1891,20 @@ const A={
   rswap(){const i=ui.sheet.i;pick({title:'Cambiar por',g:EX(rutina().ex[i].e).g,fn:([id])=>{rutina().ex[i].e=id;tocaPlan()}})},
   radd(){pick({title:'Añadir ejercicios',multi:1,fn:l=>{const r=rutina();l.forEach(e=>r.ex.push({e,s:3,r:EX(e).t==='t'?'30-60':'8-12'}));tocaPlan()}})},
   rrm(){ask('¿Eliminar este día?','Se quitará de la rutina.','Eliminar',()=>{const p=plan(ui.scr.pid);p.days=p.days.filter(d=>d.id!==ui.scr.id);tocaPlan(p);ui.scr={t:'plan',id:p.id};render(true)},true)},
-  peso(){A._w(hoy())},_w(k){sheet(null);pideNum({label:'Peso, '+fcorta(noon(k)),unit:'kg',val:S.body.w[k],ph:pesoAct()||70,min:30,max:300,ok:v=>{S.body.w[k]=v;kv('body');publica()}})},wed(d){A._w(d.k)},
+  peso(){A._w(hoy())},_w(k){sheet(null);pideNum({label:'Peso, '+fcorta(noon(k)),unit:'kg',val:S.body.w[k],ph:pesoAct()||70,min:30,max:300,ok:v=>{S.body.w[k]=v;kv('body');corrige();publica()}})},wed(d){A._w(d.k)},
   whist(){sheet({t:'whist'})},wdel(d){delete S.body.w[d.k];kv('body');publica();pintaSheet();render()},
-  med(d){const k=d.k;sheet(null);pideNum({label:d.n+', hoy',unit:'cm',val:S.body.m[hoy()]?.[k],ph:medida(k)||null,step:.5,min:10,max:250,ok:v=>{(S.body.m[hoy()]??={})[k]=v;kv('body')}})},
+  med(d){const b=d.k,k=d.l?b+'_'+d.l:b,pu=b==='pulso';sheet(null);pideNum({label:d.n+', hoy',unit:pu?'ppm':'cm',val:S.body.m[hoy()]?.[k],ph:medida(k)||medida(b)||null,step:pu?1:.5,min:pu?25:10,max:250,ok:v=>{const q=S.body.m[hoy()]??={};q[k]=v;if(d.l){const o=medida(b+'_'+(d.l==='i'?'d':'i'));q[b]=Math.round((o?(v+o)/2:v)*10)/10}kv('body');sheet({t:'medi',k:b})}})},
   perfil(){sheet({t:'perfil'})},info(d){sheet({t:'info',k:d.k})},precision(){sheet({t:'precision'})},medi(d){sheet({t:'medi',k:d.k})},
-  medx(d){delete S.body.m[d.d][d.k];if(!Object.keys(S.body.m[d.d]).length)delete S.body.m[d.d];kv('body');render();pintaSheet()},
-  obj(d){S.body.p.obj=d.v;kv('body');render()},pfs(d){S.body.p[d.k]=d.k==='dia'?+d.v:d.v;kv('body');document.querySelectorAll(`#sheet [data-a=pfs][data-k=${d.k}]`).forEach(b=>b.classList.toggle('on',b.dataset.v===d.v))},
+  medx(d){for(const x of['','_i','_d'])delete S.body.m[d.d][d.k+x];if(!Object.keys(S.body.m[d.d]).length)delete S.body.m[d.d];kv('body');render();pintaSheet()},
+  obj(d){const P=S.body.p;if(P.obj!==d.v){P.aj=0;P.ajd=hoy()}P.obj=d.v;kv('body');render()},ajx(){S.body.p.aj=0;S.body.p.ajd=hoy();kv('body');render()},
+  irco(){sheet(null);ui.cu='co';ui.scr=null;render(true)},cplan(d){sheet({t:'cplan',k:d.k})},fuentes(){sheet({t:'fuentes'})},
+  mdia(d){ui.md=+d.i;render()},mpref(){sheet({t:'mpref'})},mlista(){sheet({t:'mlista'})},mplato(d){sheet({t:'mplato',i:+d.i,j:+d.j})},mcamb(){sheet({...ui.sheet,t:'mcamb'})},
+  mpon(d){const s=ui.sheet;S.body.menu.D[s.i][s.j]=d.id;S.body.menu.ok={};kv('body');render();sheet({t:'mplato',i:s.i,j:s.j})},
+  mcrea(){const a=analiza();if(!a||a.menor)return;const m=generaMenu(a);if(!m)return toast('Con tantos filtros no quedan platos. Quita alguno');S.body.menu=m;ui.md=hoyL();kv('body');sheet(null);render()},
+  motro(){ask('¿Hacer otro menú?','Se cambiarán los platos de toda la semana.','Hacer otro',()=>A.mcrea())},
+  mp(d){const P=S.body.p,k=d.k,y=$('sheet').scrollTop;if(k==='nc')P.nc=+d.v;else if(k==='die')P.die=d.v;else if(k==='rap'||k==='bar')P[k]=P[k]?0:1;else{const l=P[k]||[];P[k]=l.includes(d.v)?l.filter(x=>x!==d.v):[...l,d.v]}kv('body');pintaSheet();$('sheet').scrollTop=y;render()},
+  mtick(d){const o=S.body.menu.ok??={},y=$('sheet').scrollTop;o[d.k]=o[d.k]?0:1;kv('body');pintaSheet();$('sheet').scrollTop=y},
+  async mpdf(){const a=analiza(),W=a&&semana(a);if(!W)return;try{await cargaPDF()}catch(e){return toast('Necesitas conexión para crear el PDF')}await entrega(pdfMenu(a,W).output('blob'),'menu-semanal.pdf','Mi menú semanal')},pfs(d){S.body.p[d.k]=d.k==='dia'?+d.v:d.v;kv('body');document.querySelectorAll(`#sheet [data-a=pfs][data-k=${d.k}]`).forEach(b=>b.classList.toggle('on',b.dataset.v===d.v))},
   pfok(){const P=S.body.p,f=!pesoAct()?'tu peso':!P.altura?'tu altura':!P.edad?'tu edad':'';if(f)return toast('Revisa '+f);sheet(null);ui.cu='an';ui.scr=null;render(true);publica()},goal(d){S.cfg.goal=Math.min(7,Math.max(1,S.cfg.goal+ +d.d));kv('cfg');pintaSheet();render();publica()},
   quien(){sheet(null);ui.scr={t:'hola'};render(true)},hfin(){ui.scr=null;render(true)},
   entrar(){
