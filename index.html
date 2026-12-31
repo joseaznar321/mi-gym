@@ -32,8 +32,8 @@ const firebaseConfig = {
 <meta name="apple-mobile-web-app-title" content="Mi Gym">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAMAAABlApw1AAAASFBMVEX+///6+vr7+/L39vH91yL+0RX8zhL7zBX6zBb6zBX6zBT5zBX5yxT2yRXbuzisljg8MxAPDgwLCwsKCQsJCQsICQwFBgsAAAffwY+nAAAD9UlEQVR4Xu2b25ajIBBFTRvSceKFi8L//+ksxWtM91AYUuNaZ7+TeNwoJZZZe3Kykx8/ArCDKcQNDHADA9zAADcwwA0McAMD3MAANzDADQxwAwPcwAA3MMANDHADA9zAADcwwA0McAMD3MAANzDADQxwAwPcwAA3MMANDHADA9wcMqBHTFwKM42PG+45EEAbN2KjDkF303gTNf5oAG2dbAakchFHoJ2extuY8UcDaKcaMVJJ+hFoJ+tpfBMx/mgAbWUlqhEhyEegnRTL+JgzcNSAqUVVjFQPIWnXgc8/jxeVspF3gsiLuD+B8/8XRSUa2iTSrtmOJys8aODpAMpv2ik0napEOQkYTgDN4EKkgdbW6wMoStop7GfQ92MJUMbPodgAHQLAAH0l9qWLH5dqCvn/INxSw6+BqfTxv54mgNG+PGrDS5PgANpZOeBLtyQBjHX+P7rwVSU0gHbSlz5Fo/oEKQIYq5rH8Cd1+LoWGGApfUpRq84kCdDaRpRDeSUewQlCAyxLvy8bEhhQfXniV7d+ZQ58ygkLsF45S1GbJFNI26U+Cl/ZAwM4OVcOvu55v4FuXR9VwaUJAnjClQ+8KuZg4DdwDTyBKUR9IsMUwhT6ESxk80JmFYFuvyvx2YVMv9hWIaGeH+r1Zq8oeS3kVH1b7esU95vfqA7n8ee+2he6VdJ9sphzMr+WqwMo7uVXRuLrvg5wL6+5dKvdutQGXJ5db9sA+SUncMm3AW7XLNcfDCAvl12A7EJhFyDPpFv2S1MbkBkCPE8hGCA9D5x/Cp39IrYvb6Phd6GXt1H1wdvo6Rcy6+RzKVETlrE8z2veUsJqt3/FRGJXzJnPFnMvduasmno3/o168ZLvs+U0tha5H2hgAAZovRLY2MLGFja28I5sA8f7gXkbqxSV7hIsZMNu39TGFv7OLWxzt129w032onvVh1eJ2nQ/X7hrggPIx9glKeq+WeL974mt6XQz/Ufwa+LQAKs+1XTNHtpOvbSEPtJAA30C3yksbbp2m6mbmdLLHBxg7tX2ndopplA7NzwRejDDA0zd8qdtOduSxkAEBAMbEIC7b/TsrcdHm7/tvvmb0CsasRLvnkje3X5PbN+n9krsMJ1afQBRhtdeI9rKR8H5AURfWiyfoHzTT+D2E5Tw0mdH7G108xEPoXSZGc7ACKHP9X0BWu3ag59hqUPjR6INtK1uD34IZ6fxXXiv9xsNzMURqVt+zfwpYuQddOCAgf8DBOAGBriBAW5ggBsY4AYGuIEBbmCAGxjgBga4gQFuYIAbGOAGBriBAW5ggBsY4AYGuIEBbmCAGxjgBga4gQFuYIAbGOAGBriBAW5ggJvTG/gLEU2I8cC0GA8AAAAASUVORK5CYII=">
-<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAAASFBMVEX+///6+vr3+f/48tL50Sn/2Rb/1hb+0hX6zBX5zBb6zAr3yhX2yRX6yQa8mxdqXSUxLSENDAwLCwsKCQsJCQsEBAsAAAoAAACe/9fuAAADyElEQVR4Xu2b2XLjIBREHTtoGTFix///p1NIlrxVKleU3C5P9XnIG6h9TADB9SF+IIcPzMzQMDg8UNA0CppGQdMoaBoFTaOgaRQ0jYKmUdA0CppGQdMoaBoFTaOgaRQ0jYKmUdA0CppGQdMoaBoFTaOgaRQ0jYKmUVSbDt4VQk3QMDX1VW0LtaFdzBNpe+zg0tK25hNXhw4+O2sKLie/7dE+Zjc1tS6HOtlVpkPIRjdKKdXo0W1L7ZNf25oUq1JXhfbZqHbQWuuhU9tSh+hG1c1tWzUmWGiXjdJDN9HrbU/2eVS6n9sOWplcM64rTIfodHvJXB7d2Cwe1j7Zrr9k7rqh067GdUVon+1N5m6TrulLmj3PH7hKdUXo8uCr6G5Qo/w7dmV0XENv+sBXGPp30KZDuCwFLxkea+8SpMPD+5hS+RtfEdq7tXcJwtA+57LHyWVy29/0be8SZKF9tmNZxMYyJe8e+q53CaLQLptWtW3bqtZkv3dol00/994Y2TIlCe2T1a3u+77XbW/T3qGTW3rvWivafUlC3yxj02qw8+JyXSS1cJ2ShPZ5bC5L4NCM+4celwV2aGXbvu2hdx8eDL1yPzxoevq/5phe4PB4fgng8PjPh0eazuZEpHcNj/T4YnvewN3buFYmgcb0+T50O87HeiLs+HD8cMaEPtvTn/W8pev6v9+HDXz/vWt7MmfE7JHt8XT/4O/jl5jjY+ijPQNWxLM5PIY+iDN/PZk+mE8MfWLoHxaXvYcHTaNMj5Axve+Ud4BMeelsPm9xSc/LuGgBv/CmZfwzN0xPJ0yfsDXd+1gMsPfguQfPPe7guce7Xmw5e/AA8set6YfM049XOXuP6fX8ZteLomS7br6S69sXXMktF36DtN5FclE01Sw1pUqjUS+4/PTZNNfed7uxRV0zmyyrwxKZLqmzs9al113oL71LEIaO3qeUUnhV6cTcu7RyTBo6xuAvxaF7zx6T27V3CfLQKy8JvQmG/h104dXN0d4HFhOGUlVSW7Z594F7XNnmvBdZLiFqCmQvJZB9ZQFkzT9ijCEt5cS6V3pTAXVIpRS5FHFNZcyxqoC6YvYoD0pGl5pvpbpt5dMx+uTGYW6rTajKXBc6hqVE3tjt5fUpX67wXK7LXBk6xuXHCHkqitxE8OsPGWT7oyeqhse07s63ypsjF+Zfm9RGrjf9VqpNvxOGRkHTKGgaBU2joGkUNI2CplHQNAqaRkHTKGgaBU2joGkUNI2CplHQNAqaRkHTKGgaBU2joGkUNI2CplHQNAqaRkHTKP4BhN047op5/Q0AAAAASUVORK5CYII=">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAMAAABlApw1AAAASFBMVEX+///6+vr7+/L39vH91yL+0RX8zhL7zBX6zBb6zBX6zBT5zBX5yxT2yRXbuzisljg8MxAPDgwLCwsKCQsJCQsICQwFBgsAAAffwY+nAAADZklEQVR4nO2b24KiMBBEcRFHl1sukvz/n64KDGH0IR0m1rBT570hJyC0Wl1cd06BXsBWKICGAmgogIYCaCiAhgJoKICGAmgogIYCaCiAhgJoKICGAmgogIYCaCiAhgJoKICGAmgogIYCaCiAhgJoKICGAmgogIYCaDYJmAmbVm7n+i1r2CBgrJ9wSUsww1xvNyikCxjnVf9AaZ+wAuPNXO9S6ieSBYzXfTXRKvkKjFfdXN8n1M+kChin2qqdqCrxCm7rr5b6lB2YSL4Ctqvay0RbV0r2ORj9P+urVrvEJ0GiwH0DP89/X0Ev20Lj+3V98iVIFlgtoPmQbaEddFs1qw1Ie5Kl30KuCxdwaWRbeL+DPuqwPPkeShUYKECBEYlA2LjkEhA3V/ECc+szHj2PgDXjOa7xx4oWMN6pB2PrlkXA3tqrB0P8wWIFbm+usfW59PpukEPAOt3Xj5N08UeLFFhan6bq9GDzXAHXV83YHNXRh4sVWN68Y9uQQUDf25N6PoeLPFScQHjC2yWwWW4h45b2JP54kQK3zZnXO/Y93y8whP1RfHdHAQpQgAIUoAAF/g8BpwUMaAHz4mcVEfqrgLFvFfC6OwULuJxPvZD67zkQOLXKv1PAq/LYnEOB5k8h4s85FDg3x1L5dwqUxfG0FigPpYBDuRY4HYvSvFFAHQ5PAsVBwpNAWSj/RoGCAhT45QJ7/xC7l49RwfJfPUY1X2TxAs6rr61EJ3mPlWWHbSWc8d/dzNn3NnMv22kTjf6J3wd2/4WGAhSgAAUoQAEKZBSog5OZIYPA49e+XH+zXoP/cLP90R3k8Nqqs0PcoeKjBvWUkqy6e1giR9RgMH0lznEKwh5TTjVf2MO4OUsryJEK4jZjUli5fHGbOc0syTILAk9DmNTOG3gSZDAFkTO788jZml2G/kIogBbYe/R4a/jbPYe/dx6/F9YvJArYQQcDEI3wDhpbkwtyAOJ+CZYRlA/5Bq5HUNLnH7YMAS1DPIlDQO1cL8i5PrFhDMtfN45h6U31E1sG4a4bB+HcXD9ABuGCUcKto4iJ9Q9+9zDoT4ACaCiAhgJoKICGAmgogIYCaCiAhgJoKICGAmgogIYCaCiAhgJoKICGAmgogIYCaCiAhgJoKICGAmgogIYCaCiAhgJoKIDmHxFNiPESJTPsAAAAAElFTkSuQmCC">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAAASFBMVEX+///6+vr3+f/48tL50Sn/2Rb/1hb+0hX6zBX5zBb6zAr3yhX2yRX6yQa8mxdqXSUxLSENDAwLCwsKCQsJCQsEBAsAAAoAAACe/9fuAAADSElEQVR4nO3by3abMBhFYWqHW1F1A4n3f9NKYBzsZiCpcFynZw86k/hCvMANP9X0hlWvBpRENCqiURGNimhURKMiGhXRqIhGRTQqolERjYpoVESjIhoV0aiIRkU0KqJREY2KaFREoyIaFdGoiEZFNCqiURWjR2tiY9HaZaktWhsrRZvJL7l89mjctrbw4GXo0XqjVcx4Z/PW2smbZak2fiw72UXocfRKNHWoEdLkqa2z97XKTUXqIrT1qm4HERq6Ok89TkbW3bq2raWDoU0wB+5SL/KObL2sRb+uHUStfMnnugAdTpZob+Z46Eb75FNtne76/r60E6bkXBegrdc7c5d1upZfUrf7gYtOdQE6HniHHmqZg5Z7dOHng+iUtVj0ON5uBaeg77sfibZ2ci7+ewramvvuB6Kt9/E7jo8Xt+PR+92PQ4ernIw3MRkvyYejH3Y/DB2Ybd2G6lZ5ezQ67Nevu4erdpI6BR1uY6IVfUi0vXZHo53Zdu9anfQ9JgW9u40tRzkYvd89baukM+1lc1MOjTweLbfthjbty1c++vCPB9FEE0000UR/gXYmOfcqtHtGzxmpJ7QDoedHdCvXP+slpeXTnx9mDHrW15/954H7Xx9VRh+/HtZe1YxAe325Ph744/Ijucsz+qJnAHpW1TO6Skf/caYr9Y7oK9FEfzO0hKCPveRVkEuem9X73Vy+uI2n38WVetFt/D2/ML3lV9Pv8Z8Aookmmmiiic5FPz/KeY8HRU6HDZeHZn17wiO57YHfkDrvkvTwM84sNfEgTX3Cw8+we/O5e8ou/9RjZuXTJhEyHuhrbdx5D/S33Q9ET9a60HjW6MS6e+o2GUMq1p45pGIzRk+/+TjQ7sBEY9BvOUw4ur8Y23z4gXvc2OZ6uvr7ic4fkN3MwAHZeK63cWLR1yJvFNnFUWSxjTFPRQPUZejJKVEvdflD30YO61qhRuDQdzjUbURe6fzxeudvj/CMLzOXv8hwexnBJ48t3hutK34JYq38lZH1b3PZ5Nj6tkkp+X97OeeVEY2KaFREoyIaFdGoiEZFNCqiURGNimhURKMiGhXRqIhGRTQqolERjYpoVESjIhoV0aiIRkU0KqJREY2KaFS/AYTdOO6DlSr4AAAAAElFTkSuQmCC">
 <style>
 :root{--bg:#000;--c1:#121214;--c2:#1c1c20;--c3:#2a2a30;--ln:#26262b;--tx:#f5f5f7;--mu:#a0a0aa;--ac:#facc15;--on:#1c0500;--ok:#34d17b;--gold:#ffc83d;--warm:#f5b83d;--fail:#ff5c9a;--num:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -186,6 +186,7 @@ nav{grid-template-columns:repeat(5,1fr)}nav button span{width:50px}
 .dos .btn{margin:0}
 .gui{background:#2a2408;border:1px solid #4d3f0b;border-radius:16px;padding:12px 14px;margin:12px 0 4px;text-align:left;font-size:14px;line-height:1.4}.gui .n{color:var(--ac);font-size:17px}.gui p{margin:6px 0 0;color:#d4d4d8}.gui p b{color:var(--tx)}.rec{border-color:#4d3f0b!important}
 .sn{flex:none;width:34px;height:34px;border-radius:11px;background:var(--c2);display:grid;place-items:center}.ahora .sn{background:var(--ac);color:var(--on)}
+.avm .dos{margin-top:14px}.pl .chip{min-height:44px}
 </style>
 </head>
 <body>
@@ -882,7 +883,7 @@ train(){
   const sem=DIAS.map((x,i)=>{const k=addD(l,i);if(day[k])nW++;return`<div class="xs mu">${x}<i class="${day[k]?'on':''} ${k===h?'h':''}">${day[k]?'✓':noon(k).getDate()}</i></div>`}).join('');
   const nM=Object.keys(day).filter(k=>k.startsWith(h.slice(0,7))).length,mt=Math.round(S.cfg.goal*new Date(+h.slice(0,4),+h.slice(5,7),0).getDate()/7),p=Math.min(1,nW/S.cfg.goal);
   return`<div class="top"><h1>Hola, ${esc(S.me?.name||'')}</h1>${ibtn('cfg','gear','Ajustes')}</div>
-  ${!db?'<div class="card sm">Este navegador bloquea el almacenamiento: lo que apuntes se perderá al cerrar. Ábrela fuera del modo privado.</div>':''}
+  ${!db?'<div class="card sm">Este navegador bloquea el almacenamiento: lo que apuntes se perderá al cerrar. Ábrela fuera del modo privado.</div>':''}${A0?'':avisoMed()}
   ${A0?`<section class="hero">${mini({ex:A0.ex.map(x=>({e:x.e,s:x.sets.length}))})}<div class="tx"><span class="eb">En curso</span><h1>${esc(A0.n)}</h1><p class="mu">${nDone(A0)} series hechas</p></div><button class="btn" data-a="resume">${ic('play')}Continuar</button><button class="lk" data-a="finish">Finalizar sesión</button></section>`
   :d?`<section class="hero">${mini(d)}<div class="tx"><span class="eb">${he?'¡Hecho! ':''}${t}</span><h1>${esc(d.n)}</h1><p class="mu">${d.ex.length} ejercicios</p></div><button class="btn" data-a="start" data-id="${esc(d.id)}" data-p="${esc((pd||enUso()).id)}">${ic('play')}Empezar entrenamiento</button><button class="lk" data-a="otro">Elegir otro</button></section>`
   :libre?`<section class="hero"><div class="tx" style="min-height:0"><span class="eb">Elegido para hoy</span><h1 style="max-width:none">Entreno libre</h1><p class="mu">Añades ejercicios sobre la marcha</p></div><button class="btn" data-a="start">${ic('play')}Empezar entrenamiento</button><button class="lk" data-a="otro">Elegir otro</button></section>`
@@ -1098,7 +1099,7 @@ ev(){
   ${(a=>a?.evo?`<h2>¿Músculo o grasa?</h2><button class="card" style="display:block;width:100%;text-align:left" data-a="info" data-k="evo"><h3>${a.evo.t}</h3><p class="sm mu" style="margin:6px 0 12px">${a.evo.s}</p><span class="fx sb sm n"><span>Peso <b>${sg(a.evo.dp)} kg</b></span><span>Cintura <b>${sg(a.evo.dc)} cm</b></span><span>Fuerza <b>${a.evo.df==null?'–':sg(a.evo.df)+' %'}</b></span></span></button>`:a&&!a.menor?'<div class="card"><h3>¿Músculo o grasa?</h3><p class="sm mu" style="margin-top:6px">Con 3 semanas de peso y cintura te diré qué estás ganando o perdiendo.</p></div>':'')(analiza())}
   ${cam.length?`<h2>Desde que empezaste</h2><div class="card" style="padding:6px 20px">${cam.map(([k,n,x,y])=>`<button class="li" data-a="medi" data-k="${k}"><span class="g">${n}</span><span class="n mu">${fmt(x)} → <span style="color:var(--tx)">${fmt(y)}</span></span><b class="n" style="min-width:58px;text-align:right">${y>x?'+':y<x?'−':''}${fmt(Math.abs(y-x))}</b></button>`).join('')}</div>`:''}`;
 }};
-const vCuerpo=()=>`<div class="top"><h1>Cuerpo</h1>${ibtn('perfil','edit','Editar mis datos')}</div><div class="seg" style="margin-bottom:18px">${[['an','Análisis'],['me','Medidas'],['co','Comida'],['ev','Evolución']].map(([k,t])=>`<button data-a="set" data-k="cu" data-v="${k}" class="${ui.cu===k?'on':''}">${t}</button>`).join('')}</div><button class="btn" style="margin-bottom:16px" data-a="peso">${ic('scale')}${pesoAct()?`Apuntar peso (${fmt(pesoAct())} kg)`:'Apuntar mi peso'}</button>${CU[ui.cu]()}`;
+const vCuerpo=()=>`<div class="top"><h1>Cuerpo</h1>${ibtn('perfil','edit','Editar mis datos')}</div>${avisoMed()}<div class="seg" style="margin-bottom:18px">${[['an','Análisis'],['me','Medidas'],['co','Comida'],['ev','Evolución']].map(([k,t])=>`<button data-a="set" data-k="cu" data-v="${k}" class="${ui.cu===k?'on':''}">${t}</button>`).join('')}</div><button class="btn" style="margin-bottom:16px" data-a="peso">${ic('scale')}${pesoAct()?`Apuntar peso (${fmt(pesoAct())} kg)`:'Apuntar mi peso'}</button>${CU[ui.cu]()}`;
 /* ═════════ CUERPO: referencias, explicaciones, planes y menú ═════════ */
 /* ANSUR II (2012, 4.082 hombres y 1.986 mujeres): percentiles 5-95, regresión con altura y peso, y desviación */
 const ANS={"H":{"cuello":[[36.0,36.7,37.9,39.5,41.4,43.2,44.3],[40.7756,-0.0851,0.1629],1.48],"hombros":[[108.0,110.0,113.5,117.6,122.0,126.0,128.8],[87.7375,-0.0171,0.3873],3.27],"pecho":[[92.2,94.8,99.6,105.6,111.7,117.2,120.7],[103.6434,-0.2909,0.6235],3.23],"brazo":[[30.3,31.5,33.5,35.7,38.0,40.2,41.8],[38.0299,-0.1223,0.2253],1.88],"antebrazo":[[27.5,28.3,29.5,31.0,32.4,33.8,34.8],[25.2737,-0.0315,0.1317],1.29],"cintura":[[76.8,79.7,85.7,93.7,101.6,108.6,113.1],[102.4906,-0.4358,0.7962],4.4],"cadera":[[89.9,92.2,96.7,101.7,106.8,111.8,114.9],[80.8411,-0.1401,0.5346],2.63],"muslo":[[53.2,55.1,58.6,62.4,66.2,69.8,72.3],[59.4745,-0.1836,0.4125],2.26],"gemelo":[[34.6,35.5,37.2,39.2,41.2,43.0,44.3],[35.0962,-0.0684,0.1888],1.6],"muneca":[[16.2,16.5,17.0,17.6,18.2,18.7,19.1],[9.75,0.0252,0.0398],0.6],"tobillo":[[20.6,21.1,21.9,22.8,23.9,24.8,25.4],[15.3091,0.0079,0.0729],1.01],"muslob":[[35.9,37.0,38.7,40.8,42.9,45.0,46.3],[34.419,-0.0658,0.2112],1.49],"v":[1.091,1.125,1.181,1.257,1.344,1.419,1.457]},"M":{"cuello":[[30.2,30.7,31.6,32.8,34.2,35.5,36.3],[30.5816,-0.0469,0.148],1.22],"hombros":[[94.4,96.1,99.1,102.7,106.2,109.9,111.9],[69.0948,0.0475,0.3836],2.96],"pecho":[[82.4,84.5,88.9,94.0,99.9,105.7,109.4],[99.0341,-0.3292,0.7269],4.26],"brazo":[[25.9,26.8,28.5,30.4,32.4,34.7,36.0],[34.1408,-0.1399,0.2833],1.4],"antebrazo":[[23.5,24.1,25.1,26.3,27.6,28.7,29.6],[21.5883,-0.0318,0.1477],1.05],"cintura":[[71.0,73.9,79.0,85.2,92.5,99.5,104.0],[101.4124,-0.4717,0.9076],4.85],"cadera":[[90.1,92.6,96.9,101.8,106.9,111.7,115.6],[84.6892,-0.1784,0.6861],2.95],"muslo":[[52.7,54.4,57.9,61.3,65.1,68.8,71.1],[58.4014,-0.1942,0.5142],2.28],"gemelo":[[32.8,33.8,35.4,37.2,39.2,41.0,42.3],[30.5854,-0.0514,0.223],1.7],"muneca":[[14.2,14.5,15.0,15.4,16.0,16.5,16.8],[8.0862,0.0279,0.0419],0.53],"tobillo":[[19.3,19.7,20.5,21.5,22.5,23.5,24.2],[13.9867,0.0141,0.0782],1.18],"muslob":[[34.7,35.8,37.7,39.8,42.2,44.5,46.5],[35.0163,-0.0911,0.2936],1.91],"v":[1.034,1.07,1.134,1.204,1.278,1.343,1.381]}};
@@ -1122,6 +1123,9 @@ fre:['Schoenfeld y col., 2016 (2 días por músculo)','https://pubmed.ncbi.nlm.n
 uni:['Metaanálisis unilateral y bilateral, Sports Med, 2025','https://pubmed.ncbi.nlm.nih.gov/39794667/'],
 asi:['Zhang y col., Front Physiol, 2024','https://pmc.ncbi.nlm.nih.gov/articles/PMC11234801/'],
 fcm:['Tanaka y col., 2001','https://pubmed.ncbi.nlm.nih.gov/11153730/'],
+usd:['USDA FoodData Central, peso por unidad','https://fdc.nal.usda.gov/'],
+seg:['Temperaturas seguras, FoodSafety.gov','https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures'],
+ani:['AESAN, anisakis','https://www.aesan.gob.es/en/actualidad/campanyas-seguridad-alimentaria/anisakis'],
 aes:['Recomendaciones de la AESAN, 2022','https://www.aesan.gob.es/AECOSAN/web/noticias_y_actualizaciones/noticias/2022/recomendaciones_dieteticas.htm'],
 bed:['BEDCA, base española de composición de alimentos','https://www.bedca.net/'],
 efs:['EFSA, fibra y agua','https://www.efsa.europa.eu/en/press/news/nda100326']};
@@ -1210,158 +1214,373 @@ function balance(a){
   return{B,M2,n};
 }
 const falta=()=>[...MED.filter(q=>!medida(q[0])).map(q=>[q[0],q[1]]),...LADOS.filter(k=>medida(k)&&(!medida(k+'_i')||!medida(k+'_d'))).map(k=>[k,medN(k)+', izquierdo y derecho']),...(medida('pulso')?[]:[['pulso','Pulso en reposo']])];
-const ALI=Object.fromEntries(`ave|Avena en copos|1010|3|g|16.9|66.3|6.9|10.6|1.0
-arr|Arroz (en seco)|2660|3||7.0|86.0|0.9|0.2|1.0
-pas|Pasta (en seco)|1117|3|g|12.5|70.9|1.4|5.0|1.0
-pai|Pasta integral (en seco)|1074|3|g|13.4|66.2|2.5|11.5|1.0
-qui|Quinoa (en seco)|1083|3||13.8|49.2|5.6|7.9|1.0
-pan|Pan de barra|2160|3|g|8.3|47.0|1.6|3.5|1.0
-pin|Pan integral|2163|3|g|10.9|44.0|3.0|6.0|1.0
+const ALI=Object.fromEntries(`ave|Avena en copos|1010|6|g|16.9|66.3|6.9|10.6|1.0
+arr|Arroz (en seco)|2660|6||7.0|86.0|0.9|0.2|1.0
+ari|Arroz integral (en seco)|904|6||7.5|81.3|2.6|3.0|1.0
+pas|Pasta (en seco)|1117|6|g|12.5|70.9|1.4|5.0|1.0
+pai|Pasta integral (en seco)|1074|6|g|13.4|66.2|2.5|11.5|1.0
+cus|Cuscús (en seco)|1084|6|g|12.6|70.4|1.2|4.0|1.0
+qui|Quinoa (en seco)|1083|6||13.8|49.2|5.6|7.9|1.0
+pan|Pan de barra|2160|6|g|8.3|47.0|1.6|3.5|1.0
+pin|Pan integral|2163|6|g|10.9|44.0|3.0|6.0|1.0
+pmo|Pan de molde integral|2164|6|g|10.9|44.0|3.0|6.0|1.0
+pce|Pan de centeno|2167|6|g|6.2|45.8|1.0|6.5|1.0
+phb|Pan de hamburguesa|2174|6|gls|7.5|47.5|4.7|4.1|1.0
+pra|Pan rallado|2171|6|g|8.5|51.5|1.6|3.5|1.0
 pat|Patata|2403|5||2.2|15.2|0.2|1.7|0.81
 bon|Boniato|731|5||1.2|23.0|0.3|2.9|0.79
-lej|Lentejas de bote (escurridas)|1126|4||6.3|11.4|0.2|5.1|1.0
-alu|Alubias de bote (escurridas)|898|4||6.7|15.7|0.2|4.4|1.0
-gar|Garbanzos (en seco)|1020|4||19.3|49.2|6.3|15.0|1.0
-gui|Guisantes congelados|1175|5||5.4|8.8|0.5|4.7|1.0
-lec|Leche semidesnatada|916|2|l|3.2|4.6|1.6|0.0|1.0
-yod|Yogur natural desnatado|2530|2|l|4.3|6.3|0.3|0.0|1.0
-qfb|Queso fresco de Burgos|2507|2|l|12.4|2.5|15.4|0.0|1.0
-moz|Mozzarella|2510|2|l|19.5|0.0|16.1|0.0|1.0
-hue|Huevo|2127|2|h|12.5|0|11.1|0.0|0.88
-cla|Clara de huevo|1173|2|h|10.5|0.3|0.1|0.0|1.0
+lej|Lentejas de bote (escurridas)|1126|7||6.3|11.4|0.2|5.1|1.0
+alu|Alubias blancas de bote (escurridas)|898|7||6.7|15.7|0.2|4.4|1.0
+aln|Alubias negras de bote (escurridas)|900|7||8.4|13.7|0.2|8.7|1.0
+gar|Garbanzos de bote (escurridos)|2191|7||7.2|14.1|2.9|4.1|1.0
+gui|Guisantes congelados|1175|8||5.4|8.8|0.5|4.7|1.0
+hab|Habas tiernas congeladas|2194|8||4.6|8.6|0.4|4.2|1.0
+edm|Edamame congelado (sin vaina)|1124|8|s|13.0|11.1|6.8|4.2|1.0
+lec|Leche semidesnatada|916|3|l|3.2|4.6|1.6|0.0|1.0
+yod|Yogur natural desnatado|2530|3|l|4.3|6.3|0.3|0.0|1.0
+ygr|Yogur griego natural|2520|3|l|6.4|5.4|10.2|0.0|1.0
+kef|Kéfir|1168|3|l|3.3|4.8|3.5|0.0|1.0
+req|Requesón|2517|3|l|12.3|3.3|4.3|0.0|1.0
+qfb|Queso fresco de Burgos|2507|3|l|12.4|2.5|15.4|0.0|1.0
+moz|Mozzarella|2510|3|l|19.5|0.0|16.1|0.0|1.0
+qti|Queso tierno|2516|3|l|26.0|0|25.4|0.0|1.0
+hue|Huevo|2127|3|h|12.5|0|11.1|0.0|0.88
+cla|Clara de huevo|1173|3|h|10.5|0.3|0.1|0.0|1.0
 pol|Pechuga de pollo|994|1||23.1|0.0|1.2|0.0|1.0
+mus|Muslo de pollo deshuesado|993|1||19.5|0|3.4|0.0|1.0
 pav|Pechuga de pavo|2288|1||24.1|0|1.0|0.0|1.0
 con|Conejo|1162|1||20.7|0.0|5.3|0.0|0.57
 tlo|Ternera, lomo|991|1||20.2|0.0|3.3|0.0|1.0
 clo|Lomo de cerdo magro|2695|1||24.9|0|2.5|0|1.0
-jse|Jamón serrano|2273|1||28.8|0.2|22.6|0.0|1.0
-pfi|Fiambre de pavo|2287|1|ls|19.3|3.6|0.8|0.0|1.0
-atn|Atún al natural (lata)|2133|1|p|23.5|0.0|0.6|0.0|1.0
-sal|Salmón|2626|1|p|18.4|0.0|12.0|0.0|0.67
-mer|Merluza|2347|1|p|11.9|0.0|1.8|0.0|0.8
-bac|Bacalao fresco|2302|1|p|18.2|0|1.0|0|0.86
-cab|Caballa en aceite (lata)|805|1|p|14.9|0.0|16.6|0.0|1.0
-sar|Sardinas en aceite (lata)|2632|1|p|23.9|0.0|15.8|0.0|1.0
-gam|Gambas cocidas|2337|1|m|19.8|0.0|1.7|0.0|1.0
-tof|Tofu|1121|4|s|11.5|3.3|6.6|0.3|1.0
-bso|Bebida de soja|2491|4|s|3.2|5.8|1.8|1.3|1.0
+sol|Solomillo de cerdo|1021|1||21.0|0.0|5.1|0.0|1.0
+pic|Carne picada|2680|1||15.2|0.0|20.5|0.0|1.0
+jse|Jamón serrano|2273|4||28.8|0.2|22.6|0.0|1.0
+jco|Jamón cocido|965|4|ls|21.0|0.4|3.0|0.0|1.0
+pfi|Fiambre de pavo|2287|4|ls|19.3|3.6|0.8|0.0|1.0
+atn|Atún al natural (lata)|2133|7|p|23.5|0.0|0.6|0.0|1.0
+bnt|Bonito en aceite (lata)|2314|7|p|23.9|0.0|11.5|0.0|1.0
+sal|Salmón|2626|2|p|18.4|0.0|12.0|0.0|0.67
+mer|Merluza|2347|2|p|11.9|0.0|1.8|0.0|0.8
+bac|Bacalao fresco|2302|2|p|18.2|0|1.0|0|0.86
+lub|Lubina|2344|2|p|18.0|0.0|1.3|0.0|0.67
+tru|Trucha|2636|2|p|15.7|0.0|3.0|0.0|0.52
+rap|Rape|2623|2|p|15.9|0|0.6|0|0.73
+cab|Caballa en aceite (lata)|805|7|p|14.9|0.0|16.6|0.0|1.0
+sar|Sardinas en aceite (lata)|2632|7|p|23.9|0.0|15.8|0.0|1.0
+mej|Mejillones al natural (lata)|823|7|m|12.0|2.0|2.9|0.0|1.0
+gam|Gambas cocidas|2337|8|m|19.8|0.0|1.7|0.0|1.0
+lan|Langostinos|2340|2|m|24.3|1.5|0.8|0.0|0.47
+sep|Sepia|2635|2|m|17.6|0|1.0|0.0|0.8
+cal|Calamar|807|2|m|14.0|1.1|1.5|0.0|0.7
+tof|Tofu|1121|7|s|11.5|3.3|6.6|0.3|1.0
+bso|Bebida de soja|2491|3|s|3.2|5.8|1.8|1.3|1.0
 tom|Tomate|2421|5||0.9|3.5|0.1|1.1|0.95
-ttr|Tomate triturado|2423|5||2.3|5.5|0.5|1.2|1.0
+ttr|Tomate triturado|2423|7||2.3|5.5|0.5|1.2|1.0
 lch|Lechuga|2399|5||1.1|1.4|0.6|1.5|0.9
+can|Canónigos|2379|5||1.8|0.7|0.4|1.5|1
 cbn|Calabacín|2376|5||1.8|2.0|0.2|1.0|0.9
 pim|Pimiento rojo|2409|5||1.3|4.5|0.6|1.8|0.83
 ceb|Cebolla|2381|5||1.1|5.3|0|1.8|0.9
+pue|Puerro|2411|5||1.6|3.7|0.3|2.8|0.7
 zan|Zanahoria|2424|5||0.8|7.0|0.3|2.6|0.9
-esp|Espinacas congeladas|861|5||2.7|1.0|0.8|2.9|1.0
-juv|Judías verdes|2198|5||2.2|3.7|0.4|2.8|0.92
+clb|Calabaza|2378|5||1.2|5.6|0.5|2.4|0.7
+esp|Espinacas congeladas|861|8||2.7|1.0|0.8|2.9|1.0
+acg|Acelgas|2212|5||2.1|2.7|0.2|1.0|0.9
+juv|Judías verdes|2198|5||2.2|3.7|0.4|2.8|0.9
 cha|Champiñones|2384|5||1.8|4.0|0.3|2.5|0.8
 bre|Brécol|1177|5||3.0|2.4|0.4|3.0|0.75
+cof|Coliflor congelada|859|8||2.0|2.1|0.2|2.3|1.0
+rep|Repollo|2417|5||1.8|3.7|0.4|3.1|0.74
 ber|Berenjena|2370|5||0.7|3.8|0.2|2.4|0.7
 pep|Pepino|2407|5||0.7|2.0|0.1|0.8|0.9
+etr|Espárragos verdes|1179|5||2.9|2.0|0.6|1.7|0.6
+alc|Alcachofas (bote)|2363|7||2.9|1.2|0.2|9.4|1.0
+rem|Remolacha cocida|2416|7||1.2|5.6|0.2|2.5|1.0
+mai|Maíz dulce congelado|879|8||3.2|18.3|0.8|3.8|1
 pla|Plátano|2245|5||1.2|20.0|0.3|3.4|0.66
 man|Manzana|2231|5||0.3|12.0|0|2.0|0.84
 nar|Naranja|2235|5||0.8|8.6|0|2.0|0.73
+mnd|Mandarina|2229|5||0.8|9.0|0|1.9|0.72
 fre|Fresas|2225|5||0.7|7.0|0.5|2.2|0.95
 kiw|Kiwi|2228|5||1.1|10.6|0.5|1.9|0.85
 per|Pera|2241|5||0.4|10.6|0|2.3|0.87
+mel|Melocotón|2232|5||0.6|9.0|0|1.4|0.88
+uva|Uvas|2249|5||0.6|16.1|0|0.9|0.9
+pna|Piña|2242|5||0.5|11.5|0|1.2|0.57
+san|Sandía|2247|5||0.4|4.5|0|0.5|0.52
+mln|Melón|2234|5||0.6|6.0|0|1.0|0.6
+ara|Arándanos|2368|5||0.6|6.0|0.6|4.9|1
+dat|Dátiles|2224|9||2.5|67.0|0.5|7.1|0.9
+psa|Uvas pasas|2251|9||2.5|69.3|0.5|6.5|1.0
 agu|Aguacate|2216|5||1.5|0.4|12.0|6.3|0.6
-nue|Nueces|2201|6|f|14.0|3.3|63.3|5.2|1.0
-alm|Almendras|2181|6|f|21.2|5.4|54.1|13.5|0.98
-cca|Crema de cacahuete|979|6|c|25.5|11.2|50.9|7.0|1.0
-ace|Aceite de oliva virgen extra|2544|6||0|0.0|100.0|0.0|1.0
-mie|Miel|2643|6||0.5|76.8|0.0|0.0|1.0`.split("\n").map(l=>{const[k,n,id,c,al,p,h,f,fi,ed]=l.split("|");return[k,{k,n,id,c:+c,al,p:+p,h:+h,f:+f,fi:+fi,ed:+ed}]}));
-const PLA=Object.fromEntries(`d1|D|x|rb|Avena con leche, plátano y nueces|ave60C lec250P yod125P pla120 nue15G|Calienta la leche con la avena 3 o 4 minutos, removiendo.;Añade el yogur, el plátano en rodajas y las nueces.
-d2|D|x|r|Tostadas con tomate, jamón y aceite|pin90C tom80 jse45P ace8G lec200P|Tuesta el pan y frota o ralla el tomate por encima.;Añade el aceite y el jamón. Acompaña con la leche.
-d3|D|h|r|Tostadas con huevos revueltos|pin80C hue110P tom80 ace5G nar150|Cuaja los huevos a fuego suave con el aceite, sin dejarlos líquidos.;Sírvelos sobre el pan tostado con el tomate y la naranja aparte.
-d4|D|x|rb|Tostadas con atún y tomate|pin90C atn70P tom80 ace10G nar150|Tuesta el pan y cúbrelo con el tomate rallado y el aceite.;Escurre el atún y repártelo por encima.
-d5|D|h|r|Tostadas con aguacate y huevo|pin80C agu60G hue110P kiw100|Hierve los huevos 10 minutos.;Aplasta el aguacate sobre el pan y pon el huevo en rodajas. Kiwi aparte.
-d6|D|x|r|Yogur con avena, fresas y almendras|yod250P ave50C fre120 alm20G mie10|Mezcla el yogur con la avena y déjala 5 minutos para que se ablande.;Añade las fresas, las almendras y la miel.
-d7|D|x|rb|Tostadas con crema de cacahuete y plátano|pin80C cca20G pla100 lec300P|Tuesta el pan, úntalo y cúbrelo con el plátano en rodajas.;Acompaña con la leche.
-d8|D|x|rb|Avena con bebida de soja y manzana|ave60C bso350P man120 cca20G|Calienta la avena en la bebida de soja 3 o 4 minutos.;Añade la manzana en dados y la crema de cacahuete.
-d9|D|x|r|Tostadas con tofu revuelto y tomate|pin80C tof130P tom100 ace8G nar150|Desmenuza el tofu y saltéalo 5 minutos con el aceite y el tomate.;Sírvelo sobre el pan tostado, con la naranja aparte.
-d10|D|h|b|Tortilla con patata y pimiento|pat200C hue110P pim60 ace10G nar150|Cuece la patata en dados al microondas unos 6 minutos.;Saltéala con el pimiento, añade el huevo batido y cuájalo bien.
-d11|D|x|r|Tostadas con pavo y queso fresco|pin90C pfi50P qfb50P tom60 ace5G man130|Tuesta el pan y monta el tomate, el queso y el pavo.;Termina con el aceite. Manzana aparte.
-d12|D|x|rb|Yogur con kiwi, plátano y almendras|yod300P pla120 kiw100 alm20G|Trocea la fruta, mézclala con el yogur y añade las almendras.
-d13|D|x|b|Tofu revuelto con patata y pimiento|pat220C tof140P pim60 ace10G nar150|Cuece la patata en dados al microondas unos 6 minutos.;Saltéala con el tofu desmenuzado, el pimiento y el aceite.
-d14|D|x|b|Arroz cremoso con bebida de soja y plátano|arr55C bso400P pla100|Cuece el arroz en la bebida de soja a fuego bajo, removiendo, unos 20 minutos.;Sirve con el plátano en rodajas.
-d15|D|x|b|Arroz con garbanzos, tomate y aceite|arr50C gar50P tom120 ace10G nar150|Con el arroz y los garbanzos ya cocidos, saltea todo 5 minutos.;Añade el tomate y el aceite. Naranja aparte.
-m1|M|x|r|Bocadillo de pavo con tomate|pin70C pfi60P tom50 ace5G|Abre el pan, añade aceite y tomate y rellena con el pavo.
-m2|M|x|rb|Bocadillo de atún con tomate|pin70C atn60P tom50 ace6G|Escurre el atún y monta el bocadillo con el tomate y el aceite.
-m3|M|x|rb|Yogur con plátano y nueces|yod250P pla120C nue15G|Trocea el plátano y mézclalo con el yogur y las nueces.
-m4|M|x|rb|Batido de leche, avena y plátano|lec350P ave35C pla100 alm10G|Bate todo junto hasta que quede fino.
-m5|M|x|r|Queso fresco con fruta y pan|qfb80P pin40C per130|Sirve el queso en dados con la pera y el pan.
-m6|M|x|r|Bocadillo de jamón con tomate|pin70C jse40P tom50 ace5G|Abre el pan, añade aceite y tomate y rellena con el jamón.
-m7|M|x|rb|Batido de soja, plátano y cacahuete|bso350P pla120C cca20G|Bate todo junto hasta que quede fino.
-m8|M|h|rb|Bocadillo de tortilla francesa|pin70C hue110P tom50 ace5G|Cuaja la tortilla por los dos lados y ponla en el pan con el tomate.
-m9|M|x|b|Hummus con zanahoria y pan|gar45P pin40C zan100 ace8G|Con los garbanzos ya cocidos, tritúralos con el aceite, limón y sal.;Sirve con la zanahoria en bastones y el pan.
-m10|M|x|r|Sardinas con pan y tomate|sar60P pin60C tom60|Escurre las sardinas y sírvelas sobre el pan con el tomate.
-m11|M|x|b|Garbanzos crujientes y fruta|gar55P man130 ace6G|Seca bien los garbanzos ya cocidos y hornéalos 25 minutos a 200 °C con el aceite y pimentón.;Manzana aparte.
-m12|M|x|r|Fruta con almendras y yogur|yod200P man150 alm20G|Trocea la manzana y mézclala con el yogur y las almendras.
-l1|CN|L|b|Lentejas con verduras y arroz|lej250P arr50C zan60 ceb50 pim50 ace12G|Sofríe la cebolla, la zanahoria y el pimiento 10 minutos.;Añade las lentejas y un vaso de agua, 10 minutos más. Sirve con el arroz cocido.
-l2|CN|L|b|Garbanzos con espinacas y huevo|gar80C esp150 hue110P ceb50 ace12G|Sofríe la cebolla, añade las espinacas y los garbanzos ya cocidos, 8 minutos.;Pon encima el huevo duro, hervido 10 minutos.
-l3|C|L|b|Alubias guisadas con verduras y pavo|alu250C pav100P zan60 ceb50 ttr80 ace10G|Dora el pavo en dados y retíralo. Sofríe las verduras.;Añade el tomate, las alubias y el pavo, y cocina 12 minutos.
-l4|CN|L|rb|Ensalada de garbanzos con atún|gar75C atn80P tom120 pep80 ceb30 ace12G|Con los garbanzos ya cocidos, mezcla todo con el atún escurrido.;Aliña con el aceite, vinagre y sal.
-l5|CN|L|rb|Ensalada de lentejas con huevo|lej250C hue110P tom120 zan60 ceb30 ace12G|Hierve los huevos 10 minutos.;Enjuaga las lentejas, mézclalas con la verdura y aliña. Huevo por encima.
-l6|C|L||Potaje de garbanzos con bacalao|gar75C bac150P esp120 ttr60 ceb50 ace12G|Sofríe la cebolla con el tomate. Añade espinacas y garbanzos ya cocidos con un vaso de agua.;Incorpora el bacalao los últimos 8 minutos, hasta que se separe en lascas.
-l7|CN|L||Curry de garbanzos y tofu con arroz|gar50P tof120P arr55C ttr100 ceb50 ace10G|Sofríe la cebolla, añade curry, tomate, tofu y garbanzos ya cocidos, 12 minutos.;Sirve con el arroz cocido.
-l8|C|L|b|Pasta con boloñesa de lentejas|pas70C lej220P ttr120 zan50 ceb50 ace10G|Sofríe cebolla y zanahoria picadas, añade el tomate y las lentejas, 15 minutos.;Mezcla con la pasta cocida.
-l9|CN|L|rb|Alubias con arroz y pimiento|alu250P arr50C pim80 ceb50 ace12G|Sofríe el pimiento y la cebolla 10 minutos.;Añade las alubias y el arroz cocido y saltea 3 minutos.
-l10|CN|L||Quinoa con alubias y verduras|qui60C alu200P bre120 pim60 ace12G|Cuece la quinoa 15 minutos y el brécol 5.;Saltea todo con las alubias, el pimiento y el aceite.
-l11|C|L|b|Lentejas con pollo y verduras|lej220C pol100P zan60 ceb50 pim50 pan40C ace10G|Dora el pollo en dados hasta que no quede rosa por dentro.;Sofríe las verduras, añade las lentejas y el pollo, 10 minutos. Pan aparte.
-f1|CN|F||Merluza al horno con patata|mer200P pat250C ceb50 pim60 ace12G|Hornea la patata en rodajas finas con cebolla, pimiento y aceite 25 minutos a 200 °C.;Pon la merluza encima y hornea 12 minutos más.
-f2|CN|F||Salmón con arroz y brécol|sal140P arr65C bre200 ace5G|Cuece el arroz y el brécol.;Haz el salmón a la plancha 4 minutos por lado.
-f3|C|F|rb|Pasta con atún y tomate|pas85C atn110P ttr150 ceb50 ace12G|Sofríe la cebolla, añade el tomate y cocina 10 minutos.;Mezcla con la pasta cocida y el atún escurrido.
-f4|CN|F||Bacalao con tomate y patata|bac200P pat250C ttr150 ceb50 ace12G|Haz un sofrito de cebolla y tomate, 12 minutos.;Añade el bacalao y tapa 8 minutos. Sirve con la patata cocida.
-f5|N|F|rb|Ensalada con sardinas y pan|sar90P pan70C lch80 tom120 ceb30 ace5G|Monta la ensalada, añade las sardinas escurridas y aliña.;Pan aparte.
-f6|CN|F|r|Salteado de gambas con arroz y verduras|gam150P arr70C cbn120 pim80 ace12G|Saltea la verdura a fuego fuerte 6 minutos.;Añade el arroz cocido y las gambas 2 minutos.
-f7|CN|F|rb|Ensalada de patata con caballa|cab110P pat250C tom120 ceb30 pep60 ace3G|Cuece la patata en dados y déjala templar.;Mezcla con la verdura y la caballa escurrida.
-f8|N|F||Salmón con judías verdes y patata|sal140P pat220C juv200 ace5G|Cuece la patata y las judías verdes 15 minutos.;Haz el salmón a la plancha 4 minutos por lado.
-f9|N|F|r|Merluza a la plancha con calabacín y pan|mer220P cbn200 pan70C ace14G|Haz el calabacín en láminas a la plancha.;Cocina la merluza 3 o 4 minutos por lado. Pan aparte.
-a1|CN|A|b|Pollo con arroz y verduras|pol150P arr75C pim80 cbn100 ace12G|Corta el pollo en tiras y dóralo hasta que no quede rosa por dentro.;Añade la verdura 6 minutos y sirve con el arroz cocido.
-a2|CN|A|b|Pollo al horno con patata|pol160P pat280C ceb60 zan80 ace12G|Hornea patata, cebolla y zanahoria con el aceite 25 minutos a 200 °C.;Añade el pollo y hornea unos 20 minutos más, hasta que no quede rosa.
-a3|C|A|b|Pasta con pollo y calabacín|pas85C pol140P cbn150 ttr80 ace12G|Saltea el pollo hasta que esté hecho por dentro y añade el calabacín y el tomate.;Mezcla con la pasta cocida.
-a4|N|A|r|Pavo a la plancha con boniato y ensalada|pav160P bon220C lch80 tom100 ace12G|Cuece el boniato al microondas 7 u 8 minutos.;Haz el pavo a la plancha hasta que no quede rosa y sirve con la ensalada.
-a5|N|A|r|Bocadillo de pollo con ensalada|pol130P pan100C lch60 tom100 ace10G|Haz el pollo a la plancha hasta que esté hecho por dentro.;Monta el bocadillo con tomate y lechuga.
-a6|C|A||Conejo con patata y champiñones|con170P pat260C cha120 ceb50 ace10G|Dora el conejo y retíralo. Sofríe la cebolla y los champiñones.;Añade el conejo, la patata y agua, y guisa 35 minutos.
-r1|CN|R|r|Lomo con patata y pimientos|clo140P pat260C pim120 ace12G|Cuece la patata al microondas y dórala.;Haz el lomo a la plancha hasta que esté hecho y los pimientos salteados.
-r2|C|R||Ternera con arroz y champiñones|tlo140P arr75C cha120 ceb50 ace10G|Saltea la ternera en tiras a fuego fuerte y retírala.;Cocina la cebolla y los champiñones, junta todo y sirve con el arroz.
-r3|C|R|b|Pasta con carne y tomate|pas85C tlo120P ttr150 ceb50 zan40 ace8G|Pica la carne y dórala bien. Añade la verdura picada y el tomate, 15 minutos.;Mezcla con la pasta cocida.
-h1|CN|H|b|Tortilla de patata con ensalada|hue165P pat230C ceb50 lch80 tom100 ace15G|Cocina la patata y la cebolla con el aceite a fuego suave 20 minutos.;Mezcla con el huevo batido y cuaja bien por los dos lados. Ensalada aparte.
-h2|N|H|r|Revuelto de champiñones y gambas con pan|hue110P gam80P cha150 pan70C ace10G|Saltea los champiñones, añade las gambas.;Incorpora el huevo y remueve hasta que cuaje. Pan aparte.
-h3|CN|H||Huevos con pisto y pan|hue110P cbn120 ber100 pim80 ttr120 pan80C ace12G|Sofríe la verdura en dados 20 minutos y añade el tomate 10 más.;Cuaja los huevos encima con la sartén tapada.
-h4|C|H|rb|Arroz con huevo y tomate|arr80C hue110P ttr150 cla60P ace10G|Cuece el arroz y calienta el tomate con un poco de aceite.;Haz los huevos y las claras a la plancha y sirve todo junto.
-v1|CN|V|r|Tofu salteado con arroz y brécol|tof200P arr70C bre150 zan60 ace8G|Dora el tofu en dados 8 minutos.;Añade el brécol y la zanahoria ya cocidos y sirve con el arroz.
-v2|CN|V||Pasta integral con tofu y espinacas|pai80C tof180P esp120 ttr100 ace8G|Dora el tofu, añade las espinacas y el tomate, 8 minutos.;Mezcla con la pasta cocida.
-v3|N|V|r|Guisantes con patata y tofu|gui200P tof130P pat180C ceb60 ace10G|Sofríe la cebolla, añade la patata cocida y los guisantes, 8 minutos.;Termina con el tofu dorado.
-v4|N|V|r|Pasta con mozzarella, tomate y calabacín|pai75C moz90P tom150 cbn120 ace8G|Saltea el calabacín y mézclalo con la pasta cocida.;Añade el tomate y la mozzarella en dados fuera del fuego.
-v5|CN|V||Quinoa con tofu, pimiento y calabacín|qui75C tof180P pim80 cbn120 ace8G|Cuece la quinoa 15 minutos.;Saltea la verdura y el tofu y mezcla todo.`.split("\n").map(l=>{const[id,sl,ty,tg,n,ig,ps]=l.split("|");return[id,{id,sl,ty,tg,n,ig:ig.split(" ").map(t=>{const m=t.match(/^(...)(\d+)(.?)$/);return[m[1],+m[2],m[3]]}),ps:ps.split(";")}]}));
+acn|Aceitunas|2214|7||1.3|1.0|12.5|4.8|1
+nue|Nueces|2201|9|f|14.0|3.3|63.3|5.2|1.0
+alm|Almendras|2181|9|f|21.2|5.4|54.1|13.5|0.98
+avl|Avellanas|2219|9|f|12.0|10.5|56.2|8.2|0.41
+pst|Pistachos|2207|9|f|17.6|15.7|49.2|6.5|0.53
+anc|Anacardos|922|9|f|17.5|32.0|43.1|1.4|1.0
+cac|Cacahuetes tostados|2186|9|c|24.5|7.1|53.0|6.9|1.0
+cca|Crema de cacahuete|979|9|c|25.5|11.2|50.9|7.0|1.0
+cho|Chocolate negro|788|9|ls|4.7|64.8|29.2|0|1.0
+ace|Aceite de oliva virgen extra|2544|9||0|0.0|100.0|0.0|1.0
+mie|Miel|2643|9||0.5|76.8|0.0|0.0|1.0`.split("\n").map(l=>{const[k,n,id,c,al,p,h,f,fi,ed]=l.split("|");return[k,{k,n,id,c:+c,al,p:+p,h:+h,f:+f,fi:+fi,ed:+ed}]}));
+const PLA=Object.fromEntries(`d1|D|x|b|Avena con leche, plátano y nueces|ave60C lec250P yod125P pla120 nue15G|@AV:la leche;Pásala a un bol, añade el yogur y el plátano en rodajas y termina con las nueces.|8
+d2|D|x|b|Tostadas con tomate, jamón y aceite|pin90C tom80 jse45P ace8G lec200P|@TU;Ralla el tomate, repártelo por encima con el aceite y pon el jamón.;Acompaña con el vaso de leche.|7
+d3|D|h||Tostadas con huevos revueltos|pin80C hue110P tom80 ace5G nar150|@TU;@RE;Sirve los huevos sobre el pan con el tomate en rodajas. La naranja, aparte.|10
+d4|D|x|b|Tostadas con atún y tomate|pin90C atn70P tom80 ace10G nar150|@TU;Ralla el tomate, mézclalo con el aceite y cubre el pan.;Escurre el atún y repártelo por encima. La naranja, aparte.|7
+d5|D|h||Tostadas con aguacate y huevo|pin80C agu60G hue110P kiw100|@HD;@TU;Aplasta el aguacate sobre el pan con una pizca de sal y pon el huevo en rodajas. El kiwi, aparte.|15|Unas gotas de limón evitan que el aguacate se ponga oscuro.
+d6|D|x||Yogur con avena, fresas y almendras|yod250P ave50C fre120 alm20G mie10|Mezcla el yogur con la avena y espera 5 minutos para que se ablande.;Añade las fresas troceadas, las almendras y la miel.|7
+d7|D|x|b|Tostadas con crema de cacahuete y plátano|pin80C cca20G pla100 lec300P|@TU;Unta la crema de cacahuete y cubre con el plátano en rodajas.;Acompaña con la leche.|6
+d8|D|x|b|Avena con bebida de soja y manzana|ave60C bso350P man120 cca20G|@AV:la bebida de soja;Añade la manzana en dados y la crema de cacahuete.|8|Un poco de canela combina muy bien con la manzana.
+d9|D|x||Tostadas con tofu revuelto y tomate|pin80C tof130P tom100 ace8G nar150|Desmenuza el tofu con un tenedor y saltéalo 5 minutos con el aceite y el tomate en dados.;@TU;Sirve el tofu sobre el pan, con la naranja aparte.|12|Una pizca de cúrcuma le da el color del huevo.
+d10|D|h|b|Tortilla con patata y pimiento|pat200C hue110P pim60 ace10G nar150|@PC:la patata;Saltea la patata y el pimiento 4 minutos con el aceite.;Añade el huevo batido y cuájalo bien por los dos lados. La naranja, aparte.|20
+d11|D|x||Tostadas con pavo y queso fresco|pin90C pfi50P qfb50P tom60 ace5G man130|@TU;Monta el tomate en rodajas, el queso y el pavo, y termina con el aceite.;La manzana, aparte.|7
+d12|D|x|b|Yogur con kiwi, plátano y almendras|yod300P pla120 kiw100 alm20G|Pela y trocea la fruta.;Mézclala con el yogur y añade las almendras.|5
+d13|D|x|b|Tofu revuelto con patata y pimiento|pat220C tof140P pim60 ace10G nar150|@PC:la patata;Saltea la patata con el tofu desmenuzado, el pimiento y el aceite, 6 minutos.;La naranja, aparte.|20
+d14|D|x|b|Arroz cremoso con bebida de soja y plátano|arr55C bso400P pla100|Cuece el arroz en la bebida de soja a fuego bajo unos 20 minutos, removiendo a menudo.;Sirve con el plátano en rodajas y canela.|25
+d15|D|x|b|Arroz con garbanzos, tomate y aceite|arr50C gar110P tom120 ace10G nar150|@AR;Enjuaga los garbanzos y saltéalos con el arroz 5 minutos.;Añade el tomate en dados y el aceite. La naranja, aparte.|25
+d16|D|x||Yogur griego con arándanos y nueces|ygr200P ave40C ara80 nue15G|Pon el yogur en un bol con la avena y remueve.;Añade los arándanos lavados y las nueces.|5
+d17|D|x||Requesón con miel, pera y pan|req150P pce70C per150 mie10 nue10G|@TU;Unta el requesón en el pan y añade la pera en láminas.;Termina con la miel y las nueces.|7
+d18|D|x|b|Avena fría con kéfir y melocotón|ave60C kef250P mel150 alm15G|Mezcla la avena con el kéfir en un tarro y déjala en la nevera toda la noche, o 15 minutos si vas con prisa.;Al servir, añade el melocotón en dados y las almendras.|5
+d19|D|h||Tortitas de avena y plátano|ave60C hue110P pla120 yod125P ace4G|@BT:la avena, el huevo y el plátano;Calienta la sartén con unas gotas de aceite y cuaja montoncitos de masa, 2 minutos por lado.;Sirve con el yogur por encima.|15|Dales la vuelta cuando salgan burbujas arriba.
+d20|D|x||Tostadas de jamón cocido y queso|pmo80C jco60P qti25G tom80 mnd150|@TU;Pon el queso con el pan aún caliente, y encima el jamón y el tomate.;Las mandarinas, aparte.|7
+d21|D|x|b|Pan con tomate y sardinas|pan80C sar60P tom100 nar150|@TU;Ralla el tomate sobre el pan y pon encima las sardinas escurridas.;La naranja, aparte.|7
+d22|D|x||Tostadas con hummus y tomate|pin90C gar100P tom80 ace10G mnd150|@BT:los garbanzos enjuagados con el aceite, zumo de limón y sal;@TU;Unta el hummus en el pan y añade el tomate en rodajas. Las mandarinas, aparte.|12
+d23|D|x||Avena con cacao, plátano y avellanas|ave55C lec300P pla100 avl12G cho10|@AV:la leche;Añade el chocolate troceado y remueve hasta que se funda.;Termina con el plátano y las avellanas.|8
+d24|D|x||Batido de soja, avena y fresas|bso400P ave50C fre150 alm15G|@BT:todos los ingredientes|5
+d25|D|x|b|Tostadas con requesón y tomate|pin90C req120P tom100 ace8G kiw100|@TU;Reparte el requesón, el tomate en rodajas, el aceite y orégano.;El kiwi, aparte.|7
+d26|D|x||Bol de quinoa, manzana y nueces|qui50C bso300P man130 nue15G|Enjuaga la quinoa y cuécela en la bebida de soja a fuego bajo 18 minutos.;Añade la manzana en dados, canela y las nueces.|22
+d27|D|x||Tostadas de aguacate y edamame|pin80C agu50G edm90P tom80 nar150|@VC:el edamame;@TU;Aplasta el aguacate con el edamame y sal, unta el pan y pon el tomate. La naranja, aparte.|10
+d28|D|x|b|Boniato con yogur y cacahuetes|bon220C yod200P cac15G|@PC:el boniato;Déjalo templar y sírvelo con el yogur, los cacahuetes y canela.|12
+m1|M|x||Bocadillo de pavo con tomate|pin70C pfi60P tom50 ace5G|Abre el pan, añade el aceite y el tomate y rellena con el pavo.|5
+m2|M|x|b|Bocadillo de atún con tomate|pin70C atn60P tom50 ace6G|Escurre el atún y monta el bocadillo con el tomate y el aceite.|5
+m3|M|x|b|Yogur con plátano y nueces|yod250P pla120C nue15G|Trocea el plátano y mézclalo con el yogur y las nueces.|3
+m4|M|x|b|Batido de leche, avena y plátano|lec350P ave35C pla100 alm10G|@BT:todos los ingredientes|5
+m5|M|x||Queso fresco con fruta y pan|qfb80P pin40C per130|Sirve el queso en dados con la pera y el pan.|3
+m6|M|x||Bocadillo de jamón con tomate|pin70C jse40P tom50 ace5G|Abre el pan, añade el aceite y el tomate y rellena con el jamón.|5
+m7|M|x|b|Batido de soja, plátano y cacahuete|bso350P pla120C cca20G|@BT:todos los ingredientes|5
+m8|M|h|b|Bocadillo de tortilla francesa|pin70C hue110P tom50 ace5G|@TF;Ponla en el pan con el tomate en rodajas.|8
+m9|M|x|b|Hummus con zanahoria y pan|gar100P pin40C zan100 ace8G|@BT:los garbanzos enjuagados con el aceite, zumo de limón y sal;Sirve con la zanahoria en bastones y el pan.|10
+m10|M|x||Sardinas con pan y tomate|sar60P pin60C tom60|Escurre las sardinas y sírvelas sobre el pan con el tomate.|5
+m11|M|x|b|Garbanzos crujientes y fruta|gar120P man130 ace6G|@GC;La manzana, aparte.|20
+m12|M|x||Fruta con almendras y yogur|yod200P man150 alm20G|Trocea la manzana y mézclala con el yogur y las almendras.|3
+m13|M|x||Kéfir con frutos rojos y avena|kef250P ara80 ave30C|Mezcla el kéfir con la avena y los arándanos.|3
+m14|M|x||Tostada de queso y pera|pce60C qti35P per130|Pon el queso en lonchas sobre el pan, con la pera en láminas encima.|4
+m15|M|x||Pistachos, mandarinas y yogur|yod200P mnd160 pst20G|Sirve el yogur con los gajos de mandarina y los pistachos pelados.|3
+m16|M|x|b|Cacahuetes con plátano y leche|cac20G pla120C lec250P|Todo listo para comer: ideal para llevar.|2
+m17|M|x||Sándwich de jamón cocido y queso|pmo60C jco50P qti20G|Monta el sándwich.;@TU|6
+m18|M|x||Requesón con melocotón y avellanas|req150P mel150 avl12G|Trocea el melocotón y mézclalo con el requesón y las avellanas.|4
+m19|M|x|b|Edamame con sal y fruta|edm120P mnd150|@VC:el edamame;Sálalo al gusto. Las mandarinas, aparte.|7
+m20|M|x||Mejillones con pan y tomate|mej80P pin50C tom80 ace5G|Escurre los mejillones y alíñalos con el aceite, limón y pimentón.;Sirve con el pan y el tomate.|5
+m21|M|x|b|Yogur griego con piña y avena|ygr150P pna120 ave25C|Trocea la piña y mézclala con el yogur y la avena.|4
+m22|M|x||Dátiles con almendras y bebida de soja|dat30C alm20G bso300P|Abre los dátiles, quita el hueso y rellénalos con las almendras.;Acompaña con la bebida de soja.|4
+m23|M|h|b|Huevos duros con pan y tomate|hue110P pin50C tom80|@HD;Sirve con el pan y el tomate.|13
+m24|M|x||Bocadillo de tofu y aguacate|pin70C tof90P agu40G tom50|Corta el tofu en lonchas finas y sécalo.;Aplasta el aguacate en el pan y monta el bocadillo con el tomate.|6
+m25|M|x||Batido de kéfir y melocotón|kef300P mel150 ave25C|@BT:todos los ingredientes|4
+m26|M|x||Bocadillo de bonito y aceitunas|pan70C bnt55P acn20G tom50|Escurre el bonito y mézclalo con las aceitunas picadas.;Monta el bocadillo con el tomate.|5
+l1|CN|L|b|Lentejas con verduras y arroz|lej250P arr50C zan60 ceb50 pim50 ace12G|@AR;@SO:la cebolla, la zanahoria y el pimiento;Añade las lentejas enjuagadas, un vaso de agua y pimentón, y cocina 10 minutos.;Sirve con el arroz.|30
+l2|CN|L|b|Garbanzos con espinacas y huevo|gar180C esp150 hue110P ceb50 ace12G|@HD;@SO:la cebolla;Añade las espinacas, los garbanzos enjuagados y comino, y cocina 8 minutos.;Pon encima el huevo en cuartos.|25
+l3|C|L|b|Alubias guisadas con verduras y pavo|alu250C pav100P zan60 ceb50 ttr80 ace10G|@DO:el pavo;@SO:la cebolla y la zanahoria;Añade el tomate, las alubias enjuagadas y el pavo, y cocina 12 minutos.|35
+l4|CN|L|bn|Ensalada de garbanzos con atún|gar170C atn80P tom120 pep80 ceb30 ace12G|Enjuaga y escurre los garbanzos.;Trocea la verdura y mézclala con los garbanzos y el atún escurrido.;Aliña con el aceite, vinagre y sal.|10
+l5|CN|L|bn|Ensalada de lentejas con huevo|lej250C hue110P tom120 zan60 ceb30 ace12G|@HD;Enjuaga las lentejas, mézclalas con la verdura picada y aliña con aceite, vinagre y sal.;Pon el huevo por encima.|15
+l6|C|L||Potaje de garbanzos con bacalao|gar170C bac150P esp120 ttr60 ceb50 ace12G|@SO:la cebolla;Añade el tomate, las espinacas, los garbanzos enjuagados y un vaso y medio de agua, y cocina 12 minutos.;Pon el bacalao en trozos y cocina 8 minutos más sin remover mucho.|35
+l7|CN|L|p|Curry de garbanzos y tofu con arroz|gar110P tof120P arr55C ttr100 ceb50 ace10G|@AR;@SO:la cebolla;Añade una cucharadita de curry, el tomate, el tofu en dados y los garbanzos, y cocina 12 minutos.;Sirve con el arroz.|30
+l8|C|L|b|Pasta con boloñesa de lentejas|pas70C lej220P ttr120 zan50 ceb50 ace10G|@SO:la cebolla y la zanahoria;Añade el tomate y las lentejas y cocina 15 minutos a fuego medio.;@PS;Mezcla la pasta con la salsa.|30
+l9|CN|L|b|Alubias con arroz y pimiento|alu250P arr50C pim80 ceb50 ace12G|@AR;@SO:el pimiento y la cebolla;Añade las alubias enjuagadas y el arroz y saltea 3 minutos.|28
+l10|CN|L||Quinoa con alubias y verduras|qui60C alu200P bre120 pim60 ace12G|@QI;@VC:el brécol;Saltea el pimiento 5 minutos con el aceite y junta todo con las alubias enjuagadas.|25
+l11|C|L|b|Lentejas con pollo y verduras|lej220C pol100P zan60 ceb50 pim50 pan40C ace10G|@DO:el pollo;@SO:la cebolla, la zanahoria y el pimiento;Añade las lentejas, un vaso de agua y el pollo, y cocina 10 minutos. El pan, aparte.|35
+l12|CN|L|p|Chili de alubias negras con arroz|aln220P arr55C ttr120 mai50 pim60 ceb50 ace10G|@AR;@SO:la cebolla y el pimiento;Añade el tomate, las alubias enjuagadas, el maíz, comino y pimentón, y cocina 12 minutos.;Sirve con el arroz.|30
+l13|CN|L|b|Crema de lentejas y calabaza|lej260P clb220 ceb60 pan50C ace12G|@SO:la cebolla;Añade la calabaza en dados y agua hasta cubrir, y cuece 15 minutos.;Suma las lentejas y cocina 5 minutos más.;@TR;El pan, aparte.|30
+l14|CN|L||Cuscús con garbanzos y verduras|cus60C gar160P cbn120 zan60 ceb50 psa15 ace12G|@CU;@SO:la cebolla, la zanahoria y el calabacín;Añade los garbanzos enjuagados, las pasas y comino, 4 minutos.;Mezcla con el cuscús.|22
+l15|CN|L|n|Ensalada de alubias con bonito|alu240C bnt80P tom120 pim60 ceb30 acn20 ace6G|Enjuaga las alubias y escúrrelas.;Pica la verdura, mezcla todo con el bonito escurrido y aliña con el aceite y vinagre.|10
+l16|CN|L||Garbanzos salteados con acelgas y jamón|gar200C acg200 jse40P ceb50 ace10G|@VC:las acelgas troceadas;@SO:la cebolla;Añade los garbanzos enjuagados, las acelgas y el jamón en tiras, y saltea 5 minutos.|22
+l17|N|L|b|Hamburguesas de lentejas con ensalada|lej230P pra30C hue55P ceb30 lch80 tom100 ace12G|Escurre y seca muy bien las lentejas. Aplástalas con la cebolla picada, el huevo, el pan rallado y especias.;Forma hamburguesas de un dedo de grosor.;@HV;Sirve con la ensalada aliñada.|25|Si la masa se pega, añade un poco más de pan rallado y enfríala 10 minutos.
+l18|CN|L||Guisantes con jamón y patata|gui240P jse40P pat200C ceb60 ace10G|@PC:la patata;@SO:la cebolla;Añade los guisantes y 3 cucharadas de agua, tapa 6 minutos y termina con la patata y el jamón.|25
+l19|C|L|b|Fabada ligera de alubias y verduras|alu280P zan70 pue60 rep100 pat120C ace12G|@SO:el puerro y la zanahoria;Añade el repollo, la patata en dados, pimentón y agua hasta cubrir, y cuece 18 minutos.;Suma las alubias enjuagadas y cocina 7 minutos.|35
+l20|CN|L||Habas con huevo y pan|hab230P hue110P ceb60 pan60C ace12G|@SO:la cebolla;Añade las habas y 4 cucharadas de agua, tapa y cocina 10 minutos.;Casca los huevos encima, tapa y espera 5 minutos hasta que cuajen. El pan, aparte.|25
+l21|N|L|bn|Hummus completo con verduras y pan|gar190P pan60C zan80 pep80 tom80 ace14G|@BT:los garbanzos enjuagados con el aceite, zumo de limón, comino y sal;Corta la verdura en bastones y sirve con el pan.|12
+l22|CN|L||Bol de edamame, arroz y aguacate|edm150P arr65C agu50G zan60 pep60 ace4G|@AR;@VC:el edamame;Ralla la zanahoria, corta el pepino y el aguacate y monta el bol con el arroz. Aliña con aceite y limón.|25
+f1|CN|F||Merluza con patata asada|mer200P pat250C ceb50 pim60 ace12G|@PA:la patata;@VA:la cebolla y el pimiento;@PE:la merluza|35
+f2|CN|F||Salmón con arroz y brécol|sal140P arr65C bre200 ace5G|@AR;@VC:el brécol;@PE:el salmón|25
+f3|C|F|b|Pasta con atún y tomate|pas85C atn110P ttr150 ceb50 ace12G|@SO:la cebolla;Añade el tomate y cocina 10 minutos.;@PS;Mezcla la pasta con la salsa y el atún escurrido.|25
+f4|CN|F||Bacalao con tomate y patata|bac200P pat250C ttr150 ceb50 ace12G|@PC:la patata;@SO:la cebolla;Añade el tomate y cocina 8 minutos.;Pon el bacalao dentro, tapa y cocina 8 minutos. Sirve con la patata.|30
+f5|N|F|bn|Ensalada con sardinas y pan|sar90P pan70C lch80 tom120 ceb30 ace5G|Lava y trocea la verdura.;Añade las sardinas escurridas y aliña. El pan, aparte.|8
+f6|CN|F||Salteado de gambas con arroz y verduras|gam150P arr70C cbn120 pim80 ace12G|@AR;@VE:el calabacín y el pimiento;Añade el arroz y las gambas ya descongeladas y saltea 3 minutos, hasta que quemen.|25
+f7|CN|F|b|Ensalada de patata con caballa|cab110P pat250C tom120 ceb30 pep60 ace3G|@PC:la patata;Déjala templar y mézclala con la verdura picada y la caballa escurrida. Aliña con vinagre.|15
+f8|N|F||Salmón con judías verdes y patata|sal140P pat220C juv200 ace5G|@PC:la patata;@VC:las judías verdes;@PE:el salmón|25
+f9|N|F||Merluza con calabacín y pan|mer220P cbn200 pan70C ace14G|@VA:el calabacín en láminas;@PE:la merluza;El pan, aparte.|18
+f10|CN|F||Lubina con patata y ensalada|lub190P pat250C lch70 tom100 ace12G|@PA:la patata;@PE:la lubina;Sirve con la ensalada aliñada.|30
+f11|CN|F||Trucha con jamón y espárragos|tru190P jse20P etr150 pan70C ace10G|@VA:los espárragos;@PE:la trucha;Pasa el jamón un minuto por la sartén y ponlo encima. El pan, aparte.|20
+f12|CN|F||Rape con guisantes y patata|rap220P gui120C pat200C ceb50 ace12G|@SO:la cebolla;Añade la patata en dados pequeños, pimentón y agua hasta cubrir, y cuece 15 minutos.;Suma los guisantes y el rape en trozos, y cocina 8 minutos más.|35
+f13|CN|F||Sepia con patatas y ensalada|sep220P pat240C lch60 tom100 ace12G|@PC:la patata;@SE:la sepia;Sirve con la patata, ajo y perejil, y la ensalada aliñada.|22
+f14|CN|F||Calamares con arroz y tomate|cal210P arr70C ttr120 ceb50 ace10G|@AR;@SO:la cebolla;Añade el tomate y los calamares en anillas, y cocina tapado 25 minutos a fuego bajo, hasta que estén tiernos.;Sirve con el arroz.|40
+f15|CN|F||Langostinos al ajillo con cuscús|lan180P cus70C cbn120 ace12G|@CU;@VE:el calabacín;Saltea los langostinos pelados con ajo y perejil, 2 minutos por lado, y junta todo.|18
+f16|CN|F|n|Ensalada de pasta con bonito|pas75C bnt90P tom120 mai40 acn20 ace5G|@PS;Pásala por agua fría y mézclala con el tomate, el maíz, las aceitunas y el bonito escurrido. Aliña.|18
+f17|CN|F|b|Arroz con mejillones y pimiento|arr75C mej130P pim80 ceb50 ttr60 ace10G|@SO:el pimiento y la cebolla;Añade el tomate, el arroz y el doble y medio de agua que de arroz, y cuece 18 minutos sin remover.;Pon los mejillones escurridos y deja reposar 5 minutos.|35
+f18|N|F|b|Hamburguesas de atún con ensalada|atn140P hue55P pra35C ceb30 can60 tom100 ace12G|Escurre bien el atún y mézclalo con el huevo, la cebolla picada y el pan rallado.;Forma hamburguesas de un dedo de grosor.;@HV;Sirve con la ensalada aliñada.|18
+f19|CN|F||Bacalao con pisto y pan|bac210P cbn100 pim80 ber80 ttr100 pan60C ace12G|@SO:el calabacín, el pimiento y la berenjena;Añade el tomate y cocina 10 minutos.;Pon el bacalao encima, tapa y cocina 8 minutos. El pan, aparte.|35
+f20|N|F||Salmón con crema de calabacín|sal140P cbn250 pat150C ceb40 pan30C ace4G|@SO:la cebolla;Añade el calabacín y la patata en dados y agua hasta cubrir, y cuece 15 minutos.;@TR;@PE:el salmón;El pan, aparte.|30
+f21|CN|F||Merluza en salsa verde con guisantes|mer220P gui120C pat180C ceb50 ace12G|@PC:la patata;@SO:la cebolla;Añade ajo, perejil, medio vaso de agua y los guisantes, 5 minutos.;Pon la merluza, tapa y cocina 7 minutos. Sirve con la patata.|28
+a1|CN|A|b|Pollo con arroz y verduras|pol150P arr75C pim80 cbn100 ace12G|@AR;@DO:el pollo;@VE:el pimiento y el calabacín;Junta todo y sirve.|28
+a2|CN|A|b|Pollo asado con patata|pol160P pat280C ceb60 zan80 ace12G|@PA:la patata;@VA:la cebolla y la zanahoria en rodajas finas;@PO:el pollo|40
+a3|C|A|b|Pasta con pollo y calabacín|pas85C pol140P cbn150 ttr80 ace12G|@DO:el pollo;Añade el calabacín en dados y el tomate y cocina 8 minutos.;@PS;Mezcla la pasta con la salsa.|28
+a4|N|A||Pavo con boniato y ensalada|pav160P bon220C lch80 tom100 ace12G|@PC:el boniato;@PO:el pavo;Sirve con la ensalada aliñada.|20
+a5|N|A|n|Bocadillo de pollo con ensalada|pol130P pan100C lch60 tom100 ace10G|@PO:el pollo;Monta el bocadillo con tomate y lechuga.|15
+a6|C|A||Conejo con patata y champiñones|con170P pat260C cha120 ceb50 ace10G|Dora el conejo 8 minutos con la mitad del aceite y retíralo.;@SO:la cebolla y los champiñones;Añade el conejo, la patata en trozos y agua hasta casi cubrir, y guisa 35 minutos.|55
+a7|CN|A|p|Pollo al curry con arroz|pol150P arr70C ceb60 yod80P zan60 ace12G|@AR;@DO:el pollo;@SO:la cebolla y la zanahoria;Añade el pollo, una cucharadita de curry y medio vaso de agua, 6 minutos. Fuera del fuego, mezcla el yogur.;Sirve con el arroz.|32|El yogur se corta si hierve: añádelo siempre al final.
+a8|CN|A|b|Muslos de pollo con patata y pimiento|mus180P pat260C pim80 ace10G|@PA:la patata;@VA:el pimiento;@PO:el muslo de pollo|40
+a9|CN|A||Cuscús con pollo y verduras|cus70C pol145P zan60 cbn100 ceb50 ace12G|@CU;@DO:el pollo;@SO:la cebolla, la zanahoria y el calabacín;Mezcla todo y aliña con limón y comino.|28
+a10|N|A||Hamburguesa de pavo con boniato|pav150P phb65C bon150C lch40 tom80 ace10G|@PA:el boniato;Pica el pavo muy fino, sazónalo y forma una hamburguesa de un dedo de grosor.;@PO:la hamburguesa;Monta el pan con la lechuga y el tomate.|30
+a11|C|A|b|Pollo guisado con guisantes y zanahoria|mus180P gui100C pat200C zan70 ceb50 ace10G|@DO:el pollo;@SO:la cebolla y la zanahoria;Añade la patata en dados, el pollo y agua hasta casi cubrir, y guisa 20 minutos.;Suma los guisantes, 5 minutos más.|45
+a12|CN|A||Pavo con quinoa y brécol|pav150P qui70C bre180 pim50 ace12G|@QI;@VC:el brécol;@DO:el pavo;Añade el pimiento en tiras 4 minutos y mezcla todo.|28
+a13|N|A||Pollo empanado con ensalada|pol150P pra35C hue55P lch80 tom120 pan40C ace12G|Aplana los filetes, pásalos por huevo batido y luego por pan rallado.;@EM;Sirve con la ensalada aliñada y el pan.|22|Aprieta el pan rallado con la mano y espera 5 minutos: no se despega.
+r1|CN|R||Lomo con patata y pimientos|clo140P pat260C pim120 ace12G|@PA:la patata;@VA:el pimiento;@LO:el lomo|32
+r2|C|R||Ternera con arroz y champiñones|tlo140P arr75C cha120 ceb50 ace10G|@AR;Corta la ternera en tiras, dórala a fuego fuerte 3 minutos y retírala.;@SO:la cebolla y los champiñones;Junta todo y sirve con el arroz.|28
+r3|C|R|b|Pasta con carne y tomate|pas85C tlo120P ttr150 ceb50 zan40 ace8G|Pica la carne con el cuchillo y dórala bien, 5 minutos.;@SO:la cebolla y la zanahoria;Añade el tomate y la carne y cocina 15 minutos.;@PS;Mezcla la pasta con la salsa.|35
+r4|CN|R||Solomillo de cerdo con boniato y espárragos|sol150P bon230C etr150 ace11G|@PA:el boniato;@VA:los espárragos;@LO:el solomillo en medallones|32
+r5|C|R|b|Pasta boloñesa|pas80C pic120P ttr150 ceb50 zan50 ace3G|Dora la carne picada 6 minutos, separándola con la cuchara, y escurre la grasa.;@SO:la cebolla y la zanahoria;Añade el tomate y cocina 15 minutos.;@PS;Mezcla la pasta con la salsa.|35
+r6|N|R||Hamburguesa casera con ensalada|pic125P phb65C lch70 tom120 ceb30 ace3G|Forma la hamburguesa con las manos, de un dedo de grosor, sin apretar mucho.;@HV;Monta el pan con la verdura y deja el resto como ensalada.|18
+r7|CN|R||Lomo con arroz y piña|clo140P arr70C pna90 pim80 ceb40 ace11G|@AR;@DO:el lomo;@VE:el pimiento y la cebolla;Añade la piña en dados y el lomo, 2 minutos, y sirve con el arroz.|28
+r8|CN|R||Ternera con judías verdes y patata|tlo150P juv180 pat240C ace12G|@PC:la patata;@VC:las judías verdes;@LO:la ternera|22
+r9|C|R|b|Estofado de cerdo con verduras|sol160P pat240C zan80 ceb60 gui60 ace10G|@DO:el solomillo;@SO:la cebolla y la zanahoria;Añade la patata en trozos, la carne, laurel y agua hasta casi cubrir, y guisa 25 minutos.;Suma los guisantes 5 minutos.|45
+h1|CN|H|b|Tortilla de patata con ensalada|hue165P pat230C ceb50 lch80 tom100 ace15G|@PC:la patata en láminas;@SO:la cebolla;Mezcla la patata y la cebolla con el huevo batido y cuaja la tortilla 4 minutos por cada lado a fuego medio.;Sirve con la ensalada aliñada.|30|Ablandar antes la patata sin freírla ahorra mucho aceite.
+h2|N|H||Revuelto de champiñones y gambas con pan|hue110P gam80P cha150 pan70C ace10G|@VE:los champiñones;Añade las gambas 2 minutos.;Incorpora el huevo batido y remueve hasta que cuaje. El pan, aparte.|15
+h3|CN|H||Huevos con pisto y pan|hue110P cbn120 ber100 pim80 ttr120 pan80C ace12G|@SO:el calabacín, la berenjena y el pimiento;Añade el tomate y cocina 10 minutos.;Haz huecos, casca los huevos y tapa 6 minutos hasta que cuajen. El pan, aparte.|35
+h4|C|H|b|Arroz con huevo y tomate|arr80C hue110P ttr150 cla60P ace10G|@AR;Calienta el tomate 8 minutos con un poco de aceite, sal y orégano.;Haz los huevos y las claras en la sartén, con tapa, hasta que cuajen. Sirve todo junto.|25
+h5|N|H||Tortilla de calabacín con pan|hue165P cbn200 ceb50 pan80C tom80 ace11G|@SO:la cebolla y el calabacín;Mezcla con el huevo batido y cuaja la tortilla 3 o 4 minutos por lado.;Sirve con el pan y el tomate.|22
+h6|CN|H||Revuelto de espárragos y jamón con patata|hue110P jse30P etr150 pat230C ace11G|@PC:la patata;@VE:los espárragos troceados;Añade el jamón y el huevo batido y remueve hasta que cuaje. Sirve con la patata.|20
+h7|CN|H|n|Ensalada completa con huevo y queso|hue110P qfb60P pat200C lch80 tom120 acn20 ace9G|@HD;@PC:la patata;Monta la ensalada con la verdura, el queso, el huevo y la patata templada, y aliña.|20
+h8|CN|H|b|Arroz salteado con huevo y verduras|arr75C hue110P zan60 gui70P cbn80 ace12G|@AR;@VE:la zanahoria, los guisantes y el calabacín;Haz un hueco, cuaja el huevo batido removiendo y mezcla con el arroz.|28
+v1|CN|V||Tofu salteado con arroz y brécol|tof200P arr70C bre150 zan60 ace8G|@AR;@TO;@VC:el brécol y la zanahoria;Junta todo, aliña y sirve.|28
+v2|CN|V||Pasta integral con tofu y espinacas|pai80C tof180P esp120 ttr100 ace8G|@TO;Calienta las espinacas con el tomate 8 minutos.;@PS;Mezcla todo.|25
+v3|N|V||Guisantes con patata y tofu|gui200P tof130P pat180C ceb60 ace10G|@PC:la patata;@SO:la cebolla;Añade los guisantes y la patata, 8 minutos.;@TO|28
+v4|N|V||Pasta con mozzarella, tomate y calabacín|pai75C moz90P tom150 cbn120 ace8G|@PS;@VE:el calabacín;Mezcla la pasta con el calabacín, el tomate en dados y la mozzarella, fuera del fuego.|20
+v5|CN|V||Quinoa con tofu, pimiento y calabacín|qui75C tof180P pim80 cbn120 ace8G|@QI;@TO;@VE:el pimiento y el calabacín;Mezcla todo.|28
+v6|CN|V||Berenjena rellena de tofu y tomate|ber280 tof170P ttr100 ceb50 pan60C ace11G|@BE;@SO:la cebolla;Añade la pulpa picada, el tofu desmenuzado y el tomate, 8 minutos.;Rellena la berenjena y sirve con el pan.|35
+v7|CN|V|p|Curry de coliflor y tofu con arroz|cof220 tof180P arr65C ttr100 ceb50 ace10G|@AR;@SO:la cebolla;Añade una cucharadita de curry, la coliflor, el tomate y medio vaso de agua, 12 minutos.;Suma el tofu en dados, 5 minutos más. Sirve con el arroz.|32
+v8|N|V||Crema de calabaza con queso y pan|clb300 pat120C ceb50 qfb90P pan60C ace9G|@SO:la cebolla;Añade la calabaza y la patata en dados y agua hasta cubrir, y cuece 18 minutos.;@TR;Sirve con el queso en dados y el pan.|30
+v9|CN|V||Patata rellena de brécol y queso|pat300C bre130 qti45P yod80P ace4G|@PR;@VC:el brécol;Vacía un poco la patata, mezcla la pulpa con el brécol, el yogur y el queso, y rellena.|25
+v10|CN|V|b|Arroz integral con setas y anacardos|ari75C cha180 tof130P anc20G ceb50 ace6G|@AI;@SO:la cebolla y los champiñones;Añade el tofu en dados 5 minutos, mezcla con el arroz y termina con los anacardos.|45
+v11|N|V|n|Ensalada de remolacha, queso y nueces|rem150 can70 qfb110P nue15G pan80C ace6G|Corta la remolacha y el queso en dados.;Mézclalos con los canónigos y las nueces y aliña con aceite y vinagre. El pan, aparte.|8
+v12|CN|V||Pasta con requesón, alcachofas y espinacas|pai80C req150P alc120 esp100 ace9G|@PS;Saltea las alcachofas escurridas y las espinacas 6 minutos con el aceite.;Fuera del fuego, mezcla con la pasta, el requesón y un poco del agua de cocción.|22
+v13|CN|V||Cuscús con tofu y verduras asadas|cus70C tof180P ber100 pim80 ace11G|@CU;@VA:la berenjena y el pimiento;@TO;Mezcla todo y aliña con limón.|30
+v14|N|V|b|Tostas de tofu, tomate y aguacate|pin100C tof170P agu50G tom120 ace5G|@TO;@TU;Aplasta el aguacate en el pan y reparte el tomate y el tofu.|18`.split("\n").map(l=>{const[id,sl,ty,tg,n,ig,ps,min,tr]=l.split("|");return[id,{id,sl,ty,tg,n,min:+min,tr,ig:ig.split(" ").map(t=>{const m=t.match(/^(...)(\d+)(.?)$/);return[m[1],+m[2],m[3]]}),ps:ps.split(";")}]}));
+const HAB=`Pizza|750|29|78|34|6
+Hamburguesa con queso|590|29|39|34|4
+Patatas fritas|440|6|45|26|4
+Kebab en pan|630|54|63|17|5
+Bocadillo de jamón|570|28|58|24|5
+Bocadillo de tortilla de patata|630|23|70|28|6
+Pincho de tortilla con pan|390|15|32|22|3
+Croquetas|280|10|37|10|4
+Paella|600|43|61|20|2
+Pasta con salsa de nata|690|20|66|37|4
+Pollo asado con patatas|700|70|36|31|4
+Perrito caliente|350|12|30|20|3
+Empanada de carne|540|39|22|33|0
+Ensalada con atún|250|17|7|16|4
+Bocadillo de calamares|590|28|68|22|5
+Tapa de embutido con pan|430|26|25|24|2
+Bollo o cruasán|290|5|38|12|2
+Churros con chocolate|490|10|56|25|3
+Tarta o bizcocho|420|7|44|24|1
+Helado|280|5|34|13|1
+Bolsa de patatas fritas|250|3|22|16|2
+Refresco|140|0|36|0|0
+Cerveza|140|2|10|0|0`.split("\n").map(l=>{const[n,k,p,h,f,fi]=l.split("|");return{n,k:+k,p:+p,h:+h,f:+f,fi:+fi}});
 /* ───────── menú: elige platos y ajusta los gramos a tus calorías y macros ───────── */
-const FRU=['man','nar','kiw','per','fre','pla'],ANI=['pol','pav','con','tlo','clo','jse','pfi','atn','sal','mer','bac','cab','sar','gam'],LAC=['lec','yod','qfb','moz'],HUE=['hue','cla'];
+const FRU=['man','nar','kiw','per','fre','pla','mnd','mel','uva','pna','san','mln'],ANI=['pol','mus','pav','con','tlo','clo','sol','pic','jse','jco','pfi','atn','bnt','sal','mer','bac','lub','tru','rap','cab','sar','mej','gam','lan','sep','cal'],LAC=['lec','yod','ygr','kef','req','qfb','moz','qti'],HUE=['hue','cla'];
+/* meses en que la fruta está en temporada (el resto, todo el año) */
+const TEM={nar:[11,12,1,2,3,4,5],fre:[3,4,5,6],mnd:[10,11,12,1,2],mel:[6,7,8,9],uva:[9,10,11,12],san:[6,7,8,9],mln:[6,7,8,9]};
 const FRA={3:[['D',.29],['C',.4],['N',.31]],4:[['D',.25],['C',.34],['M',.15],['N',.26]],5:[['D',.21],['M',.12],['C',.32],['M',.12],['N',.23]]};
 const NCM={D:'Desayuno',C:'Comida',M:'Merienda',N:'Cena'};
-const DIE={todo:['De todo',[]],sincerdo:['Sin cerdo',['clo','jse']],vegetariano:['Vegetariana',ANI],vegano:['Vegana',[...ANI,...LAC,...HUE,'mie']]};
+const DIE={todo:['De todo',[]],sincerdo:['Sin cerdo',['clo','sol','pic','jse','jco']],vegetariano:['Vegetariana',ANI],vegano:['Vegana',[...ANI,...LAC,...HUE,'mie','phb']]};
 const ALE={g:'Gluten',l:'Leche',h:'Huevo',p:'Pescado',m:'Marisco',f:'Frutos secos',c:'Cacahuete',s:'Soja'};
 const azar=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const vetado=(k,P)=>(P.no||[]).includes(k)||(DIE[P.die]||DIE.todo)[1].includes(k)||[...ALI[k].al].some(c=>(P.ale||[]).includes(c));
-const cabe=(p,P)=>p.ig.every(q=>!vetado(q[0],P));
-const platosDe=(sl,P)=>Object.values(PLA).filter(p=>p.sl.includes(sl)&&cabe(p,P));
+/* ───────── aparatos: cada paso con @ tiene una versión por aparato, por orden de preferencia ───────── */
+const APA={a:'Air fryer',m:'Microondas',s:'Sartén',o:'Olla',r:'Olla rápida',h:'Horno',b:'Batidora'},APD=['a','m','s','o','b'];
+const COC={
+AV:{m:'Calienta la avena con {x} en el microondas 2 minutos, remueve y dale 1 minuto más.',o:'Calienta la avena con {x} a fuego suave 4 minutos, removiendo, hasta que espese.',s:'Calienta la avena con {x} en la sartén a fuego suave 4 minutos, removiendo.','':'Mezcla la avena con {x} y déjala en la nevera toda la noche.'},
+TU:{s:'Tuesta el pan en el tostador o en la sartén, 2 minutos por lado.',a:'Tuesta el pan 3 minutos a 180 °C en la air fryer.',h:'Tuesta el pan 5 minutos a 200 °C en el horno.','':'Prepara el pan, tostado si tienes tostador.'},
+RE:{s:'Bate los huevos con una pizca de sal y cuájalos en la sartén a fuego suave con el aceite, removiendo, hasta que no quede líquido.',m:'Bate los huevos con el aceite y sal en una taza grande. Microondas de 30 en 30 segundos, removiendo cada vez, hasta que no quede líquido.'},
+TF:{s:'Bate los huevos con sal y cuaja la tortilla con el aceite, 2 minutos por cada lado, hasta que no quede líquido.',m:'Bate los huevos con el aceite y sal en un plato hondo y cuájalos en el microondas unos 2 minutos, hasta que no quede líquido.'},
+HD:{o:'Cuece los huevos 10 minutos desde que el agua hierve y pásalos a agua fría.',a:'Pon los huevos en la air fryer 15 minutos a 150 °C y pásalos a agua fría.',r:'Cuece los huevos 6 minutos en la olla rápida y pásalos a agua fría.'},
+PC:{m:'Pela {x} y corta en trozos de 2 cm. En un bol tapado con 2 cucharadas de agua, microondas 7 minutos a máxima potencia. Listo cuando el tenedor entra solo.',r:'Pela {x}, corta en trozos y cuece 5 minutos en la olla rápida.',o:'Pela {x}, corta en trozos de 2 cm y cuece 15 minutos en agua con sal, hasta que el tenedor entre solo.'},
+PR:{m:'Lava la patata, pínchala con un tenedor y dale 8 minutos en el microondas, girándola a mitad. Si es grande, 2 o 3 minutos más.',a:'Lava la patata, pínchala y hazla 40 minutos a 200 °C en la air fryer.',h:'Lava la patata, pínchala y hornéala 55 minutos a 200 °C.',o:'Cuece la patata entera y con piel 30 minutos.'},
+PA:{a:'Corta {x} en gajos finos, seca, mezcla con la mitad del aceite y sal, y haz 20 minutos a 190 °C en la air fryer. Agita la cesta a mitad.',h:'Corta {x} en gajos, mezcla con la mitad del aceite y sal, y hornea 35 minutos a 200 °C.',s:'Corta {x} en láminas finas y haz en la sartén tapada, a fuego medio, 20 minutos. Dale la vuelta varias veces.',m:'Corta {x} en láminas finas y haz 8 minutos en el microondas, en un plato tapado con un poco de agua.'},
+AR:{o:'Cuece el arroz en abundante agua con sal unos 18 minutos y escurre.',m:'Pon el arroz con el doble de agua y sal en un recipiente hondo. Microondas 13 minutos con la tapa sin cerrar y 5 de reposo.',r:'Cuece el arroz con el doble de agua 6 minutos en la olla rápida.',s:'Pon el arroz con el doble y medio de agua en la sartén honda, tapa y cuece 18 minutos a fuego suave.'},
+AI:{r:'Cuece el arroz integral con dos veces y media de agua 18 minutos en la olla rápida.',o:'Cuece el arroz integral en abundante agua con sal unos 35 minutos y escurre.'},
+PS:{o:'Cuece la pasta en abundante agua con sal el tiempo que diga el paquete. Guarda medio vaso del agua y escurre.',m:'Cubre la pasta con agua caliente y sal en un recipiente hondo, tres dedos por encima. Microondas el tiempo del paquete más 3 minutos, y escurre.'},
+QI:{o:'Enjuaga la quinoa y cuécela 15 minutos en el doble de agua con sal. Lista cuando sale un hilito blanco.',m:'Enjuaga la quinoa y ponla con el doble de agua en un recipiente hondo. Microondas 14 minutos y 5 de reposo.',r:'Enjuaga la quinoa y cuécela 3 minutos en la olla rápida, con el doble de agua.'},
+CU:{m:'Calienta en el microondas el mismo volumen de agua que de cuscús. Viértela encima, tapa 5 minutos y suelta el grano con un tenedor.',o:'Hierve el mismo volumen de agua que de cuscús. Viértela encima, tapa 5 minutos y suelta el grano con un tenedor.'},
+PO:{s:'Haz {x} en la sartén a fuego medio, con un poco de aceite, unos 5 minutos por lado. Si es grueso, tapa y dale 3 o 4 minutos más.',a:'Unta {x} con un poco de aceite, sal y especias y haz 15 minutos a 180 °C en la air fryer, con una vuelta a mitad. Si es grueso, unos 5 minutos más.',h:'Unta {x} con aceite, sal y especias y hornea unos 20 minutos a 200 °C.'},
+PE:{s:'Seca bien {x} y haz en la sartén caliente con un poco de aceite, 3 o 4 minutos por lado, primero por la piel.',a:'Seca {x}, unta con un poco de aceite y haz 9 minutos a 190 °C en la air fryer.',h:'Unta {x} con aceite y sal y hornea 12 minutos a 200 °C.',m:'Pon {x} en un plato tapado con unas gotas de limón. Microondas 4 minutos y 1 de reposo.'},
+SE:{s:'Limpia, trocea y seca muy bien {x}. Haz a fuego fuerte 3 minutos por lado, sin moverla.',a:'Trocea y seca muy bien {x}, unta con aceite y haz 10 minutos a 200 °C en la air fryer.'},
+LO:{s:'Haz {x} en la sartén a fuego medio-alto, 3 o 4 minutos por lado, y deja reposar 3 minutos.',a:'Unta {x} con un poco de aceite y sal, haz 11 minutos a 190 °C en la air fryer y deja reposar 3.',h:'Unta {x} con aceite y sal, hornea 18 minutos a 200 °C y deja reposar 3.'},
+HV:{s:'Hazlas en la sartén a fuego medio con un poco de aceite, 5 minutos por lado.',a:'Úntalas con un poco de aceite y haz 14 minutos a 185 °C en la air fryer, con una vuelta a mitad.',h:'Úntalas con un poco de aceite y hornea 20 minutos a 200 °C.'},
+EM:{a:'Unta con el aceite y haz 14 minutos a 190 °C en la air fryer, con una vuelta a mitad.',h:'Unta con el aceite y hornea 20 minutos a 200 °C, con una vuelta a mitad.',s:'Haz los filetes en la sartén con el aceite, a fuego medio, 4 o 5 minutos por lado.'},
+DO:{s:'Corta {x} en dados y dora en la sartén con un poco de aceite, 7 minutos. No lo muevas los 2 primeros.',o:'Corta {x} en dados y dora en la olla con un poco de aceite, 7 minutos.',a:'Corta {x} en dados, unta con un poco de aceite y haz 11 minutos a 190 °C en la air fryer.'},
+TO:{a:'Seca el tofu con papel, corta en dados, unta con un poco de aceite y haz 14 minutos a 190 °C en la air fryer.',s:'Seca el tofu con papel, corta en dados y dora 8 minutos en la sartén con un poco de aceite.',h:'Seca el tofu, corta en dados y hornea 25 minutos a 200 °C.'},
+SO:{s:'Pica {x} y sofríe a fuego medio con aceite unos 8 minutos, hasta que esté blando.',o:'Pica {x} y sofríe en la olla a fuego medio con aceite unos 8 minutos, hasta que esté blando.',m:'Pica {x}, mezcla con el aceite y haz 5 minutos tapado en el microondas.'},
+VE:{s:'Corta en trozos pequeños {x} y saltea a fuego fuerte 6 minutos, que quede algo firme.',a:'Corta en trozos {x}, mezcla con aceite y haz 12 minutos a 190 °C en la air fryer.',m:'Corta en trozos {x} y haz 5 minutos tapado en el microondas.'},
+VA:{a:'Mezcla con un poco de aceite y sal {x} y haz 12 minutos a 190 °C en la air fryer.',h:'Mezcla con un poco de aceite y sal {x} y hornea 22 minutos a 200 °C.',s:'Haz {x} en la sartén con un poco de aceite, 5 minutos por lado.',m:'Haz {x} 6 minutos tapado en el microondas.'},
+VC:{m:'Pon en un bol tapado con 2 cucharadas de agua {x} y dale 5 minutos en el microondas.',o:'Cuece {x} en agua con sal unos 7 minutos, sin que se ablande del todo.',s:'Haz {x} en la sartén tapada con medio vaso de agua, 7 minutos.'},
+BE:{m:'Parte la berenjena a lo largo, haz unos cortes y dale 9 minutos en el microondas. Vacía la pulpa y pícala.',a:'Parte la berenjena a lo largo, haz unos cortes y ponla 20 minutos a 180 °C en la air fryer. Vacía la pulpa y pícala.',h:'Parte la berenjena a lo largo y hornéala 30 minutos a 200 °C. Vacía la pulpa y pícala.'},
+GC:{a:'Enjuaga los garbanzos y sécalos muy bien. Mézclalos con el aceite, sal y pimentón y haz 15 minutos a 200 °C en la air fryer, agitando a mitad.',h:'Enjuaga los garbanzos y sécalos muy bien. Mézclalos con el aceite y pimentón y hornea 28 minutos a 200 °C.',s:'Enjuaga los garbanzos, sécalos muy bien y tuéstalos con el aceite y pimentón 12 minutos en la sartén.'},
+BT:{b:'Bate {x} hasta que quede fino.','':'Aplasta con un tenedor {x} y mezcla bien. Quedará con algún grumo.'},
+TR:{b:'Tritura con la batidora hasta que quede una crema fina.','':'Aplasta todo con un tenedor o un pasapurés.'}
+};
+const apar=P=>P.apa||APD,FUEGO=/ofríe|guisa|hierve|uece|cocina|uaja|altea|Dora|dórala|artén|Calienta|cuaj/;
+/* versión del paso que puedes hacer con lo que tienes, o null */
+function pasoR(t,P){
+  const A=apar(P),m=t.match(/^@(..):?(.*)$/);
+  if(!m)return FUEGO.test(t)&&!A.some(q=>'sor'.includes(q))?null:{t,q:/artén/.test(t)?'s':/uece|guisa/.test(t)?'o':/ofríe|altea|cocina|uaja|Dora|dórala/.test(t)?'s':''};
+  const C=COC[m[1]],q=Object.keys(C).find(k=>k===''||A.includes(k));return q==null?null:{t:C[q].replace('{x}',m[2]),q};
+}
+const receta=(p,P)=>p.ps.map(t=>pasoR(t,P));
+const PIC=p=>p.tg.includes('p');
+const puede=(p,P)=>p.ig.every(q=>!vetado(q[0],P))&&!(P.pic==='no'&&PIC(p))&&receta(p,P).every(Boolean);
+const aTiempo=(p,P)=>!+P.tmax||p.min<=+P.tmax;
+const cabe=puede;
+const platosDe=(sl,P)=>{const l=Object.values(PLA).filter(p=>p.sl.includes(sl)&&puede(p,P)),r=l.filter(p=>aTiempo(p,P));return r.length>2?r:l};
+/* días que aguanta en la nevera, contados con prudencia */
+const dura=p=>p.tg.includes('n')?0:p.ig.some(q=>['arr','ari','hue','cla'].includes(q[0])||ALI[q[0]].c===2||q[0]==='gam'||q[0]==='agu')?1:2;
+const taper=p=>!p.tg.includes('n')||/^Ensalada/.test(p.n);
 /* reparto semanal según AESAN 2022: 4 o más de legumbre, 3 o más de pescado, 3 como mucho de carne y hasta 4 huevos */
-function semanaTipos(P,r){const d=P.die||'todo',l=d==='vegano'?'LLLLLLLLVVVVVV':d==='vegetariano'?'LLLLLLLHHVVVVV':'LLLLLFFFFAARHV';const a=[...l];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function semanaTipos(P,r,fuera=0){
+  const d=P.die||'todo',l=[...(d==='vegano'?'LLLLLLLLVVVVVV':d==='vegetariano'?'LLLLLLLHHVVVVV':'LLLLLFFFFAARHV')],hay=t=>Object.values(PLA).some(p=>p.ty===t&&puede(p,P)),alt=['V','L','H','F'].filter(hay);
+  if(alt.length)l.forEach((t,i)=>{if(!hay(t))l[i]=alt[i%Math.min(2,alt.length)]});
+  for(const t of['A','V','H','R','A','L','F'].slice(0,fuera)){const i=l.indexOf(t);l.splice(i<0?0:i,1)}
+  for(let i=l.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l;
+}
 const densa=p=>{const v=suma4(p.ig.map(([k,g,r])=>[k,Math.min(TOPE[k]||999,g*({P:1.9,C:.45,G:.4}[r]||1))]));return v[0]*4/kc4(v)};
-function creaMenu(P,seed,den=.19){
-  const nc=FRA[P.nc]?+P.nc:4,r=azar(seed),uso={},ti=semanaTipos(P,r),S7=[];
-  const pesa=(p,x=0)=>(uso[p.id]||0)*6+(P.rap&&!p.tg.includes('r')?3:0)+(P.bar&&!p.tg.includes('b')?3:0)+x+r()*2.5+Math.max(0,den*1.22-densa(p))*70;
+/* ops: hist = platos de las 2 últimas semanas, fij = {'día-comida': plato} */
+function creaMenu(P,seed,den=.19,ops={}){
+  const nc=FRA[P.nc]?+P.nc:4,fr=FRA[nc],r=azar(seed),uso={},S7=[],hist=new Set(ops.hist||[]),fij=ops.fij||{},fue=(P.fue||[]).map(Number),tap=(P.tap||[]).map(Number),lote=Math.min(3,+P.lote||1),jc=fr.findIndex(f=>f[0]==='C');
+  const pool={},ds=s=>pool[s]??=platosDe(s,P);
+  const ti=semanaTipos(P,r,fue.length),sl=[];for(let d=0;d<7;d++)for(const s of['C','N'])if(!(s==='C'&&fue.includes(d)))sl.push([d,s]);
+  /* cada hueco recibe un tipo que tenga platos, sin repetir tipo el mismo día */
+  const dT=(d,s)=>{const f=fij[d+'-'+fr.findIndex(q=>q[0]===s)];return f&&PLA[f]&&puede(PLA[f],P)?PLA[f].ty:null};
+  let T=null,mal=1e9;for(let v=0;v<160&&mal;v++){const a=[...ti];sl.forEach(([d,s],i)=>{const t=dT(d,s);if(t){const j=a.indexOf(t,i);if(j>=0)[a[i],a[j]]=[a[j],a[i]]}});
+    let m=0;sl.forEach(([d,s],i)=>{if(!ds(s).some(p=>p.ty===a[i]&&(s==='N'||!tap.includes(d)||taper(p))))m+=5;if(s==='N'&&i&&sl[i-1][0]===d&&a[i-1]===a[i])m++});if(m<mal){mal=m;T=a}for(let i=ti.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[ti[i],ti[j]]=[ti[j],ti[i]]}}
+  const pesa=p=>(P.fav?.includes(p.id)?-7:0)+(P.bar&&!p.tg.includes('b')?3:0)+(P.rap&&p.min>20?3:0)+(P.pic==='si'&&PIC(p)?-4:0)+r()*4+Math.max(0,den*1.22-densa(p))*70;
+  const poca=+P.vari===1;let run=0;
   for(let d=0;d<7;d++){
-    const dia=[];let prev='';
-    for(const[s]of FRA[nc]){
-      let c=platosDe(s,P);if(!c.length)c=platosDe(s==='D'?'M':s==='M'?'D':s==='C'?'N':'C',P);if(!c.length)return null;
-      const main=s==='C'||s==='N',ay=S7.at(-1)||[];
-      const m=c.map(p=>{let x=dia.includes(p.id)?20:0;if(ay.includes(p.id))x+=5;
-        if(main){const i=ti.indexOf(p.ty);x+=i<0?9:0;if(p.ty===prev)x+=6}
-        else if(p.ty==='h'&&P.die!=='vegetariano')x+=8;
-        return[pesa(p,x),p]}).sort((a,b)=>a[0]-b[0])[0][1];
-      uso[m.id]=(uso[m.id]||0)+1;dia.push(m.id);
-      if(main){const i=ti.indexOf(m.ty);if(i>=0)ti.splice(i,1);prev=m.ty}
+    const dia=[],ay=S7.at(-1)||[];
+    for(let j=0;j<fr.length;j++){
+      const s=fr[j][0],main=s==='C'||s==='N',i=main?sl.findIndex(q=>q[0]===d&&q[1]===s):-1;
+      if(s==='C'&&fue.includes(d)){dia.push('fue');run=0;continue}
+      const fx=fij[d+'-'+j];if(fx&&PLA[fx]&&puede(PLA[fx],P)){dia.push(fx);uso[fx]=(uso[fx]||0)+1;if(s==='C')run=1;continue}
+      /* cocinar una vez para varios días: repite la comida de ayer si aguanta en la nevera */
+      const u=PLA[ay[jc]];
+      if(s==='C'&&lote>1&&u&&run<lote&&dura(u)>=run&&!fij[(d-1)+'-'+j]){const k=T.findIndex((t,q)=>q>=i&&t===u.ty&&!(sl[q][1]==='N'&&sl[q][0]===d));if(k>=0){[T[i],T[k]]=[T[k],T[i]];run++;dia.push(u.id);continue}}
+      let c=ds(s);if(!c.length)c=ds(s==='D'?'M':s==='M'?'D':s==='C'?'N':'C');if(!c.length)return null;
+      const m=c.map(p=>{const n=uso[p.id]||0;let x=pesa(p)+(dia.includes(p.id)?60:0);
+        if(main)x+=n*30+(hist.has(p.id)?22:0)+(p.ty===T[i]?0:55)+(s==='C'&&tap.includes(d)&&!taper(p)?40:0);
+        else x+=(poca?(n?n>3?20:-5:0):n*16+(ay.includes(p.id)?12:0)+(hist.has(p.id)?11:0))+(p.ty==='h'&&P.die!=='vegetariano'?8:0);
+        return[x,p]}).sort((a,b)=>a[0]-b[0])[0][1];
+      uso[m.id]=(uso[m.id]||0)+1;dia.push(m.id);if(s==='C')run=1;
     }
     S7.push(dia);
   }
@@ -1371,10 +1590,15 @@ const suma4=l=>l.reduce((a,[k,g])=>{const q=ALI[k];a[0]+=q.p*g/100;a[1]+=q.h*g/1
 const kc4=v=>4*v[0]+4*v[1]+9*v[2]+2*v[3];
 const LIMI={P:[.4,2.6],C:[.2,2.4],G:[.2,2.6]};
 /* raciones que se pueden comer de verdad: ningún alimento pasa de aquí en un plato */
-const TOPE={pat:420,bon:400,pas:125,pai:125,arr:115,qui:110,pin:130,pan:130,ave:100,lej:400,alu:400,gar:110,gui:300,hue:220,pol:260,pav:260,con:300,tlo:240,clo:240,mer:350,bac:350,sal:220,sar:130,cab:150,atn:160,gam:260,tof:320,lec:450,bso:450,yod:375,jse:80,pfi:120,qfb:150,moz:150,cla:200,nue:40,alm:40,cca:40,ace:28,pla:200};
+const TOPE={pat:420,bon:400,pas:125,pai:125,arr:115,qui:110,pin:130,pan:130,ave:100,lej:400,alu:400,gar:300,gui:300,hue:220,pol:260,pav:260,con:300,tlo:240,clo:240,mer:350,bac:350,sal:220,sar:130,cab:150,atn:160,gam:260,mus:270,sol:240,pic:200,jco:120,bnt:150,lub:300,tru:280,rap:350,sep:320,cal:320,lan:280,mej:200,edm:220,hab:320,aln:360,ari:115,cus:115,pmo:130,pce:130,phb:90,pra:45,ygr:250,kef:400,req:250,qti:80,avl:40,pst:40,anc:40,cac:40,cho:20,dat:60,tof:320,lec:450,bso:450,yod:375,jse:80,pfi:120,qfb:150,moz:150,cla:200,nue:40,alm:40,cca:40,ace:28,pla:200};
 /* un día: gramos de cada plato que mejor cuadran con el objetivo {k,p,f,h} */
-function ajustaDia(ids,ob,P,nc,di,seed){
-  const fr=FRA[nc],fs=FRU.filter(k=>!vetado(k,P)),pos=i=>fs.length?fs[(seed+di*2+i)%fs.length]:null;
+function ajustaDia(ids,ob,P,nc,di,seed,mes){
+  const jf=ids.indexOf('fue');
+  if(jf>=0){ // esa comida se hace fuera: el resto del día sigue con sus raciones normales
+    const q=FRA[nc][jf][1],e=1-q,o={k:ob.k*e,p:ob.p*e,f:ob.f*e,h:ob.h*e},r=ajustaDia(ids.filter((_,i)=>i!==jf),o,P,FRA[nc].filter((_,i)=>i!==jf).map(([s,v])=>[s,v/e]),di,seed,mes);
+    r.m.splice(jf,0,{id:'fue',s:FRA[nc][jf][0],l:[],p:ob.p*q,h:ob.h*q,f:ob.f*q,fi:0,k:ob.k*q});r.p+=ob.p*q;r.h+=ob.h*q;r.f+=ob.f*q;r.k+=ob.k*q;return r;
+  }
+  const fr=Array.isArray(nc)?nc:FRA[nc],fs=FRU.filter(k=>!vetado(k,P)&&(!mes||!TEM[k]||TEM[k].includes(mes))),pos=i=>fs.length?fs[(seed+di*2+i)%fs.length]:null;
   const M=ids.map((id,i)=>{const p=PLA[id],ig=p.ig.map(q=>[...q]);if((fr[i][0]==='C'||fr[i][0]==='N')&&pos(i))ig.push([pos(i),ALI[pos(i)].c&&pos(i)==='pla'?100:150,'']);return{id,s:fr[i][0],fr:fr[i][1],ig}});
   const e={P:1,C:1,G:1},X=M.map(()=>({...e})),huevo=q=>q[0]==='hue';
   const red=(q,g)=>huevo(q)?Math.max(55,Math.round(g/55)*55):q[0]==='ace'?Math.max(3,Math.round(g)):Math.max(5,Math.round(g/5)*5);
@@ -1386,7 +1610,7 @@ function ajustaDia(ids,ob,P,nc,di,seed){
   for(let paso=.3;paso>.012;paso*=.72)for(let i=0;i<M.length;i++)for(const k in e){if(!M[i].ig.some(q=>q[2]===k))continue;for(const m of[1+paso,1/(1+paso)]){const o=X[i][k],ov=V[i],n=Math.min(LIMI[k][1],Math.max(LIMI[k][0],o*m));if(n===o)continue;X[i][k]=n;V[i]=suma4(lista(i));const n2=coste();if(n2<c-1e-9)c=n2;else{X[i][k]=o;V[i]=ov}}}};
   pule();
   /* si no llega, añade guarnición o postre antes que hincar raciones imposibles */
-  const pri=l=>l.find(k=>!vetado(k,P)),gp=pri(['pin','bon','pla','arr']),pp=pri(['yod','bso','tof','atn','gar']),RG={pin:50,bon:150,pla:100,arr:40},RP={yod:125,bso:250,tof:100,atn:60,gar:40},ord=M.map((m,i)=>i).sort((a,b)=>M[b].fr-M[a].fr);
+  const pri=l=>l.find(k=>!vetado(k,P)),gp=pri(['pin','bon','pla','arr']),pp=pri(['yod','bso','tof','atn','gar']),RG={pin:50,bon:150,pla:100,arr:40},RP={yod:125,bso:250,tof:100,atn:56,gar:90},ord=M.map((m,i)=>i).sort((a,b)=>M[b].fr-M[a].fr);
   for(let n=0;n<8;n++){
     const t=suma4(M.flatMap((_,i)=>lista(i))),fp=1-t[0]/ob.p,fk=1-kc4(t)/ob.k;
     const k=fp>.04&&fk>-.06?pp:fk>.03?gp:null;if(!k)break;
@@ -1400,72 +1624,376 @@ function ajustaDia(ids,ob,P,nc,di,seed){
 const DSM=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'],DSL=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'],hoyL=()=>(noon(hoy()).getDay()+6)%7;
 const NOM=(sl,i,ids)=>sl==='M'&&ids.length===5?(i===1?'Media mañana':'Merienda'):NCM[sl];
 const objM=a=>({k:a.kcal,p:a.pro,f:a.fat,h:a.hid});
+/* reparto por día: algo más de hidratos si entrenas y algo menos si no. El total semanal no cambia, y el gasto del gimnasio ya está dentro de tus calorías */
+function diasE(){
+  const n=Array(7).fill(0),ss=calc().ss.filter(s=>s.start>=Date.now()-28*864e5);ss.forEach(s=>n[wd(iso(s.start))]++);
+  const r=n.map((v,i)=>v>1?i:-1).filter(i=>i>=0);if(ss.length>=4&&r.length)return r;
+  return[...new Set(enUso().days.filter(d=>d.ex.length&&d.day!=null).map(d=>d.day))];
+}
+function objS(a){
+  const o=objM(a),E=diasE(),T=E.length;if(!T||T>6)return DSM.map(()=>({...o}));
+  const q=(7-T)/T,x=Math.max(0,Math.min(.12*o.h,.12*o.h*q,(a.kcal-a.tmb)/4*q)),y=x/q;
+  return DSM.map((_,i)=>{const e=E.includes(i),d=e?x:-y;return{...o,h:o.h+d,k:o.k+4*d,e,x}});
+}
+/* ───────── semanas ───────── */
+const menuV=()=>ui.sem?S.body.sig:S.body.menu,mesDe=m=>+(m.l||hoy()).slice(5,7);
+const semAnt=l=>[...(S.body.hist||[]),S.body.menu].filter(m=>m?.l&&m.l<l&&m.l>=addD(l,-14)).flatMap(m=>m.D.flat());
 /* prueba varias semanas y se queda con la que mejor cuadra */
-function generaMenu(a){
-  const P=S.body.p,ob=objM(a),nc=FRA[P.nc]?+P.nc:4;let best=null;
-  for(let i=0;i<6;i++){const seed=1+Math.floor(Math.random()*1e8),D=creaMenu(P,seed,a.pro*4/a.kcal);if(!D)return null;
-    const e=D.reduce((s,d,j)=>{const r=ajustaDia(d,ob,P,nc,j,seed);return s+Math.abs(r.k/ob.k-1)+Math.max(0,1-r.p/ob.p)*1.3+Math.abs(r.f/ob.f-1)*.3},0);
+function generaMenu(a,l=lunes(hoy()),otro=[]){
+  const P=S.body.p,O=objS(a),nc=FRA[P.nc]?+P.nc:4,ops={hist:[...semAnt(l),...otro],fij:P.fij};let best=null;
+  for(let i=0;i<6;i++){const seed=1+Math.floor(Math.random()*1e8),D=creaMenu(P,seed,a.pro*4/a.kcal,ops);if(!D)return null;
+    const v=D.flat(),rep=v.length-new Set(v).size,e=D.reduce((s,d,j)=>{const ob=O[j],r=ajustaDia(d,ob,P,nc,j,seed,+l.slice(5,7));return s+Math.abs(r.k/ob.k-1)+Math.max(0,1-r.p/ob.p)*1.3+Math.abs(r.f/ob.f-1)*.3},0)+(+P.lote>1||+P.vari===1?0:rep*.04);
     if(!best||e<best.e)best={e,seed,D}}
-  return{seed:best.seed,nc,D:best.D,ok:{}};
+  return{seed:best.seed,nc,D:best.D,ok:{},l,ob:{k:a.kcal,p:a.pro}};
+}
+/* cada lunes entra un menú nuevo y el anterior pasa al historial */
+function ponSemana(a){
+  const B=S.body,m=B.menu,l=lunes(hoy());if(!m||!a||a.menor)return;
+  if(!m.l){m.l=l;kv('body');return}
+  if(m.l>=l)return;
+  const n=B.sig?.l===l?B.sig:generaMenu(a,l);if(!n)return;
+  B.hist=[...(B.hist||[]),{l:m.l,D:m.D}].slice(-8);B.menu=n;B.sig=null;ui.sem=0;ui.md=null;kv('body');
+}
+/* si cambias alergias, dieta o aparatos, solo se cambian los platos que ya no valen */
+function arregla(a,m){
+  const P=S.body.p,nc=FRA[P.nc]?+P.nc:4,mal=id=>id!=='fue'&&!(PLA[id]&&puede(PLA[id],P));
+  if(m.nc!==nc){const n=generaMenu(a,m.l);if(!n)return false;Object.assign(m,n);delete m.ot;delete m.mas;kv('body');return true}
+  if(!m.D.some(d=>d.some(mal)))return true;
+  const D=m.D.map(d=>[...d]),us=D.flat(),r=azar(m.seed+us.length);
+  for(const d of D)for(let j=0;j<d.length;j++)if(mal(d[j])){const t=PLA[d[j]]?.ty,s=FRA[nc][j][0];let l=platosDe(s,P);if(!l.length)l=platosDe(s==='D'?'M':s==='M'?'D':s==='C'?'N':'C',P);if(!l.length)return false;
+    d[j]=l.map(p=>[(p.ty===t?0:50)+us.filter(u=>u===p.id).length*20+(d.includes(p.id)?60:0)+r()*5,p.id]).sort((x,y)=>x[0]-y[0])[0][1];us.push(d[j])}
+  m.D=D;kv('body');return true;
 }
 let MEM={};
 /* el menú guarda los platos: los gramos se recalculan con tu peso y objetivo de cada momento */
-function semana(a){
-  const m=S.body.menu,P=S.body.p;if(!m)return null;
-  if(m.nc!==(FRA[P.nc]?+P.nc:4)||m.D.some(d=>d.some(id=>!PLA[id]||!cabe(PLA[id],P))))return null;
-  const k=JSON.stringify([m.D,m.seed,objM(a),P.no,P.ale,P.die]);if(MEM.k!==k)MEM={k,v:m.D.map((d,i)=>ajustaDia(d,objM(a),P,m.nc,i,m.seed))};
+function semana(a,m=menuV()){
+  const P=S.body.p;if(!m||!a||a.menor||!arregla(a,m))return null;
+  const O=objS(a),k=JSON.stringify([m.D,m.seed,m.l,m.ot,m.mas,O,P.no,P.ale,P.die]);
+  if(MEM.k!==k)MEM={k,v:m.D.map((d,i)=>{
+    const r=ajustaDia(d,O[i],P,m.nc,i,m.seed,mesDe(m));r.ob=O[i];r.mas=m.mas?.[i]||[];
+    r.m=r.m.map((x,j)=>{const o=m.ot?.[i+'-'+j];return o?{...x,...o,ot:1}:x});
+    if(r.mas.length||r.m.some(x=>x.ot))for(const q of['k','p','h','f','fi'])r[q]=[...r.m,...r.mas].reduce((s,x)=>s+(x[q]||0),0);
+    return r})};
   return MEM.v;
 }
-const gr=([k,g])=>k==='hue'?`${Math.round(g/55)} ${g<=55?'huevo':'huevos'}`:k==='ace'?`${g} g (${fmt(Math.max(.5,Math.round(g/5)/2))} cda.)`:`${g} g`;
-const miniM=v=>`<span class="xs mu n">${fmt(v.k,0)} kcal · ${fmt(v.p,0)} g prot.</span>`;
-const nPref=P=>[(DIE[P.die]||DIE.todo)[0],`${FRA[P.nc]?P.nc:4} comidas`,...(P.ale||[]).map(k=>'sin '+ALE[k].toLowerCase()),P.no?.length?`${P.no.length} alimentos fuera`:'',P.rap?'rápido':'',P.bar?'barato':''].filter(Boolean).join(' · ');
+/* ───────── medidas caseras: peso de cada unidad, limpia (USDA FoodData Central y envases habituales) ─────────
+   tipo: c cucharadas o piezas pequeñas · m medias unidades · v cuartos · f filete por tamaño · n frutos secos */
+const CAS=Object.fromEntries(`ave|c|10|cucharada|cucharadas
+arr|c|15|cucharada|cucharadas
+ari|c|15|cucharada|cucharadas
+cus|c|15|cucharada|cucharadas
+qui|c|12|cucharada|cucharadas
+pra|c|8|cucharada|cucharadas
+pas|v|85|vaso|vasos
+pai|v|85|vaso|vasos
+pin|c|30|rebanada|rebanadas
+pmo|c|30|rebanada|rebanadas
+pce|c|32|rebanada|rebanadas
+phb|m|65|unidad|unidades
+pat|m|170|mediana|medianas
+bon|m|130|pequeño|pequeños
+lej|v|165|vaso|vasos
+alu|v|150|vaso|vasos
+aln|v|145|vaso|vasos
+gar|v|135|vaso|vasos
+gui|v|120|vaso|vasos
+hab|v|130|vaso|vasos
+edm|v|130|vaso|vasos
+mai|c|15|cucharada|cucharadas
+lec|v|200|vaso|vasos
+bso|v|200|vaso|vasos
+kef|v|200|vaso|vasos
+yod|m|125|envase|envases
+ygr|m|125|envase|envases
+req|c|30|cucharada colmada|cucharadas colmadas
+qfb|m|65|tarrina pequeña|tarrinas pequeñas
+moz|v|125|bola|bolas
+qti|c|20|loncha|lonchas
+cla|c|33|clara|claras
+pol|f|130|filete|filetes
+pav|f|110|filete|filetes
+tlo|f|130|filete|filetes
+mus|m|110|muslo|muslos
+con|c|90|trozo|trozos
+clo|c|60|filete fino|filetes finos
+sol|c|40|medallón|medallones
+pic|m|125|hamburguesa|hamburguesas
+jse|c|15|loncha|lonchas
+jco|c|20|loncha|lonchas
+pfi|c|20|loncha|lonchas
+atn|m|56|lata pequeña|latas pequeñas
+bnt|m|82|lata|latas
+cab|m|85|lata|latas
+sar|m|85|lata|latas
+mej|m|70|lata|latas
+sal|f|140|lomo|lomos
+mer|f|150|lomo|lomos
+bac|f|150|lomo|lomos
+lub|f|130|filete|filetes
+tru|f|130|filete|filetes
+rap|c|100|rodaja|rodajas
+gam|c|75|puñado|puñados
+lan|c|12|pieza|piezas
+sep|m|200|mediana|medianas
+cal|m|100|mediano|medianos
+tof|v|250|bloque|bloques
+tom|m|120|mediano|medianos
+ttr|v|200|vaso|vasos
+lch|c|40|puñado|puñados
+can|c|30|puñado|puñados
+esp|c|50|puñado grande|puñados grandes
+acg|c|70|puñado grande|puñados grandes
+juv|c|70|puñado grande|puñados grandes
+cbn|m|200|mediano|medianos
+pim|m|150|mediano|medianos
+ceb|m|110|mediana|medianas
+pue|m|90|mediano|medianos
+zan|m|60|mediana|medianas
+clb|m|150|trozo como un puño|trozos como un puño
+cha|c|18|unidad|unidades
+bre|c|20|ramillete|ramilletes
+cof|c|20|ramillete|ramilletes
+rep|c|30|hoja|hojas
+ber|m|250|mediana|medianas
+pep|m|200|mediano|medianos
+etr|c|16|unidad|unidades
+alc|c|30|unidad|unidades
+rem|m|80|pequeña|pequeñas
+pla|m|118|mediano|medianos
+man|m|180|mediana|medianas
+nar|m|150|mediana|medianas
+mnd|m|80|unidad|unidades
+fre|c|12|unidad|unidades
+kiw|m|72|unidad|unidades
+per|m|178|mediana|medianas
+mel|m|150|mediano|medianos
+uva|c|5|uva|uvas
+pna|c|85|rodaja|rodajas
+san|m|280|tajada|tajadas
+mln|c|100|tajada|tajadas
+ara|c|45|puñado|puñados
+dat|c|8|unidad|unidades
+psa|c|10|cucharada|cucharadas
+agu|v|136|unidad|unidades
+acn|c|4|unidad|unidades
+nue|n|4|unas
+alm|n|1.2|unas
+avl|n|1.4|unas
+pst|n|.6|unos
+anc|n|1.6|unos
+cac|n|1|unos
+cca|m|15|cucharada|cucharadas
+cho|m|10|onza|onzas
+mie|m|10|cucharadita colmada|cucharaditas colmadas
+ace|m|10|cucharada|cucharadas`.split('\n').map(l=>{const[k,t,g,s,p]=l.split('|');return[k,{t,g:+g,s,p}]}));
+const FRC={.25:'¼',.5:'½',.75:'¾'};
+const nCas=n=>{const e=Math.floor(n),f=FRC[n-e];return e?e+(f?' y '+f:''):f};
+function casera(k,g){
+  if(k==='hue'){const n=Math.max(1,Math.round(g/55));return`${n} ${n>1?'huevos':'huevo'}`}
+  if(k==='pan')return`trozo de ${Math.max(3,Math.round(g/5))} cm`; // una barra: unos 250 g y 50 cm
+  const c=CAS[k],x=g/c.g;
+  if(c.t==='n'){const n=Math.max(1,Math.round(x));return g<9?`${c.s} ${n}`:g<36?`un puñado, ${c.s} ${n}`:`dos puñados, ${c.s} ${Math.round(n/5)*5}`}
+  if(c.t==='f'){const n=Math.round(x);return x<.75?`1 ${c.s} pequeño`:x<=1.25?`1 ${c.s} mediano`:x<=1.65?`1 ${c.s} grande`:`${n} ${c.p} medianos`}
+  if(k==='ace'&&x<.4)return'1 cucharadita';
+  const st={c:1,m:.5,v:.25}[c.t],n=Math.max(st,Math.round(x/st)*st);return`${nCas(n)} ${n>1?c.p:c.s}`;
+}
+const gr=([k,g])=>casera(k,g)+(+S.body.p.gr?` (${k==='hue'?Math.round(g/55)*55:g} g)`:'');
+const corto=n=>n.replace(/ \(.*/,''),miniM=v=>`<span class="xs mu n">${fmt(v.k,0)} kcal${v.p?` · ${fmt(v.p,0)} g prot.`:''}</span>`;
+const nPref=P=>[(DIE[P.die]||DIE.todo)[0],`${FRA[P.nc]?P.nc:4} comidas`,...(P.ale||[]).map(k=>'sin '+ALE[k].toLowerCase()),P.no?.length?`${P.no.length} alimentos fuera`:'',+P.tmax?`hasta ${P.tmax} min`:'',P.bar?'barato':''].filter(Boolean).join(' · ');
+/* envases habituales: gramos, singular y plural. Lo que no está aquí va por piezas o al peso */
+const ENV=Object.fromEntries(`lej|400|bote|botes
+alu|400|bote|botes
+aln|400|bote|botes
+gar|400|bote|botes
+alc|240|bote|botes
+ttr|400|bote|botes
+acn|150|bote|botes
+atn|56|lata pequeña|latas pequeñas
+bnt|82|lata|latas
+cab|85|lata|latas
+sar|85|lata|latas
+mej|70|lata|latas
+rem|400|paquete|paquetes
+arr|1000|paquete de 1 kg|paquetes de 1 kg
+ari|1000|paquete de 1 kg|paquetes de 1 kg
+pas|500|paquete de 500 g|paquetes de 500 g
+pai|500|paquete de 500 g|paquetes de 500 g
+cus|500|paquete de 500 g|paquetes de 500 g
+qui|250|paquete de 250 g|paquetes de 250 g
+ave|500|paquete de 500 g|paquetes de 500 g
+pra|250|paquete|paquetes
+pan|250|barra|barras
+pin|250|barra o pan de 250 g|barras o panes de 250 g
+pmo|450|paquete|paquetes
+pce|400|paquete|paquetes
+phb|65|unidad|unidades
+lec|1000|litro|litros
+bso|1000|litro|litros
+kef|500|envase de 500 g|envases de 500 g
+yod|125|yogur|yogures
+ygr|125|yogur|yogures
+req|250|tarrina de 250 g|tarrinas de 250 g
+qfb|250|paquete de 250 g|paquetes de 250 g
+moz|125|bola|bolas
+qti|200|paquete de 200 g|paquetes de 200 g
+cla|500|envase de 500 g|envases de 500 g
+tof|250|bloque de 250 g|bloques de 250 g
+jse|100|sobre de 100 g|sobres de 100 g
+jco|150|sobre de 150 g|sobres de 150 g
+pfi|150|sobre de 150 g|sobres de 150 g
+gui|400|bolsa de 400 g|bolsas de 400 g
+hab|400|bolsa de 400 g|bolsas de 400 g
+edm|400|bolsa de 400 g|bolsas de 400 g
+esp|400|bolsa de 400 g|bolsas de 400 g
+mai|300|bolsa de 300 g|bolsas de 300 g
+cof|400|bolsa de 400 g|bolsas de 400 g
+gam|250|bolsa de 250 g|bolsas de 250 g
+lch|250|lechuga|lechugas
+can|100|bolsa de 100 g|bolsas de 100 g
+cha|250|bandeja de 250 g|bandejas de 250 g
+etr|160|manojo|manojos
+bre|300|brécol|brécoles
+fre|450|bandeja de 500 g|bandejas de 500 g
+ara|125|tarrina de 125 g|tarrinas de 125 g
+uva|450|racimo de 500 g|racimos de 500 g
+nue|150|bolsa|bolsas
+alm|150|bolsa|bolsas
+avl|150|bolsa|bolsas
+pst|100|bolsa|bolsas
+anc|150|bolsa|bolsas
+cac|150|bolsa|bolsas
+dat|200|paquete|paquetes
+psa|200|bolsa|bolsas
+cca|350|bote|botes
+cho|100|tableta|tabletas
+mie|500|bote|botes
+ace|900|botella de 1 litro|botellas de 1 litro`.split('\n').map(l=>{const[k,g,s,p]=l.split('|');return[k,[+g,s,p]]}));
+const PIEZA=['pat','bon','tom','cbn','pim','ceb','pue','zan','ber','pep','pla','man','nar','mnd','kiw','per','mel','agu'];
+const peso2=b=>b>=1000?fmt(Math.ceil(b/50)*50/1000,2)+' kg':Math.ceil(b/50)*50+' g';
+function enTienda(k,g){
+  if(k==='hue'){const m=Math.ceil(Math.ceil(g/55)/6);return m===1?'media docena':m%2?`${(m-1)/2} docena${m>3?'s':''} y media`:m===2?'1 docena':m/2+' docenas'}
+  const e=ENV[k];if(e){const n=Math.max(1,Math.ceil(g/e[0]-.08));return`${n} ${n>1?e[2]:e[1]}`}
+  if(PIEZA.includes(k)){const n=Math.max(1,Math.ceil(g/CAS[k].g-.2));return n+(n>1?' unidades':' unidad')}
+  return peso2(g/ALI[k].ed);
+}
+const SEC=[[5,'Fruta y verdura'],[1,'Carnicería'],[2,'Pescadería'],[4,'Charcutería'],[3,'Huevos y lácteos'],[6,'Pan, arroz y pasta'],[7,'Conservas y legumbres'],[8,'Congelados'],[9,'Frutos secos y despensa']];
 function compra(W){const T={};W.forEach(d=>d.m.forEach(m=>m.l.forEach(([k,g])=>T[k]=(T[k]||0)+g)));
-  const C=['','Carne y pescado','Huevos y lácteos','Pan, arroz y pasta','Legumbres y soja','Fruta y verdura','Despensa'];
-  return C.map((n,c)=>[n,Object.entries(T).filter(([k])=>ALI[k].c===c).sort((a,b)=>ALI[a[0]].n.localeCompare(ALI[b[0]].n)).map(([k,g])=>{const b=g/ALI[k].ed;return[k,ALI[k].n,k==='hue'?Math.ceil(g/55)+' uds.':b>=1000?fmt(Math.ceil(b/50)*50/1000,2)+' kg':Math.ceil(b/10)*10+' g']})]).filter(q=>q[1].length)}
+  return SEC.map(([c,n])=>[n,Object.entries(T).filter(([k])=>ALI[k].c===c).sort((a,b)=>ALI[a[0]].n.localeCompare(ALI[b[0]].n)).map(([k,g])=>[k,corto(ALI[k].n),enTienda(k,g),`usarás ${fmt(Math.ceil(g/5)*5,0)} g`])]).filter(q=>q[1].length)}
+/* ───────── cocina segura, conservación y trucos ───────── */
+const tiene=(m,l)=>m.l.some(q=>l.includes(q[0]));
+function listo(p,m){ // cómo saber que está hecho, según lo que lleva
+  const f=k=>p.ig.some(q=>k.includes(q[0])),L=[];
+  if(f(['pol','mus','pav','con']))L.push('Corta por la parte más gruesa: la carne está blanca, sin nada de rosa, y el jugo sale claro (74 °C por dentro).');
+  if(f(['pic'])||p.id==='r3')L.push('La carne picada va hecha del todo, sin rosa por dentro (71 °C).');
+  if(f(['clo','sol','tlo'])&&p.id!=='r3')L.push('El centro ya no está crudo y el jugo sale casi claro (63 °C por dentro y 3 minutos de reposo).');
+  if(p.ig.some(q=>ALI[q[0]].c===2&&!['lan','sep','cal'].includes(q[0])))L.push('El pescado está opaco y se separa en lascas con el tenedor (63 °C por dentro).');
+  if(f(['lan','sep','cal','gam']))L.push('El marisco está opaco y firme, sin partes transparentes.');
+  if(f(['hue','cla']))L.push('La clara y la yema han cuajado, sin partes líquidas (71 °C).');
+  if(!L.length&&f(['pas','pai']))L.push('Prueba un trozo de pasta: tierna, con el centro un poco firme.');
+  if(!L.length&&f(['arr','ari']))L.push('Prueba un grano de arroz: blando, sin centro duro.');
+  if(!L.length&&f(['pat','bon']))L.push('El tenedor entra en el centro sin hacer fuerza.');
+  return L;
+}
+function seguro(p){
+  const f=k=>p.ig.some(q=>k.includes(q[0])),L=[];
+  if(f(['pol','mus','pav','con']))L.push('No laves la carne cruda. Lava las manos, el cuchillo y la tabla antes de tocar otra cosa.');
+  if(f(['hue','cla']))L.push('No laves los huevos y no los dejes a temperatura ambiente una vez cocinados.');
+  if(p.ig.some(q=>ALI[q[0]].c===2&&q[0]!=='lan'))L.push('Si te gusta el pescado poco hecho, congélalo antes 5 días a −20 °C por el anisakis.');
+  if(f(['arr','ari']))L.push('Enfría el arroz sobrante cuanto antes y no lo recalientes más de una vez.');
+  return L;
+}
+const guarda=p=>p.ty==='x'||p.ty==='h'&&/D|M/.test(p.sl)?(p.min<6?'Mejor recién hecho. Si lo preparas antes, guárdalo en la nevera y tómalo ese mismo día.':'Mejor recién hecho. En la nevera, hasta el día siguiente.'):dura(p)===0?'Mejor recién hecho. Si lo llevas en táper, aliña al momento y mantenlo frío.':`En la nevera antes de 2 horas, tapado, y aguanta ${dura(p)===1?'hasta el día siguiente':'2 días'}. Recalienta hasta que humee.${dura(p)===2&&!p.ig.some(q=>q[0]==='pat')?' También se puede congelar.':''}`;
+const truco=p=>{const f=(...k)=>p.ig.some(q=>k.includes(q[0]));return p.tr||(p.tg.includes('p')?'Añade la especia al sofrito y dale un minuto: suelta mucho más sabor.':/^Ensalada/.test(p.n)?'Aliña justo antes de comer para que la verdura no se ablande.':f('pas','pai')?'Un chorrito del agua de cocción liga la salsa sin añadir aceite.':f('lej','gar','alu','aln')&&p.ty==='L'?'Aplasta un par de cucharadas de legumbre en el guiso: espesa solo.':f('tof')?'Cuanto más seco esté el tofu, más se dora. Apriétalo con papel de cocina.':f('sal','mer','bac','lub','tru')?'Seca bien el pescado: así se dora y no se pega.':f('pol','pav','mus')?'Deja reposar el pollo o el pavo 3 minutos antes de cortarlo: queda más jugoso.':f('ave')?'Una pizca de sal y canela le sube el sabor sin azúcar.':f('pin','pan','pce')&&f('tom')?'Ralla el tomate por la parte del corte: la piel se queda en la mano.':f('yod','ygr','kef')?'Si llevas prisa, déjalo montado la noche anterior y pon los frutos secos al final.':f('arr','ari')?'Haz arroz para dos comidas y guarda la mitad en la nevera para mañana.':p.ty==='x'?'Ten lo básico siempre en casa y lo montas en un momento.':'Prepara todos los ingredientes antes de encender el fuego: irás más rápido.')};
+function utiles(p,P){
+  const R=receta(p,P).filter(Boolean),u=[...new Set(R.map(x=>x.q).filter(Boolean))].map(k=>APA[k].toLowerCase()),t=R.map(x=>x.t).join(' ');
+  if(/cort|pica|trocea|dados|rodaja|lámina|pela/i.test(t))u.push('cuchillo y tabla');if(/escurr|enjuag/i.test(t))u.push('colador');if(/bate|mezcla|bol/i.test(t))u.push('bol');if(/ralla/i.test(t))u.push('rallador');if(/aplasta/i.test(t))u.push('tenedor');
+  return u.length?cap(u.join(', ')):'Solo un plato y un cuchillo';
+}
 CU.co=()=>{
   const a=analiza();if(!a||a.menor)return CU.an();
+  ponSemana(a);if(ui.sem&&!S.body.sig)ui.sem=0;
   const P=S.body.p,W=semana(a),ma=a.pro*4+a.fat*9+a.hid*4,mac=(n,g,k,c)=>`<div><b class="n" style="font-size:24px">${g}<small class="mu" style="font-size:14px"> g</small></b><span>${n}</span><div class="pg" style="margin-top:8px"><i style="width:${g*k/ma*100}%;background:${c}"></i></div></div>`,p12=a.pe+a.rit*12;
   const plan=`<h2>Tu objetivo</h2><div class="obj4">${Object.entries(OBJ).map(([k,[t]])=>`<button data-a="obj" data-v="${k}" class="chip ${a.obj===k?'on':''}"${k==='perder'&&a.bajo?' disabled style="opacity:.35"':''}>${t}</button>`).join('')}</div>
   <div class="card"><div class="fx sb"><button data-a="info" data-k="plan" style="text-align:left"><span class="n" style="font-size:46px;font-weight:850;line-height:1;display:block">${fmt(a.kcal,0)}</span><span class="sm mu">kcal al día, ¿por qué?</span></button>${a.obj===a.rec?'<span class="tag o">Recomendado</span>':''}</div><div class="mc">${mac('Proteína',a.pro,4,AM)}${mac('Grasas',a.fat,9,NA)}${mac('Hidratos',a.hid,4,AZ)}</div>${a.aj?`<div class="li" style="margin-top:14px"><span class="g sm mu">Corregido ${a.aj>0?'+':'−'}${Math.abs(a.aj)} kcal según tu peso real</span><button class="chip" data-a="ajx">Quitar</button></div>`:''}</div>
   <div class="bento"><div class="bx"><span class="tp">${chip('chart')}Ritmo ideal</span><div class="nn" style="font-size:27px">${a.rit?(a.rit>0?'+':'−')+fmt(Math.abs(a.rit),2):'0'}<small>kg/sem</small></div><span class="sm mu">${a.ten!=null?`Tú: ${a.ten>0?'+':a.ten<0?'−':''}${fmt(Math.abs(a.ten),2)}`:'Pésate 10 días para comparar'}</span></div><div class="bx"><span class="tp">${chip('target')}12 semanas</span><div class="nn" style="font-size:32px">${fmt(p12)}<small>kg</small></div><span class="sm mu">hoy ${fmt(a.pe)} kg</span></div></div>`;
-  if(!W)return plan+`<h2>Tu menú</h2><div class="card"><h3>Una semana hecha para ti</h3><p class="mu" style="margin:8px 0 14px">Platos normales, en gramos, ajustados a tus ${fmt(a.kcal,0)} kcal y ${a.pro} g de proteína. Con recetas y lista de la compra.</p><button class="li" data-a="mpref"><span class="g"><b>Mis gustos y alergias</b><span class="sm mu" style="display:block">${nPref(P)}</span></span>${ic('edit')}</button><button class="btn p" style="margin-top:10px" data-a="mcrea">Crear mi menú</button></div>`;
-  const i=ui.md??hoyL(),D=W[i],ids=S.body.menu.D[i],fp=a.pro-D.p,fk=D.k/a.kcal-1;
-  return`<div class="fx sb"><h2>Tu menú</h2><button class="chip" data-a="mpref">Gustos</button></div><div class="seg dias">${DSM.map((n,j)=>`<button data-a="mdia" data-i="${j}" class="${i===j?'on':''}" aria-label="${DSL[j]}">${n}</button>`).join('')}</div>
-  <div class="card" style="padding:14px 18px"><div class="fx sb n"><b style="white-space:nowrap">${fmt(D.k,0)} kcal</b><span class="sm mu" style="white-space:nowrap">${fmt(D.p,0)} g prot. · ${fmt(D.fi,0)} g fibra</span></div>${fp>a.pro*.08||Math.abs(fk)>.06?`<p class="sm mu" style="margin-top:8px">${fp>a.pro*.08?`Hoy se queda ${fmt(fp,0)} g corto de proteína${Math.abs(fk)>.06?' y no clava las calorías':''}.`:`Hoy se va un ${fmt(Math.abs(fk)*100,0)} % ${fk>0?'por encima':'por debajo'} en calorías.`} Prueba a cambiar un plato.</p>`:''}</div>
-  ${D.m.map((m,j)=>`<button class="card pl" data-a="mplato" data-i="${i}" data-j="${j}"><span class="fx sb"><span class="xs ac" style="font-weight:750">${NOM(m.s,j,ids)}</span>${miniM(m)}</span><h3 style="margin:6px 0">${PLA[m.id].n}</h3><span class="sm mu">${m.l.map(q=>`${ALI[q[0]].n.replace(/ \(.*/,'')} ${gr(q).replace(/ \(.*/,'')}`).join(', ')}</span></button>`).join('')}
-  <div class="dos"><button class="btn" data-a="mlista">Lista de la compra</button><button class="btn" data-a="mpdf">PDF</button></div><button class="add" data-a="motro">Hacer otro menú</button>
-  ${plan}<p class="xs mu" style="text-align:center;padding:4px 10px">Pesos en crudo y sin desperdicio. Son estimaciones para adultos sanos: con una enfermedad, embarazo o alergia grave, consulta a un dietista. Lee siempre las etiquetas.</p>${fuente('bed','aes')}`;
+  if(!W)return plan+`<h2>Tu menú</h2><div class="card"><h3>Una semana hecha para ti</h3><p class="mu" style="margin:8px 0 14px">Platos normales y fáciles, distintos cada semana y ajustados a tus ${fmt(a.kcal,0)} kcal y ${a.pro} g de proteína. Con recetas y lista de la compra.</p><button class="li" data-a="mpref"><span class="g"><b>Gustos, alergias y aparatos</b><span class="sm mu" style="display:block">${nPref(P)}</span></span>${ic('edit')}</button><button class="btn p" style="margin-top:10px" data-a="mcrea">Crear mi menú</button></div>`;
+  const M=menuV(),i=ui.md??(ui.sem?0:hoyL()),D=W[i],ids=M.D[i],dk=D.k/D.ob.k-1,raro=D.mas.length||D.m.some(m=>m.ot),E=W.map((d,j)=>d.ob.e?DSM[j].toLowerCase():'').filter(Boolean);
+  const cu={L:0,F:0,c:0};M.D.flat().forEach(id=>{const t=PLA[id]?.ty;if(t==='L'||t==='F')cu[t]++;else if(t==='A'||t==='R')cu.c++});
+  const camb=M.ob&&Math.abs(a.kcal-M.ob.k)>=40?`Tu objetivo ha pasado de ${fmt(M.ob.k,0)} a ${fmt(a.kcal,0)} kcal desde que se hizo este menú: mismos platos, raciones algo ${a.kcal>M.ob.k?'mayores':'menores'}.`:'';
+  const ent=D.ob.x>=5?`${D.ob.e?`Día de entreno: unos ${fmt(D.ob.x,0)} g más de hidratos.`:'Día sin entreno: algo menos de hidratos.'} El total de la semana no cambia.`:'';
+  return`<div class="fx sb"><h2>Tu menú</h2><button class="chip" data-a="mpref">Ajustes</button></div>
+  <div class="seg">${[[0,'Esta semana'],[1,'La que viene']].map(([v,t])=>`<button data-a="msem" data-v="${v}" class="${+!!ui.sem===v?'on':''}">${t}</button>`).join('')}</div>
+  <div class="seg dias">${DSM.map((n,j)=>`<button data-a="mdia" data-i="${j}" class="${i===j?'on':''}" aria-label="${DSL[j]}">${n}</button>`).join('')}</div>
+  <div class="card" style="padding:14px 18px"><div class="fx sb n"><b style="white-space:nowrap">${fmt(D.k,0)} kcal</b><span class="sm mu" style="white-space:nowrap">${fmt(D.p,0)} g prot. · ${fmt(D.fi,0)} g fibra</span></div>${raro?'<p class="sm mu" style="margin-top:8px">Con lo que has apuntado, más o menos. No hay nada que compensar: sigue con tu próxima comida normal.</p>':ent||Math.abs(dk)>.1?`<p class="sm mu" style="margin-top:8px">${ent||'Este día se aleja un poco de tu objetivo. Si quieres, cambia un plato.'}</p>`:''}${camb?`<p class="sm mu" style="margin-top:8px">${camb}</p>`:''}</div>
+  ${D.m.map((m,j)=>{const nom=`<span class="xs ac" style="font-weight:750">${NOM(m.s,j,ids)}</span>`;
+    if(m.ot)return`<div class="card pl"><span class="fx sb">${nom}${miniM(m)}</span><h3 style="margin:6px 0">${esc(m.n)}</h3><span class="fx sb"><span class="sm mu">Aproximado</span><button class="chip" data-a="motx" data-i="${i}" data-j="${j}">Volver al plato</button></span></div>`;
+    if(m.id==='fue')return`<button class="card pl" data-a="motr" data-i="${i}" data-j="${j}"><span class="fx sb">${nom}<span class="xs mu n">unas ${fmt(Math.round(m.k/50)*50,0)} kcal</span></span><h3 style="margin:6px 0">Comes fuera</h3><span class="sm mu">Pide lo que te apetezca. Si quieres, apunta qué has comido.</span></button>`;
+    const p=PLA[m.id];return`<button class="card pl" data-a="mplato" data-i="${i}" data-j="${j}"><span class="fx sb">${nom}${miniM(m)}</span><h3 style="margin:6px 0">${p.n}${P.fav?.includes(p.id)?' <span class="ac">★</span>':''}</h3><span class="sm mu">${p.min} min · ${m.l.map(q=>`${corto(ALI[q[0]].n)}: ${gr(q)}`).join(' · ')}</span></button>`}).join('')}
+  ${D.mas.map((m,j)=>`<div class="card pl"><span class="fx sb"><span class="xs ac" style="font-weight:750">Además</span>${miniM(m)}</span><span class="fx sb" style="margin-top:6px"><b>${esc(m.n)}</b><button class="chip" data-a="motx" data-i="${i}" data-n="${j}">Quitar</button></span></div>`).join('')}
+  ${ui.sem?'':`<button class="add" data-a="motr" data-i="${i}">He comido otra cosa</button>`}
+  <h2>Compra y recetas</h2><div class="card" style="padding:6px 18px"><button class="li" data-a="mlista"><span class="g"><b>Lista de la compra</b><span class="sm mu" style="display:block">Para ir marcando en el súper</span></span><b class="ac">Ver</b></button>${[['lista','PDF de la compra'],['menu','PDF del menú'],['recetas','PDF de las recetas']].map(([k,t])=>`<button class="li" data-a="mpdf" data-k="${k}"><span class="g"><b>${t}</b></span><b class="ac">Guardar</b></button>`).join('')}</div>
+  <p class="sm mu" style="padding:0 6px 6px">Esta semana: ${cu.L} platos de legumbre, ${cu.F} de pescado y ${cu.c} de carne. ${E.length?`Entrenas ${E.join(', ')}.`:''}</p>
+  <div class="dos" style="grid-template-columns:1fr 1fr"><button class="btn" data-a="motro">Otro menú</button><button class="btn" data-a="mhist">Anteriores</button></div>
+  ${plan}<p class="xs mu" style="text-align:center;padding:4px 10px">Cantidades en crudo y ya limpias, en medidas aproximadas. Son estimaciones para adultos sanos: con una enfermedad, embarazo o alergia grave, consulta a un dietista. Lee siempre las etiquetas.</p>${fuente('bed','aes','usd')}`;
 };
 function hojaPlato(s){
-  const a=analiza(),W=semana(a);if(!W)return'';const m=W[s.i].m[s.j],p=PLA[m.id],al=[...new Set(m.l.flatMap(q=>[...ALI[q[0]].al]))];
-  return`<span class="xs ac" style="font-weight:750">${DSL[s.i]}, ${NOM(m.s,s.j,S.body.menu.D[s.i]).toLowerCase()}</span><h2 style="margin:4px 0 6px">${p.n}</h2><p class="mu n">${fmt(m.k,0)} kcal · ${fmt(m.p,0)} g proteína · ${fmt(m.f,0)} g grasa · ${fmt(m.h,0)} g hidratos</p>
-  <div style="margin:12px 0">${m.l.map(q=>`<div class="li" style="min-height:48px"><span class="g">${ALI[q[0]].n}</span><b class="n">${gr(q)}</b></div>`).join('')}</div>
-  <h3>Cómo se hace</h3><ol class="pasos">${p.ps.map(x=>`<li>${x}</li>`).join('')}</ol>${m.l.some(q=>q[0]==='gar')?'<p class="sm mu">Garbanzos en seco: remójalos 12 horas y cuécelos. Si son de bote, usa unas 2,2 veces el peso, ya escurridos.</p>':''}
-  ${al.length?`<p class="sm mu" style="margin:8px 0 14px">Contiene: ${al.map(c=>ALE[c].toLowerCase()).join(', ')}.</p>`:''}${op('mcamb','Cambiar este plato','','p')}${op('close','Listo')}`;
+  const a=analiza(),W=semana(a);if(!W)return'';const M=menuV(),P=S.body.p,m=W[s.i].m[s.j],p=PLA[m.id],al=[...new Set(m.l.flatMap(q=>[...ALI[q[0]].al]))],R=receta(p,P),L=listo(p,m),G=seguro(p),fav=P.fav?.includes(p.id),fij=P.fij?.[s.i+'-'+s.j]===p.id,caja=(t,x)=>`<p><b>${t}</b>${x}</p>`;
+  return`<span class="xs ac" style="font-weight:750">${DSL[s.i]}, ${NOM(m.s,s.j,M.D[s.i]).toLowerCase()}</span><h2 style="margin:4px 0 6px">${p.n}</h2><p class="mu n">${p.min} min · ${fmt(m.k,0)} kcal · ${fmt(m.p,0)} g proteína</p>
+  <div class="wrap" style="margin:12px 0"><button class="chip ${fav?'on':''}" data-a="mfav" data-id="${p.id}" aria-pressed="${!!fav}">${fav?'★ Favorito':'☆ Favorito'}</button><button class="chip ${fij?'on':''}" data-a="mfij" aria-pressed="${!!fij}">${fij?'Fijo cada '+DSL[s.i].toLowerCase():'Repetir cada '+DSL[s.i].toLowerCase()}</button></div>
+  <h3>Ingredientes</h3><div style="margin:4px 0 12px">${m.l.map(q=>`<div class="li" style="min-height:48px"><span class="g">${ALI[q[0]].n}</span><b class="n" style="max-width:56%;text-align:right">${gr(q)}</b></div>`).join('')}</div>
+  <h3>Necesitas</h3><p class="sm mu" style="margin:4px 0 14px">${utiles(p,P)}</p>
+  <h3>Cómo se hace</h3><ol class="pasos">${R.map(x=>`<li><span>${x.t}</span></li>`).join('')}</ol>
+  <div class="cla">${L.length?caja('Está hecho cuando',L.join(' ')):''}${G.length?caja('Con seguridad',G.join(' ')):''}${caja('Si sobra',guarda(p))}${caja('Truco',truco(p)+(P.pic==='si'&&/L|A|F|R|V/.test(p.ty)&&!PIC(p)?' Y si te gusta el picante, una guindilla en el sofrito.':''))}</div>
+  ${al.length?`<p class="sm mu" style="margin:8px 0 14px">Contiene: ${al.map(c=>ALE[c].toLowerCase()).join(', ')}.</p>`:''}${op('mcamb','Cambiar este plato','','p')}${ui.sem?'':op('motr','He comido otra cosa',`data-i="${s.i}" data-j="${s.j}"`)}${op('close','Listo')}${fuente('seg','ani')}`;
 }
+/* lo que has comido de verdad: se apunta y ya está, sin recortar el resto */
+function hojaOtra(s){
+  const f=[.7,1,1.4][s.z],seg=(k,l)=>`<div class="seg">${l.map((t,v)=>`<button data-a="motz" data-k="${k}" data-v="${v}" class="${s[k]===v?'on':''}">${t}</button>`).join('')}</div>`,W=semana(analiza()),x=s.j!=null&&W?W[s.i].m[s.j]:null;
+  return`<h2>He comido otra cosa</h2><p class="mu sm" style="margin-bottom:12px">Elige lo que más se parezca. Son valores aproximados y no cambian el resto de tus comidas.</p>
+  ${x?seg('md',['En vez del plato','Además']):`<p class="sm mu" style="margin-bottom:8px">Se suma a tu ${DSL[s.i].toLowerCase()}. Para cambiar un plato, ábrelo y pulsa aquí mismo.</p>`}${seg('z',['Pequeño','Normal','Grande'])}
+  <button class="li" data-a="motk"><span class="g"><b>Sé las calorías</b></span><b class="ac">Escribir</b></button>${HAB.map((h,n)=>`<button class="li" data-a="moto" data-n="${n}"><span class="g">${h.n}</span><b class="n mu">${fmt(Math.round(h.k*f/10)*10,0)} kcal</b></button>`).join('')}<p style="height:10px"></p>${op('close','Cancelar')}`;
+}
+function hojaHist(){const H=[...(S.body.hist||[])].reverse();return`<h2>Semanas anteriores</h2>${H.map(h=>`<h3 style="margin:18px 0 6px">Semana del ${fcorta(noon(h.l))}</h3>${h.D.map((d,i)=>`<p class="sm" style="margin:0 0 8px"><b>${DSL[i]}.</b> <span class="mu">${d.map(id=>PLA[id]?.n||(id==='fue'?'Fuera de casa':'')).filter(Boolean).join(', ')}</span></p>`).join('')}`).join('')||'<p class="emp">Aquí verás tus menús cuando pase la primera semana.</p>'}${op('close','Listo','','p')}`}
 function hojaCambia(s){
-  const a=analiza(),P=S.body.p,M=S.body.menu,act=M.D[s.i][s.j],sl=FRA[M.nc][s.j][0],l=platosDe(sl,P).filter(p=>p.id!==act);
-  return`<h2>Cambiar plato</h2><p class="mu sm" style="margin-bottom:8px">Los gramos del día se vuelven a ajustar solos.</p>${l.map(p=>{const d=[...M.D[s.i]];d[s.j]=p.id;const m=ajustaDia(d,objM(a),P,M.nc,s.i,M.seed).m[s.j];return`<button class="li" data-a="mpon" data-id="${p.id}"><span class="g"><b>${p.n}</b><span style="display:block">${miniM(m)}${p.tg.includes('r')?' <span class="xs mu">· rápido</span>':''}${p.tg.includes('b')?' <span class="xs mu">· barato</span>':''}</span></span></button>`}).join('')||'<p class="emp">No quedan más platos con tus filtros.</p>'}`;
+  const a=analiza(),P=S.body.p,M=menuV(),O=objS(a)[s.i],F=P.fav||[],act=M.D[s.i][s.j],sl=FRA[M.nc][s.j][0],l=platosDe(sl,P).filter(p=>p.id!==act).sort((x,y)=>F.includes(y.id)-F.includes(x.id)||(y.ty===PLA[act]?.ty)-(x.ty===PLA[act]?.ty));
+  return`<h2>Cambiar plato</h2><p class="mu sm" style="margin-bottom:8px">Las cantidades del día se vuelven a ajustar solas. Primero salen tus favoritos y los del mismo tipo.</p>${l.map(p=>{const d=[...M.D[s.i]];d[s.j]=p.id;const m=ajustaDia(d,O,P,M.nc,s.i,M.seed,mesDe(M)).m[s.j];return`<button class="li" data-a="mpon" data-id="${p.id}"><span class="g"><b>${F.includes(p.id)?'★ ':''}${p.n}</b><span style="display:block">${miniM(m)} <span class="xs mu">· ${p.min} min</span>${p.tg.includes('b')?' <span class="xs mu">· barato</span>':''}</span></span></button>`}).join('')||'<p class="emp">No quedan más platos con tus filtros.</p>'}`;
 }
 function hojaPref(){
   const P=S.body.p,b=(k,v,t,on)=>`<button class="chip ${on?'on':''}" data-a="mp" data-k="${k}" data-v="${v}" aria-pressed="${!!on}">${t}</button>`,sec=(t,h)=>`<p class="sm mu" style="margin:18px 0 8px">${t}</p><div class="wrap">${h}</div>`;
-  return`<h2>Mis gustos y alergias</h2>${sec('Comidas al día',[3,4,5].map(n=>b('nc',n,n,(FRA[P.nc]?+P.nc:4)===n)).join(''))}${sec('Dieta',Object.entries(DIE).map(([k,[t]])=>b('die',k,t,(P.die||'todo')===k)).join(''))}${sec('Alergias e intolerancias',Object.entries(ALE).map(([k,t])=>b('ale',k,t,P.ale?.includes(k))).join(''))}${sec('Prefiero platos',b('rap',1,'Rápidos',P.rap)+b('bar',1,'Baratos',P.bar))}${sec('No me gusta',Object.values(ALI).filter(q=>!'ace'.includes(q.k)).sort((x,y)=>x.n.localeCompare(y.n)).map(q=>b('no',q.k,q.n.replace(/ \(.*/,''),P.no?.includes(q.k))).join(''))}<p class="avi">Con una alergia grave no te fíes solo de la app: puede haber trazas. Comprueba cada etiqueta.</p>${op('mcrea','Crear menú con esto','','p')}`;
+  return`<h2>Ajustes del menú</h2><p class="mu sm">Si algo deja de encajar con tus alergias, dieta o aparatos, cambio solo ese plato. Para lo demás, haz un menú nuevo.</p>${sec('Comidas al día',[3,4,5].map(n=>b('nc',n,n,(FRA[P.nc]?+P.nc:4)===n)).join(''))}${sec('Dieta',Object.entries(DIE).map(([k,[t]])=>b('die',k,t,(P.die||'todo')===k)).join(''))}${sec('Alergias e intolerancias',Object.entries(ALE).map(([k,t])=>b('ale',k,t,P.ale?.includes(k))).join(''))}${sec('Aparatos que quieres usar',Object.entries(APA).map(([k,t])=>b('apa',k,t,apar(P).includes(k))).join(''))}${sec('Tiempo máximo por plato',[[0,'Sin límite'],[20,'20 min'],[30,'30 min'],[45,'45 min']].map(([v,t])=>b('tmax',v,t,(+P.tmax||0)===v)).join(''))}${sec('Cocinar una vez para',[[1,'1 día'],[2,'2 días'],[3,'3 días']].map(([v,t])=>b('lote',v,t,(+P.lote||1)===v)).join(''))}${sec('Llevo la comida en táper',DSM.map((t,v)=>b('tap',v,t,P.tap?.includes(''+v))).join(''))}${sec('Como fuera de casa',DSM.map((t,v)=>b('fue',v,t,P.fue?.includes(''+v))).join(''))}${sec('Picante',[['no','Nada'],['','Un poco'],['si','Me gusta']].map(([v,t])=>b('pic',v,t,(P.pic||'')===v)).join(''))}${sec('Desayunos y meriendas',[[0,'Variados'],[1,'Repetir los mismos']].map(([v,t])=>b('vari',v,t,(+P.vari||0)===v)).join(''))}${sec('Ver gramos',[[0,'No'],[1,'Sí']].map(([v,t])=>b('gr',v,t,(+P.gr||0)===v)).join(''))}${sec('Presupuesto',b('bar',1,'Prefiero platos baratos',P.bar))}${sec('No me gusta',Object.values(ALI).filter(q=>!'ace'.includes(q.k)).sort((x,y)=>x.n.localeCompare(y.n)).map(q=>b('no',q.k,q.n.replace(/ \(.*/,''),P.no?.includes(q.k))).join(''))}<p class="avi">Con una alergia grave no te fíes solo de la app: puede haber trazas. Comprueba cada etiqueta.</p>${op('mcrea','Hacer un menú nuevo con esto','','p')}${op('close','Guardar sin cambiar el menú')}`;
 }
-function hojaLista(){const W=semana(analiza());if(!W)return'';const ok=S.body.menu.ok||{};return`<h2>Lista de la compra</h2><p class="mu sm">Para los 7 días, contando pieles y huesos.</p>${compra(W).map(([n,l])=>`<h3 style="margin:18px 0 4px">${n}</h3>${l.map(([k,t,g])=>`<button class="li ck ${ok[k]?'ya':''}" data-a="mtick" data-k="${k}" aria-pressed="${!!ok[k]}"><i>${ok[k]?ic('check'):''}</i><span class="g">${t}</span><b class="n">${g}</b></button>`).join('')}`).join('')}<p style="height:14px"></p>${op('mpdf','Guardar en PDF')}${op('close','Listo','','p')}`}
-function pdfMenu(a,W){
-  const d=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),L=s=>String(s||'').replace(/[–—−]/g,'-').replace(/[^\x20-\xFF]/g,'');
-  const cab=(t,s)=>{d.setFillColor(13,13,15);d.rect(0,0,210,30,'F');d.setFillColor(250,204,21);d.rect(0,30,210,1.4,'F');d.setTextColor(255,255,255);d.setFont('helvetica','bold');d.setFontSize(20);d.text(t,14,15);d.setFont('helvetica','normal');d.setFontSize(10);d.setTextColor(190,190,198);d.text(L(s),14,23)};
-  const sub=`${OBJ[a.obj][0]}  ·  ${fmt(a.kcal,0)} kcal  ·  ${a.pro} g proteína  ·  ${a.fat} g grasa  ·  ${a.hid} g hidratos`;
-  cab('Mi menú semanal',sub);let y=40;
-  W.forEach((D,i)=>{
-    const f=D.m.map((m,j)=>{d.setFontSize(8.5);return{t:NOM(m.s,j,S.body.menu.D[i]),n:PLA[m.id].n,k:fmt(m.k,0)+' kcal',l:d.splitTextToSize(L(m.l.map(q=>ALI[q[0]].n.replace(/ \(en seco\)/,' en seco').replace(/ \((?!en).*/,'')+' '+gr(q)).join(', ')),134)}}),h=12+f.reduce((s,q)=>s+8.6+q.l.length*3.7,0);
-    if(y+h>284){d.addPage();cab('Mi menú semanal',sub);y=40}
-    d.setFillColor(246,246,248);d.roundedRect(14,y,182,h-2,3,3,'F');d.setFont('helvetica','bold');d.setFontSize(12);d.setTextColor(18,18,20);d.text(L(DSL[i]),19,y+7);d.setFont('helvetica','normal');d.setFontSize(8.5);d.setTextColor(110,110,118);d.text(`${fmt(D.k,0)} kcal  ·  ${fmt(D.p,0)} g proteína`,191,y+7,{align:'right'});
-    let q=y+13;f.forEach(r=>{d.setFont('helvetica','bold');d.setFontSize(8);d.setTextColor(146,94,4);d.text(L(r.t),19,q);d.setFontSize(9.5);d.setTextColor(30,30,34);d.text(L(r.n),46,q);d.setFont('helvetica','normal');d.setFontSize(8.5);d.setTextColor(110,110,118);d.text(r.k,191,q,{align:'right'});d.setTextColor(80,80,88);d.text(r.l,46,q+4);q+=8.6+r.l.length*3.7});y+=h+2});
-  d.addPage();cab('Lista de la compra','Para 7 días, contando pieles y huesos');let c=0,Y=[42,42];
-  compra(W).forEach(([n,l])=>{const h=9+l.length*6;c=Y[0]<=Y[1]?0:1;const x=14+c*94;let q=Y[c];d.setFont('helvetica','bold');d.setFontSize(11);d.setTextColor(146,94,4);d.text(L(n),x,q);q+=6.5;d.setFont('helvetica','normal');d.setFontSize(9.5);d.setTextColor(35,35,40);l.forEach(r=>{d.setDrawColor(150,150,158);d.setLineWidth(.25);d.rect(x,q-3,3.2,3.2);d.text(L(r[1]),x+6,q);d.text(L(r[2]),x+86,q,{align:'right'});q+=6});Y[c]+=h+3});
-  const N=d.getNumberOfPages();for(let i=1;i<=N;i++){d.setPage(i);d.setFontSize(7.5);d.setTextColor(150,150,158);d.text(L('Mi Gym. Estimación para adultos sanos; valores de BEDCA. Revisa las etiquetas si tienes alergias.'),14,291);d.text(`${i} de ${N}`,196,291,{align:'right'})}
+function hojaLista(){const W=semana(analiza());if(!W)return'';const ok=menuV().ok||{},g=+S.body.p.gr;return`<h2>Lista de la compra</h2><p class="mu sm">Para ${ui.sem?'la semana que viene':'esta semana'}, en envases y piezas normales. Tacha lo que ya tengas en casa.</p>${compra(W).map(([n,l])=>`<h3 style="margin:18px 0 4px">${n}</h3>${l.map(([k,t,q,u])=>`<button class="li ck ${ok[k]?'ya':''}" data-a="mtick" data-k="${k}" aria-pressed="${!!ok[k]}"><i>${ok[k]?ic('check'):''}</i><span class="g">${t}${g?`<span class="xs mu" style="display:block">${u}</span>`:''}</span><b class="n" style="max-width:48%;text-align:right">${q}</b></button>`).join('')}`).join('')}<p style="height:14px"></p>${op('mpdf','Guardar en PDF','data-k="lista"')}${op('close','Listo','','p')}`}
+/* ───────── tres PDF: compra, menú y recetas ───────── */
+const PDFN={lista:['Lista de la compra','lista-de-la-compra.pdf'],menu:['Mi menú semanal','menu-semanal.pdf'],recetas:['Recetas de la semana','recetas-de-la-semana.pdf']};
+function pdfMenu(a,W,tipo='menu'){
+  const M=menuV(),P=S.body.p,d=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),L=s=>String(s||'').replace(/¾/g,'3/4').replace(/[–—−]/g,'-').replace(/[^\x20-\xFF]/g,''),T=PDFN[tipo][0],l=M.l||lunes(hoy()),sub=`Semana del ${fcorta(noon(l))} al ${fcorta(noon(addD(l,6)))}`;
+  const cab=()=>{d.setFillColor(13,13,15);d.rect(0,0,210,30,'F');d.setFillColor(250,204,21);d.rect(0,30,210,1.4,'F');d.setTextColor(255,255,255);d.setFont('helvetica','bold');d.setFontSize(20);d.text(L(T),14,15);d.setFont('helvetica','normal');d.setFontSize(10);d.setTextColor(190,190,198);d.text(L(sub),14,23)};
+  const F=(b,z,...c)=>{d.setFont('helvetica',b?'bold':'normal');d.setFontSize(z);d.setTextColor(...c)};let y=40;cab();
+  if(tipo==='menu')W.forEach((D,i)=>{
+    const f=D.m.map((m,j)=>{d.setFontSize(8.5);const x=m.ot||m.id==='fue';return{t:NOM(m.s,j,M.D[i]),n:m.ot?m.n:m.id==='fue'?'Fuera de casa':PLA[m.id].n,k:x?'':fmt(m.k,0)+' kcal',l:x?[]:d.splitTextToSize(L(m.l.map(q=>corto(ALI[q[0]].n)+': '+gr(q)).join('  ·  ')),142)}}),h=12+f.reduce((s,q)=>s+8.6+q.l.length*3.7,0);
+    if(y+h>284){d.addPage();cab();y=40}
+    d.setFillColor(246,246,248);d.roundedRect(14,y,182,h-2,3,3,'F');F(1,12,18,18,20);d.text(L(DSL[i]),19,y+7);F(0,8.5,110,110,118);d.text(`${fmt(D.k,0)} kcal  ·  ${fmt(D.p,0)} g proteína`,191,y+7,{align:'right'});
+    let q=y+13;f.forEach(r=>{F(1,8,146,94,4);d.text(L(r.t),19,q);F(1,9.5,30,30,34);d.text(L(r.n),46,q);F(0,8.5,110,110,118);d.text(r.k,191,q,{align:'right'});d.setTextColor(80,80,88);if(r.l.length)d.text(r.l,46,q+4);q+=8.6+r.l.length*3.7});y+=h+2});
+  if(tipo==='lista'){let Y=[42,42];
+    compra(W).forEach(([n,l])=>{const h=9.5+l.length*5.6;let c=Y[0]<=Y[1]?0:1;if(Y[c]+h>284){if(Y[1-c]+h<=284)c=1-c;else{d.addPage();cab();Y=[42,42];c=0}}const x=14+c*94;let q=Y[c];F(1,11,146,94,4);d.text(L(n),x,q);q+=6.5;l.forEach(r=>{d.setDrawColor(150,150,158);d.setLineWidth(.25);d.rect(x,q-3,3.2,3.2);F(0,9.5,35,35,40);d.text(L(r[1]),x+6,q);F(1,8.8,35,35,40);d.text(L(r[2]),x+88,q,{align:'right'});q+=5.6});Y[c]+=h+3})}
+  if(tipo==='recetas'){const V={};W.forEach((D,i)=>D.m.forEach(m=>{if(!m.ot&&PLA[m.id])(V[m.id]??={m,d:[]}).d.push(DSM[i])}));
+    Object.values(V).forEach(({m,d:ds})=>{const p=PLA[m.id],B=[],parr=(t,x,b)=>{d.setFont('helvetica','normal');d.setFontSize(9);B.push({t,l:d.splitTextToSize(L(x),b?134:168),b})};
+      parr('Ingredientes',m.l.map(q=>corto(ALI[q[0]].n)+': '+gr(q)).join('  ·  '),1);parr('Necesitas',utiles(p,P),1);receta(p,P).forEach((x,n)=>parr(n+1+'.',x.t));
+      const L1=listo(p,m),G=seguro(p);if(L1.length)parr('Está hecho cuando',L1.join(' '),1);if(G.length)parr('Con seguridad',G.join(' '),1);parr('Si sobra',guarda(p),1);parr('Truco',truco(p),1);
+      const h=16+B.reduce((s,q)=>s+q.l.length*4.1+1.6,0);if(y+h>284){d.addPage();cab();y=40}
+      d.setFillColor(246,246,248);d.roundedRect(14,y,182,h-3,3,3,'F');F(1,12,18,18,20);d.text(L(p.n),19,y+7.5);F(0,8.5,110,110,118);d.text(L(`${ds.join(', ')}  ·  ${p.min} min`),191,y+7.5,{align:'right'});let q=y+14;
+      B.forEach(r=>{F(1,r.b?8.5:9,146,94,4);d.text(L(r.t),19,q);F(0,9,45,45,50);d.text(r.l,r.b?53:26,q);q+=r.l.length*4.1+1.6});y+=h})}
+  const N=d.getNumberOfPages();for(let i=1;i<=N;i++){d.setPage(i);d.setFontSize(7.5);d.setFont('helvetica','normal');d.setTextColor(150,150,158);d.text(L('Mi Gym. Cantidades aproximadas para adultos sanos; valores de BEDCA. Revisa las etiquetas si tienes alergias.'),14,291);d.text(`${i} de ${N}`,196,291,{align:'right'})}
   return d;
+}
+/* ───────── avisos de medidas, solo dentro de la app ───────── */
+function avisoMed(){
+  const B=S.body,P=B.p,h=hoy(),pe=pesoAct();if(!pe||!P.altura||!P.edad||+P.edad<18)return'';
+  const ult=f=>Object.keys(B.m).filter(d=>f(B.m[d])).sort().pop(),bajo=pe/(P.altura/100)**2<18.5;
+  const q=[['peso',Object.keys(B.w).sort().pop(),7,'Toca apuntar tu peso','Una vez por semana basta','peso',''],
+    ['cintura',ult(x=>x.cintura),14,'Toca medir tu cintura','Cada dos semanas, a la altura del ombligo','med','data-k="cintura" data-n="Cintura"'],
+    ['resto',ult(x=>Object.keys(x).some(k=>!/^(cintura|pulso)/.test(k))),28,'Toca repasar tus medidas','Cada cuatro semanas: brazo, pecho, muslo…','irme','']].find(([k,d,n])=>!(k==='cintura'&&bajo)&&(!d||dDif(d,h)>=n)&&!((P.av?.[k]||'')>h));
+  return q?`<div class="card avm"><div class="fx" style="gap:14px">${chip(q[0]==='peso'?'scale':'ruler','gg')}<div class="g"><b>${q[3]}</b><span class="sm mu" style="display:block">${q[1]?`Última vez: ${fcorta(noon(q[1]))}`:q[4]}</span></div></div><div class="dos"><button class="btn p" data-a="${q[5]}" ${q[6]}>Apuntar</button><button class="btn" data-a="avx" data-k="${q[0]}">Luego</button></div></div>`:'';
 }
 /* corrige las calorías si en dos semanas el peso real no sigue el ritmo */
 function corrige(){
@@ -1592,7 +2120,7 @@ const SH={
   },
   info:s=>{const a=analiza(),e=ESC[s.k]?.(a),z=e&&zona(e.v,e.T);return`<h2 style="font-size:26px">${e?e.n:{energia:'Lo que gastas',prop:'Proporciones clásicas',pot:'Potencial natural',est:'Estructura '+(a.est||'').toLowerCase(),v:'Forma en V',perfil:perfilDe(a),pulso:'Pulso y cardio',evo:a.evo?.t,plan:'De dónde salen tus calorías'}[s.k]}</h2>${e?`<div class="n" style="font-size:44px;font-weight:850;line-height:1">${fmt(e.v,e.d||1)}${e.u?' '+e.u:''} <span style="font-size:18px;color:${z[1]}">${z[2]}</span></div>${escala(e.v,e.a,e.b,e.T)}<div class="lg" style="margin:4px 0 16px">${e.T.map(t=>`<span><i style="background:${t[1]}"></i>${t[2]}</span>`).join('')}</div>`:''}<div class="tx2">${INFO[s.k](a)}</div>`},
   precision(){const a=analiza(),Q=falta();return`<h2>Precisión: ${a?.pre||0} %</h2>${Q.length?`<p class="mu" style="margin-bottom:8px">Con cada medida el análisis dice más cosas.</p>${Q.map(([k,t])=>`<button class="li" data-a="medi" data-k="${k}"><span class="g"><b>${t}</b></span><b class="ac">Añadir</b></button>`).join('')}`:'<p class="mu">Tienes todas las medidas. Repítelas cada 4 semanas.</p>'}`},
-  cplan:s=>hojaPlan(s.k),mplato:s=>hojaPlato(s),mcamb:s=>hojaCambia(s),mpref:()=>hojaPref(),mlista:()=>hojaLista(),
+  cplan:s=>hojaPlan(s.k),mplato:s=>hojaPlato(s),mcamb:s=>hojaCambia(s),mpref:()=>hojaPref(),mlista:()=>hojaLista(),motr:s=>hojaOtra(s),mhist:()=>hojaHist(),
   fuentes:()=>`<h2>Fuentes científicas</h2><p class="mu sm" style="margin-bottom:8px">De aquí salen los cálculos y consejos de Cuerpo y Comida.</p>${Object.values(FUE).map(([n,u])=>`<a class="li" href="${u}" target="_blank" rel="noopener"><span class="g">${n}</span><b class="ac">Abrir</b></a>`).join('')}<p class="sm mu" style="margin-top:14px">Son orientativas, sin respaldo fuerte: las proporciones clásicas, el potencial natural, la estructura por muñeca y el 1,62 de la forma en V.</p>`,
   medi:s=>{const pu=s.k==='pulso',q=pu?['pulso','Pulso en reposo','Al despertar y sin levantarte, cuenta los latidos durante 30 segundos y multiplica por 2.']:MED.find(m=>m[0]===s.k),B=S.body.m,r=Object.keys(B).filter(d=>B[d][s.k]).sort(),v=medida(s.k),a=analiza(),x=a&&!a.menor?a.ref2.find(z=>z.k===s.k):null,la=LADOS.includes(s.k),u=pu?'ppm':'cm',L=l=>medida(s.k+'_'+l),as=a&&!a.menor&&la?a.asi.find(z=>z.k===s.k):null,F=falta().filter(z=>z[0]!==s.k)[0];CH.n=50;
     return`<div class="fx sb"><h2 style="font-size:26px">${q[1]}</h2>${v?`<b class="n" style="font-size:34px;font-weight:850">${fmt(v)}<span class="mu" style="font-size:16px"> ${u}</span></b>`:''}</div><p class="mu">${q[2]}</p>
@@ -2036,12 +2564,22 @@ const A={
   rcrea(){const o=optR(),R=creaRec(analiza(),o);let p=recP();if(!p){p={id:uid(),sh:false};S.plans.push(p)}p.n='Recomendada';p.days=R.days;p.rec={t:Date.now(),d:o.d,niv:o.niv};S.cfg.plan=p.id;S.cfg.hoy=null;S.cfg.goal=o.d;kv('cfg');tocaPlan(p);ui.scr={t:'rec'};render(true);toast('Rutina en uso')},
   irco(){sheet(null);ui.cu='co';ui.scr=null;render(true)},cplan(d){sheet({t:'cplan',k:d.k})},fuentes(){sheet({t:'fuentes'})},
   mdia(d){ui.md=+d.i;render()},mpref(){sheet({t:'mpref'})},mlista(){sheet({t:'mlista'})},mplato(d){sheet({t:'mplato',i:+d.i,j:+d.j})},mcamb(){sheet({...ui.sheet,t:'mcamb'})},
-  mpon(d){const s=ui.sheet;S.body.menu.D[s.i][s.j]=d.id;S.body.menu.ok={};kv('body');render();sheet({t:'mplato',i:s.i,j:s.j})},
-  mcrea(){const a=analiza();if(!a||a.menor)return;const m=generaMenu(a);if(!m)return toast('Con tantos filtros no quedan platos. Quita alguno');S.body.menu=m;ui.md=hoyL();kv('body');sheet(null);render()},
-  motro(){ask('¿Hacer otro menú?','Se cambiarán los platos de toda la semana.','Hacer otro',()=>A.mcrea())},
-  mp(d){const P=S.body.p,k=d.k,y=$('sheet').scrollTop;if(k==='nc')P.nc=+d.v;else if(k==='die')P.die=d.v;else if(k==='rap'||k==='bar')P[k]=P[k]?0:1;else{const l=P[k]||[];P[k]=l.includes(d.v)?l.filter(x=>x!==d.v):[...l,d.v]}kv('body');pintaSheet();$('sheet').scrollTop=y;render()},
-  mtick(d){const o=S.body.menu.ok??={},y=$('sheet').scrollTop;o[d.k]=o[d.k]?0:1;kv('body');pintaSheet();$('sheet').scrollTop=y},
-  async mpdf(){const a=analiza(),W=a&&semana(a);if(!W)return;try{await cargaPDF()}catch(e){return toast('Necesitas conexión para crear el PDF')}await entrega(pdfMenu(a,W).output('blob'),'menu-semanal.pdf','Mi menú semanal')},pfs(d){S.body.p[d.k]=d.k==='dia'?+d.v:d.v;kv('body');document.querySelectorAll(`#sheet [data-a=pfs][data-k=${d.k}]`).forEach(b=>b.classList.toggle('on',b.dataset.v===d.v))},
+  mpon(d){const s=ui.sheet,m=menuV(),P=S.body.p,k=s.i+'-'+s.j;m.D[s.i][s.j]=d.id;if(P.fij?.[k])P.fij[k]=d.id;m.ok={};kv('body');render();sheet({t:'mplato',i:s.i,j:s.j})},
+  mcrea(){const a=analiza();if(!a||a.menor)return;const v=ui.sem&&S.body.sig,m=generaMenu(a,v?S.body.sig.l:lunes(hoy()),menuV()?.D.flat()||[]);if(!m)return toast('Con tantos filtros no quedan platos. Quita alguno');S.body[v?'sig':'menu']=m;ui.md=v?0:hoyL();kv('body');sheet(null);render()},
+  motro(){ask('¿Hacer otro menú?','Se cambiarán los platos de esa semana. Los que tengas fijos se quedan.','Hacer otro',()=>A.mcrea())},
+  msem(d){ui.sem=+d.v;ui.md=null;if(ui.sem){const a=analiza(),l=addD(lunes(hoy()),7);if(S.body.sig?.l!==l){const m=generaMenu(a,l);if(!m){ui.sem=0;return toast('Con tantos filtros no quedan platos. Quita alguno')}S.body.sig=m;kv('body')}}render()},
+  mhist(){sheet({t:'mhist'})},
+  mfav(d){const P=S.body.p,l=P.fav||[],y=$('sheet').scrollTop;P.fav=l.includes(d.id)?l.filter(x=>x!==d.id):[...l,d.id];kv('body');pintaSheet();$('sheet').scrollTop=y},
+  mfij(){const s=ui.sheet,F=S.body.p.fij??={},k=s.i+'-'+s.j,id=menuV().D[s.i][s.j],y=$('sheet').scrollTop;if(F[k]===id)delete F[k];else F[k]=id;kv('body');pintaSheet();$('sheet').scrollTop=y},
+  motr(d){sheet({t:'motr',i:+d.i,j:d.j==null?null:+d.j,z:1,md:d.j==null?1:0})},motz(d){const y=$('sheet').scrollTop;ui.sheet[d.k]=+d.v;pintaSheet();$('sheet').scrollTop=y},
+  _ot(s,o){const m=S.body.menu;if(s.md||s.j==null)((m.mas??={})[s.i]??=[]).push(o);else(m.ot??={})[s.i+'-'+s.j]=o;kv('body');sheet(null);render();toast('Apuntado')},
+  moto(d){const s=ui.sheet,h=HAB[d.n],f=[.7,1,1.4][s.z],r=v=>Math.round(v*f);A._ot(s,{n:h.n+[' (pequeño)','',' (grande)'][s.z],k:Math.round(h.k*f/10)*10,p:r(h.p),h:r(h.h),f:r(h.f),fi:r(h.fi)})},
+  motk(){const s=ui.sheet;sheet(null);pideNum({label:'Calorías, más o menos',unit:'kcal',ph:500,step:50,min:10,max:4000,ok:v=>A._ot(s,{n:'Otra comida',k:Math.round(v),p:0,h:0,f:0,fi:0})})},
+  motx(d){const m=S.body.menu;if(d.n!=null)m.mas[d.i].splice(+d.n,1);else delete m.ot[d.i+'-'+d.j];kv('body');render()},
+  avx(d){(S.body.p.av??={})[d.k]=addD(hoy(),d.k==='resto'?7:3);kv('body');render();toast(d.k==='resto'?'Te lo recuerdo en una semana':'Te lo recuerdo en 3 días')},irme(){ui.tab='body';ui.cu='me';ui.scr=null;render(true)},
+  mp(d){const P=S.body.p,k=d.k,y=$('sheet').scrollTop;if(k==='nc'){P.nc=+d.v;P.fij={}}else if(k==='pic')P.pic=d.v;else if(['tmax','lote','vari','gr'].includes(k)){P[k]=+d.v;if(k==='tmax')P.rap=0}else if(k==='apa'){const l=apar(P);P.apa=l.includes(d.v)?l.filter(x=>x!==d.v):[...l,d.v]}else if(k==='die')P.die=d.v;else if(k==='rap'||k==='bar')P[k]=P[k]?0:1;else{const l=P[k]||[];P[k]=l.includes(d.v)?l.filter(x=>x!==d.v):[...l,d.v]}kv('body');pintaSheet();$('sheet').scrollTop=y},
+  mtick(d){const o=menuV().ok??={},y=$('sheet').scrollTop;o[d.k]=o[d.k]?0:1;kv('body');pintaSheet();$('sheet').scrollTop=y},
+  async mpdf(d){const t=PDFN[d.k]?d.k:'menu',a=analiza(),W=a&&semana(a);if(!W)return;try{await cargaPDF()}catch(e){return toast('Necesitas conexión para crear el PDF')}await entrega(pdfMenu(a,W,t).output('blob'),PDFN[t][1],PDFN[t][0])},pfs(d){S.body.p[d.k]=d.k==='dia'?+d.v:d.v;kv('body');document.querySelectorAll(`#sheet [data-a=pfs][data-k=${d.k}]`).forEach(b=>b.classList.toggle('on',b.dataset.v===d.v))},
   pfok(){const P=S.body.p,f=!pesoAct()?'tu peso':!P.altura?'tu altura':!P.edad?'tu edad':'';if(f)return toast('Revisa '+f);sheet(null);ui.cu='an';ui.scr=null;render(true);publica()},goal(d){S.cfg.goal=Math.min(7,Math.max(1,S.cfg.goal+ +d.d));kv('cfg');pintaSheet();render();publica()},
   quien(){sheet(null);ui.scr={t:'hola'};render(true)},hfin(){ui.scr=null;render(true)},
   entrar(){
